@@ -34,14 +34,15 @@ Validierung, Zeitregeln und Warnungen zwischen Plattformen konsistent.
 | --- | --- | --- |
 | FLAC | Vorbis-Kommentar `LYRICS`; bestehendes `UNSYNCEDLYRICS` separat beachten | Vorbis-Kommentar `LYRICSFILE` |
 | MP3 / ID3v2 | `USLT` mit Sprache und Beschreibung; LRC als Textinhalt ist eine Player-Konvention | `TXXX`, Beschreibung exakt `LYRICSFILE`, Inhalt UTF-8-Lyricsfile |
-| M4A / AAC | MP4-Atom `©lyr` | Freies Atom `----:com.apple.iTunes:LYRICSFILE`, UTF-8-Text |
+| M4A / AAC | MP4-Atom `©lyr` | Freies Atom `----:org.lyricsfile:LYRICSFILE`, UTF-8-Text |
 
 M4A hat kein beliebig benennbares nacktes Textfeld. Ein Freeform-Atom besteht
-technisch aus `mean` (hier `com.apple.iTunes`), `name` (`LYRICSFILE`) und `data`
+technisch aus `mean` (hier `org.lyricsfile`), `name` (`LYRICSFILE`) und `data`
 (UTF-8). **Kein** erfundenes Vierzeichen-Atom `lyricsfile` schreiben und den
-Namensraum nicht weglassen. Der verbreitete iTunes-Namensraum dient hier als
-Konvention für ein anwendungsunabhängiges freies Feld; er macht Lyricsfile nicht
-zu einem von Apple oder anderen Playern bereits unterstützten Standard.
+Namensraum nicht weglassen. `org.lyricsfile` bezeichnet hier die vorgeschlagene,
+formatbezogene Konvention, unabhängig von einem bestimmten Player oder Editor.
+Die Konvention ist noch nicht mit dem Lyricsfile-Upstream als offizieller Standard
+abgestimmt. Player müssen das Feld ausdrücklich unterstützen.
 
 Vorbis-Schlüssel ohne Beachtung der Groß-/Kleinschreibung lesen; kanonisch
 `LYRICSFILE` schreiben. Für ID3 und MP4 ebenfalls die oben genannten Schreibweisen
@@ -49,6 +50,12 @@ verwenden. Fremde oder ältere Aliase können als zusätzliche Import-Kandidaten
 angeboten werden, sollten aber nicht stillschweigend umbenannt oder gelöscht
 werden. Verso liest auch ältere Felder mit `lyricsfile` im Namen und erzeugt
 selbst ausschließlich die oben genannten kanonischen Felder.
+
+Frühere M4A-Felder unter anderen Namensräumen können weiterhin gelesen und
+unverändert erhalten werden. Neue Einbettungen verwenden ausschließlich
+`org.lyricsfile`; vorhandene fremde Felder werden nicht automatisch umbenannt,
+ersetzt oder gelöscht. Liegen mehrere Kandidaten vor, bleibt die Quellenwahl
+explizit.
 
 `LYRICSFILE` enthält den vollständigen YAML-Text einschließlich Version und
 Metadaten, ohne Base64, JSON-Hülle oder zusätzlichen Header. Unbekannte
