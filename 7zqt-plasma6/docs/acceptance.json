@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "overall": "BLOCKED",
-  "source_sha256": "e6b061c607d56e89b2c545ede28ce411b375f37e62e902809c18bbf36ce4d643",
+  "source_sha256": "8f64b246024f552a912bfe21ae55d71cb0fef03951258262ca4603c8b92ac0ce",
   "note": "Mixed/partial matrix cases are intentionally NOT TESTED for release gating. See BUILD_REPORT.",
   "checks": {
     "B01": {

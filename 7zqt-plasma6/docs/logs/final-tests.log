@@ -50,16 +50,16 @@ test_uninstall_preflights_all_files (test_security.SecurityTests.test_uninstall_
 test_wildcards_are_literal_for_add_and_hash (test_security.SecurityTests.test_wildcards_are_literal_for_add_and_hash) ... ok
 
 ----------------------------------------------------------------------
-Ran 50 tests in 4.160s
+Ran 50 tests in 3.200s
 
 OK
-7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-xszkkm4r/application data with spaces/kio/servicemenus
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-zrcvllt6/application data with spaces/kio/servicemenus
 Modus: flache Einträge
 Neu installiert/aktualisiert: 3
-7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-xszkkm4r/application data with spaces/kio/servicemenus
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-zrcvllt6/application data with spaces/kio/servicemenus
 Modus: flache Einträge
 Neu installiert/aktualisiert: 0
-7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-xszkkm4r/application data with spaces/kio/servicemenus
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-zrcvllt6/application data with spaces/kio/servicemenus
 Modus: 7-Zip-Untermenü
 Neu installiert/aktualisiert: 2
 Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
@@ -83,7 +83,7 @@ for more information.
   s Info     OK  : 24x24  rawMagenta=432  masked->transparent=432  opaqueMagentaLeft=0  iconNull=0  [PASS]
   FM.ico window icon: null=0 sizes=3  [PASS]
   7zipLogo.ico about logo: null=0  [PASS]
-  two-panel structure: left=0x56384f14f5b0 right=0x56384f177b20 other(left)==right -> PASS
+  two-panel structure: left=0x564a99166800 right=0x564a99197040 other(left)==right -> PASS
 ---- B.6 format icons (ext -> stock Archive/Icons) ----
   .7z     archive=1 iconNull=0 [PASS]
   .zip    archive=1 iconNull=0 [PASS]
@@ -127,4 +127,5 @@ Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8
 Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
 If this causes problems, reconfigure your locale. See the locale(1) manual
 for more information.
+PASS real worker/GUI memory prompt cancellation
 PASS real Qt dialog: format/method cascade, encryption, options, 2 columns, cancel; platform=xcb scale= language=

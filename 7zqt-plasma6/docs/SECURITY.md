@@ -40,3 +40,7 @@ absolute Pfade im Archiv offenzulegen. Die Traversal-/Symlink-Regressionsfälle
 ersetzen kein Fuzzing sämtlicher Archivformate. Insbesondere RAR-Korpus,
 verschachtelte Archive und vollständige Desktop-/AppImage-Abnahme bleiben
 als separate Release-Gates zu prüfen.
+
+Qt-Kompatibilität: Der Speichercallback verwendet eine blockierende Funktor-
+Übergabe an den GUI-Thread statt der unter Qt6.4 zu langen String-Überladung.
+Der echte Worker/GUI-Abbruch ist als zusätzlicher interaktiver Test enthalten.

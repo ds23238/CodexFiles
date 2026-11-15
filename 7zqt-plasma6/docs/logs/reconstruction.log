@@ -11,6 +11,6 @@ patches/0001-plasma6-engine2606.patch: OK
       
 warning: squelched 109 whitespace errors
 warning: 114 lines add whitespace errors.
-1377 source files, tree SHA256=f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac (Windows project line endings normalized)
-1377 source files, tree SHA256=f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac (Windows project line endings normalized)
+1377 source files, tree SHA256=4e4ffe288c50328b5dd923daccb7bbf1491e1768d3c0243cbace7f9bc6076148 (Windows project line endings normalized)
+1377 source files, tree SHA256=4e4ffe288c50328b5dd923daccb7bbf1491e1768d3c0243cbace7f9bc6076148 (Windows project line endings normalized)
 PASS fresh checkout + pinned patch reconstructs all source files; Linux C/C++ bytes identical.

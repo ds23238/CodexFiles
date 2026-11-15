@@ -48,7 +48,7 @@ while IFS= read -r -d '' lib; do libs+=(--library "$lib"); done < <(find "$APPDI
   "${libs[@]}" --plugin qt
 cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
 for platform in libqxcb.so libqwayland-generic.so; do
-  find "$APPDIR" -name "$platform" -print -quit | rg -q .
+  [[ -n "$(find "$APPDIR" -name "$platform" -print -quit)" ]]
 done
 APPDIR="$APPDIR" QT_QPA_PLATFORM=offscreen "$APPDIR/AppRun" --7zqt-exec 7zqt_fm --selftest
 # Explicitly verify that the copied Python runs without host PythonHOME/paths.

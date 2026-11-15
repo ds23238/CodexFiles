@@ -28333,6 +28333,36 @@ index 6360714..53c4ddc 100644
      for (unsigned k = 0; k < ArcIndices.Size(); k++)
      {
        const unsigned fi = ArcIndices[k];
+diff --git a/CPP/7zip/UI/Qt/QtExtractCallback.cpp b/CPP/7zip/UI/Qt/QtExtractCallback.cpp
+index c800bfc..7f42872 100644
+--- a/CPP/7zip/UI/Qt/QtExtractCallback.cpp
++++ b/CPP/7zip/UI/Qt/QtExtractCallback.cpp
+@@ -847,18 +847,13 @@ Z7_COM7F_IMF(QtExtractCallback::RequestMemoryUse(
+       // :1069-1070). The result fields come back in the out-parameters.
+       int outLimitGB = (int)limit_GB;
+       bool outNeedSave = false, outRemember = false, outSkipArc = false, outAccepted = false;
+-      QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+-          Q_ARG(int, (int)required_GB),
+-          Q_ARG(int, (int)limit_GB),
+-          Q_ARG(bool, TestMode),
+-          Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+-          Q_ARG(QString, WcsToQString(filePath.Ptr())),
+-          Q_ARG(bool, showRemember),
+-          Q_ARG(int *, &outLimitGB),
+-          Q_ARG(bool *, &outNeedSave),
+-          Q_ARG(bool *, &outRemember),
+-          Q_ARG(bool *, &outSkipArc),
+-          Q_ARG(bool *, &outAccepted));
++      // The string-based overload in Qt <= 6.4 accepts at most 10 arguments.
++      // A blocking functor preserves the GUI-thread handoff and stack outputs.
++      QMetaObject::invokeMethod(MemPrompt, [&]() {
++        MemPrompt->Ask((int)required_GB, (int)limit_GB, TestMode,
++            WcsToQString(arcPath.Ptr()), WcsToQString(filePath.Ptr()), showRemember,
++            &outLimitGB, &outNeedSave, &outRemember, &outSkipArc, &outAccepted);
++      }, Qt::BlockingQueuedConnection);
+ 
+       if (!outAccepted)
+       {
 diff --git a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 index 7b33946..565b1e3 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp

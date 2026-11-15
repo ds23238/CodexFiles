@@ -7,6 +7,12 @@
 #include "../Common/IFileExtractCallback.h"
 #include "../FileManager/IFolder.h"
 #include "QtCompressDialog.h"
+#include "QtExtractCallback.h"
+#include "QtMemDialog.h"
+#include "QtProgressDialog.h"
+#include <atomic>
+#include <thread>
+#include <cstdlib>
 #include "QtLang.h"
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QComboBox>
@@ -106,6 +112,37 @@ int main(int argc, char **argv)
   REQUIRE(buttons->isVisible());
   QTest::mouseClick(buttons->button(QDialogButtonBox::Cancel), Qt::LeftButton);
   REQUIRE(dialog.result() == QDialog::Rejected);
+  // Exercise the actual engine callback crossing worker -> GUI, with an
+  // interactive memory prompt. Cancel returns E_ABORT to the blocked worker.
+  QtMemDialog prompt;
+  QtProgressDialog progress;
+  progress.DisableUserQuestions = false;
+  auto *callback = new QtExtractCallback;
+  CMyComPtr<IFolderArchiveExtractCallback> hold = callback;
+  callback->MemPrompt = &prompt;
+  callback->ProgressDialog = &progress;
+  std::atomic<bool> completed{false};
+  HRESULT memoryResult = S_OK;
+  UInt32 answer = 0;
+  UInt64 allowed = (UInt64)1 << 30;
+  bool memoryPromptOpened = false;
+  QTimer::singleShot(100, [&]() {
+    auto *modal = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+    if (modal) { memoryPromptOpened = true; modal->reject(); }
+  });
+  std::thread worker([&]() {
+    memoryResult = static_cast<IArchiveRequestMemoryUseCallback*>(callback)->RequestMemoryUse(
+        NRequestMemoryUseFlags::k_AllowedSize_WasForced | NRequestMemoryUseFlags::k_NoErrorMessage,
+        0, 0, nullptr, (UInt64)8 << 30, &allowed, &answer);
+    completed.store(true);
+  });
+  for (int i = 0; i < 500 && !completed.load(); ++i) QTest::qWait(10);
+  if (!completed.load()) { fprintf(stderr, "FAIL memory callback deadlocked\n"); std::quick_exit(1); }
+  worker.join();
+  REQUIRE(memoryPromptOpened);
+  REQUIRE(memoryResult == E_ABORT);
+  REQUIRE(answer & NRequestMemoryAnswerFlags::k_Stop);
+  printf("PASS real worker/GUI memory prompt cancellation\n");
   printf("PASS real Qt dialog: format/method cascade, encryption, options, 2 columns, cancel; platform=%s scale=%s language=%s\n",
       qPrintable(QGuiApplication::platformName()), qgetenv("QT_SCALE_FACTOR").constData(), qgetenv("TEST_LANGUAGE").constData());
   return 0;

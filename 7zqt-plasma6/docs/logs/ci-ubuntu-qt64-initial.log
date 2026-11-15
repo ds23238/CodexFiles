@@ -1,0 +1,616 @@
+native	Reconstruct and build pinned source	﻿2026-11-15T02:32:05.1033584Z ##[group]Run bash scripts/build.sh
+native	Reconstruct and build pinned source	2026-11-15T02:32:05.1033907Z [36;1mbash scripts/build.sh[0m
+native	Reconstruct and build pinned source	2026-11-15T02:32:05.1060985Z shell: /usr/bin/bash -e {0}
+native	Reconstruct and build pinned source	2026-11-15T02:32:05.1061338Z ##[endgroup]
+native	Reconstruct and build pinned source	2026-11-15T02:32:05.1460465Z patches/0001-plasma6-engine2606.patch: OK
+native	Reconstruct and build pinned source	2026-11-15T02:32:05.1487628Z Cloning into '/home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source'...
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0092313Z HEAD is now at 9704bf4 fm: fall back to an installed icon theme when none is active
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0631327Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:361: trailing whitespace.
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0632485Z       
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0633464Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:928: trailing whitespace.
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0634305Z     
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0635078Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:941: trailing whitespace.
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0636261Z       
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0636949Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:951: trailing whitespace.
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0637732Z       
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0638427Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:1003: trailing whitespace.
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0639182Z       
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0937366Z warning: squelched 109 whitespace errors
+native	Reconstruct and build pinned source	2026-11-15T02:32:06.0938197Z warning: 114 lines add whitespace errors.
+native	Reconstruct and build pinned source	2026-11-15T02:32:09.1853852Z -- The C compiler identification is GNU 13.3.0
+native	Reconstruct and build pinned source	2026-11-15T02:32:10.9594262Z -- The CXX compiler identification is GNU 13.3.0
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.1676959Z -- Detecting C compiler ABI info
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.3906585Z -- Detecting C compiler ABI info - done
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.4006895Z -- Check for working C compiler: /usr/bin/cc - skipped
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.4011964Z -- Detecting C compile features
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.4020746Z -- Detecting C compile features - done
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.4136059Z -- Detecting CXX compiler ABI info
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.4966770Z -- Detecting CXX compiler ABI info - done
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.5072181Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.5074725Z -- Detecting CXX compile features
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.5079945Z -- Detecting CXX compile features - done
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.5180386Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.9368902Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.9386431Z -- Found Threads: TRUE
+native	Reconstruct and build pinned source	2026-11-15T02:32:11.9525933Z -- Performing Test HAVE_STDATOMIC
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.5694421Z -- Performing Test HAVE_STDATOMIC - Success
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.5891352Z -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.7438483Z -- Qt6 found - building Qt GUI subtree (CPP/7zip/UI/Qt)
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.7576758Z -- Configuring done (5.8s)
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.8478636Z -- Generating done (0.1s)
+native	Reconstruct and build pinned source	2026-11-15T02:32:12.8484788Z -- Build files have been written to: /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/build
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.0567102Z [1/435] Building C object CMakeFiles/sevenzip_engine.dir/C/7zCrcOpt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.0637106Z [2/435] Building C object CMakeFiles/sevenzip_engine.dir/C/7zBuf2.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.0737573Z [3/435] Building C object CMakeFiles/sevenzip_engine.dir/C/7zCrc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.0942608Z [4/435] Building C object CMakeFiles/sevenzip_engine.dir/C/7zStream.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.1920815Z [5/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Bcj2.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.2007438Z [6/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Alloc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.3221482Z [7/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Bcj2Enc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.4784949Z [8/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Aes.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.5018008Z [9/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Bra.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.5246700Z [10/435] Building C object CMakeFiles/sevenzip_engine.dir/C/BraIA64.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.5486852Z [11/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Bra86.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.6227424Z [12/435] Building C object CMakeFiles/sevenzip_engine.dir/C/CpuArch.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.7002192Z [13/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Delta.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.7096736Z [14/435] Building C object CMakeFiles/sevenzip_engine.dir/C/BwtSort.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:13.8186645Z [15/435] Building C object CMakeFiles/sevenzip_engine.dir/C/HuffEnc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.2027325Z [16/435] Building C object CMakeFiles/sevenzip_engine.dir/C/AesOpt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.2807571Z [17/435] Building C object CMakeFiles/sevenzip_engine.dir/C/LzFindMt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.3472286Z [18/435] Building C object CMakeFiles/sevenzip_engine.dir/C/LzFindOpt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.4627194Z [19/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Blake2s.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.4837025Z [20/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Lzma2Dec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.7064860Z [21/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Lzma2DecMt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.7997171Z [22/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Lzma2Enc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:14.9916854Z [23/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Md5.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.1017313Z [24/435] Building C object CMakeFiles/sevenzip_engine.dir/C/LzmaDec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.1489468Z [25/435] Building C object CMakeFiles/sevenzip_engine.dir/C/MtCoder.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.3494352Z [26/435] Building C object CMakeFiles/sevenzip_engine.dir/C/LzFind.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.3737536Z [27/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd7.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.4568388Z [28/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd7Dec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.5731027Z [29/435] Building C object CMakeFiles/sevenzip_engine.dir/C/MtDec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.6027177Z [30/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd7Enc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.6333401Z [31/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd7aDec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.8327269Z [32/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd8Dec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:15.8546974Z [33/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd8Enc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.0017188Z [34/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Ppmd8.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.1706937Z [35/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha1.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.2386969Z [36/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha256.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.4347664Z [37/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha3.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.4799210Z [38/435] Building C object CMakeFiles/sevenzip_engine.dir/C/LzmaEnc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.5101838Z [39/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha512Opt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.5357738Z [40/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha1Opt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.5951252Z [41/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha512.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.6147292Z [42/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sort.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.7439708Z [43/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Xxh64.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.8007194Z [44/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Threads.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.8222431Z [45/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Xz.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.8687158Z [46/435] Building C object CMakeFiles/sevenzip_engine.dir/C/XzCrc64.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.9106975Z [47/435] Building C object CMakeFiles/sevenzip_engine.dir/C/XzCrc64Opt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:16.9377178Z [48/435] Building C object CMakeFiles/sevenzip_engine.dir/C/Sha256Opt.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.1290641Z [49/435] Building C object CMakeFiles/sevenzip_engine.dir/C/XzIn.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.1467311Z [50/435] Building C object CMakeFiles/sevenzip_engine.dir/C/SwapBytes.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.1937166Z [51/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zCompressionMode.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.3502045Z [52/435] Building C object CMakeFiles/sevenzip_engine.dir/C/XzEnc.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.6722872Z [53/435] Building C object CMakeFiles/sevenzip_engine.dir/C/XzDec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:17.9147133Z [54/435] Building C object CMakeFiles/sevenzip_engine.dir/C/ZstdDec.c.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:18.3123304Z [55/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zFolderInStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:18.3548664Z [56/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zExtract.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:18.4216996Z [57/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zDecode.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:18.4847350Z [58/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zHeader.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.0087153Z [59/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zEncode.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.2247538Z [60/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.5677176Z [61/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zProperties.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.6087087Z [62/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zHandlerOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.6420298Z [63/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zSpecStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.7907189Z [64/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:19.9177503Z [65/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:20.1627265Z [66/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ApmHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:20.3777599Z [67/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:21.0867602Z [68/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ArHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:21.2937234Z [69/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ArjHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:21.5284034Z [70/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Base64Handler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:21.6287405Z [71/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Cab/CabBlockInStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.3359289Z [72/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Bz2Handler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.4017205Z [73/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Cab/CabHeader.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.7217041Z [74/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/7z/7zUpdate.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.8027433Z [75/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ApfsHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.8967017Z [76/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Cab/CabRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:22.9887121Z [77/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Cab/CabIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:23.0773606Z [78/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Cab/CabHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.0746458Z [79/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Chm/ChmHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.0977043Z [80/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ComHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.1742894Z [81/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Chm/ChmIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.1827013Z [82/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/DummyOutStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.2196923Z [83/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/FindSignature.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.3605878Z [84/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/InStreamWithCRC.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.3705102Z [85/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/ItemNameUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.4681414Z [86/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/OutStreamWithCRC.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.5047810Z [87/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/OutStreamWithSha1.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.5267329Z [88/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/ParseProperties.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.6365176Z [89/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/HandlerOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:24.6997243Z [90/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/DeflateProps.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:25.1657122Z [91/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Common/CoderMixer2.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:25.5412553Z [92/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/CramfsHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:25.8629400Z [93/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/CpioHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:26.1143102Z [94/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ElfHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:26.7530535Z [95/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/FatHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:26.7545054Z [96/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/FlvHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:27.1937736Z [97/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/GptHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:27.5197187Z [98/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/DmgHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:27.7027236Z [99/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/HandlerCont.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:27.8207227Z [100/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ExtHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:28.1181569Z [101/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/GzHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:28.1780771Z [102/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Iso/IsoHeader.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:28.2317232Z [103/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/IhexHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:28.4037113Z [104/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Iso/IsoRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:28.8205809Z [105/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Iso/IsoHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.1247238Z [106/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/HfsHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.1316804Z [107/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Iso/IsoIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.3527019Z [108/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/LpHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.6448118Z [109/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/LzmaHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.7407557Z [110/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/MachoHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.7641004Z [111/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/LzhHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.8483684Z [112/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/MbrHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:29.9665306Z [113/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/MubHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:30.3351729Z [114/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/MslzHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:30.4737930Z [115/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Nsis/NsisHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:30.5512526Z [116/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Nsis/NsisDecode.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:30.7987587Z [117/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Nsis/NsisRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:31.2746825Z [118/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Nsis/NsisIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:31.3697305Z [119/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/PpmdHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:31.9637339Z [120/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/QcowHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:32.3237855Z [121/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/PeHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:32.8497343Z [122/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/RpmHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:33.1027341Z [123/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/NtfsHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:33.3052290Z [124/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/SparseHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:33.5187336Z [125/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/SplitHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:33.7247265Z [126/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Rar/RarHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:34.4523328Z [127/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/SwfHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:34.8267139Z [128/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Rar/Rar5Handler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:34.8902367Z [129/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarHeader.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:34.9596890Z [130/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarHandlerOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:34.9961291Z [131/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:35.1037316Z [132/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/SquashfsHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:35.2087130Z [133/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:35.4117356Z [134/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:35.6347426Z [135/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Udf/UdfHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:35.6844346Z [136/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:36.1667542Z [137/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Tar/TarUpdate.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:36.2397246Z [138/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/VdiHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:36.3107335Z [139/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Udf/UdfIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:37.0430773Z [140/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/VhdHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:37.3394066Z [141/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/UefiHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:37.4387080Z [142/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/VhdxHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:37.5227633Z [143/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/VmdkHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:37.6707258Z [144/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Wim/WimRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:38.7637254Z [145/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Wim/WimHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:39.1194160Z [146/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/XarHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:39.6561540Z [147/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ZHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:39.6976956Z [148/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Wim/WimIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:39.9987122Z [149/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Wim/WimHandlerOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:40.4137298Z [150/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/XzHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:40.8722972Z [151/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipAddCommon.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.1277088Z [152/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.2247310Z [153/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipHandlerOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.2416763Z [154/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipItem.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.4357302Z [155/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.5087333Z [156/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.5907810Z [157/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/CWrappers.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:41.8359226Z [158/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/CreateCoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:42.0797462Z [159/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/FilePathAutoRename.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:42.3366901Z [160/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/ZstdHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:42.4706907Z [161/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/FileStreams.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:42.6074508Z [162/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/InBuffer.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:42.8917294Z [163/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/InOutTempBuffer.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.0126843Z [164/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipIn.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.0617245Z [165/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/LockedStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.1067143Z [166/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/FilterCoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.1481922Z [167/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/MethodId.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.2756119Z [168/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/MemBlocks.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.4857129Z [169/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/LimitedStreams.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.5716953Z [170/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Archive/Zip/ZipUpdate.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.6696950Z [171/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/OffsetStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.7028088Z [172/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/OutBuffer.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.7046881Z [173/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/MethodProps.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.8517158Z [174/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/ProgressUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.8797186Z [175/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/ProgressMt.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.8878432Z [176/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/OutMemStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:43.9006534Z [177/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/PropId.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.0035955Z [178/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/MultiOutStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.0086866Z [179/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/StreamUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.0387898Z [180/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/StreamBinder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.0726859Z [181/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/VirtThread.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.1317186Z [182/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BZip2Crc.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.2297105Z [183/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/UniqBlocks.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.2907160Z [184/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Common/StreamObjects.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.3317269Z [185/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BZip2Register.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.4067705Z [186/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Bcj2Register.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.4707667Z [187/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BcjCoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.5080342Z [188/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BcjRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.5477436Z [189/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BitlDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.7838674Z [190/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BranchMisc.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.9157466Z [191/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Bcj2Coder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.9247074Z [192/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BranchRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:44.9777040Z [193/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BZip2Encoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.0167097Z [194/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/CopyRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.0181491Z [195/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/BZip2Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.0677136Z [196/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ByteSwap.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.1406947Z [197/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Deflate64Register.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.2456834Z [198/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/CopyCoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.2466924Z [199/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/DeflateRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.4687080Z [200/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/DeltaFilter.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.5497052Z [201/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ImplodeDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.5562565Z [202/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzOutWindow.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.8993465Z [203/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/DeflateEncoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:45.9477719Z [204/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/DeflateDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.0417140Z [205/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzhDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.1297912Z [206/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Lzma2Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.1487187Z [207/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Lzma2Register.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.1521995Z [208/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzfseDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.1942901Z [209/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Lzma2Encoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.2436720Z [210/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzmaRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.3526198Z [211/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzmaEncoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.4107154Z [212/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzmaDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.6286549Z [213/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/PpmdDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.6327049Z [214/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/PpmdEncoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.7280646Z [215/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/PpmdRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.8367072Z [216/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzmsDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:46.9658914Z [217/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/QuantumDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.0127594Z [218/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/PpmdZip.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.0867109Z [219/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/LzxDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.1233367Z [220/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Rar1Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.4066828Z [221/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Rar3Vm.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.6004444Z [222/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/RarCodecsRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.6118543Z [223/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Rar2Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.7137127Z [224/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/XpressDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.8307608Z [225/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ShrinkDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:47.8741079Z [226/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/XzDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.0528639Z [227/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/XzEncoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.1171395Z [228/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ZDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.2427052Z [229/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ZlibDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.2753017Z [230/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Rar3Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.2856629Z [231/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/Rar5Decoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.4143652Z [232/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/7zAesRegister.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.4477161Z [233/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ZlibEncoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.4772904Z [234/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Compress/ZstdDecoder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.4886844Z [235/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/HmacSha1.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.5367044Z [236/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/HmacSha256.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.5406840Z [237/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/MyAesReg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.5756939Z [238/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/Pbkdf2HmacSha1.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.6957176Z [239/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/Rar20Crypto.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.7067108Z [240/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/RandGen.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.8297742Z [241/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/MyAes.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.8766808Z [242/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/RarAes.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:48.9517278Z [243/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/7zAes.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.0720231Z [244/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/ZipCrypto.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.0763095Z [245/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/WzAes.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.1117210Z [246/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/Rar5Aes.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.1687128Z [247/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/Crypto/ZipStrong.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.5497790Z [248/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/ArchiveOpenCallback.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:49.6836902Z [249/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/DefaultName.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:50.7067388Z [250/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/ArchiveCommandLine.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:51.1227404Z [251/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/EnumDirItems.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:51.4067126Z [252/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/ExtractingFilePath.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:51.4357124Z [253/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/ArchiveExtractCallback.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:51.9151866Z [254/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/Extract.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:51.9947011Z [255/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/LoadCodecs.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:52.3267601Z [256/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/PropIDUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:52.6111892Z [257/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/SetProperties.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:52.8057102Z [258/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/Bench.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:52.8147287Z [259/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/SortUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:52.9787668Z [260/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/TempFiles.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:53.0447174Z [261/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/UpdateAction.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.1927426Z [262/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/UpdateCallback.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.2754347Z [263/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/HashCalc.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.5130949Z [264/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/UpdateProduce.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.5497284Z [265/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/UpdatePair.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.5687058Z [266/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/CRC.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.7082206Z [267/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/CrcReg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.8422952Z [268/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/CommandLineParser.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:54.8736895Z [269/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/DynLimBuf.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.0007396Z [270/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/Update.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.0267134Z [271/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/LzFindPrepare.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.0787132Z [272/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Md5Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.1047103Z [273/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/IntToString.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.2027133Z [274/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/ListFileUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.2266549Z [275/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/MyMap.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.2446887Z [276/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/7zip/UI/Common/OpenArchive.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.2516485Z [277/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/MyVector.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.3237043Z [278/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/MyWindows.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.3299970Z [279/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/NewHandler.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.3616801Z [280/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha1Prepare.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.4116588Z [281/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha256Prepare.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.4953863Z [282/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha256Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.4978337Z [283/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha1Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.5232731Z [284/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha512Prepare.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.6147380Z [285/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha3Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.6847218Z [286/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Sha512Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.7166766Z [287/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/MyXml.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.7707099Z [288/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/StdInStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.9337253Z [289/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/StdOutStream.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:55.9967808Z [290/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/StringToInt.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.0907565Z [291/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/StringConvert.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.1596879Z [292/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/MyString.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.1917420Z [293/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Xxh64Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.2179623Z [294/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/XzCrc64Init.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.2382512Z [295/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/UTFConvert.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.3067735Z [296/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/ErrorMsg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.3316766Z [297/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/XzCrc64Reg.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.5430382Z [298/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/FileIO.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.5876973Z [299/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/FileFind.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.7027492Z [300/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Common/Wildcard.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.7796909Z [301/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/FileDir.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.7852189Z [302/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/FileLink.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.9217434Z [303/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/PropVariantUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.9597085Z [304/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/PropVariantConv.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:56.9851387Z [305/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/FileName.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.0007455Z [306/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/PropVariant.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.0257048Z [307/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/Synchronization.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.0536717Z [308/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/System.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.1638191Z [309/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/BenchCon.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.1659917Z [310/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/ConsoleClose.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.2657084Z [311/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/TimeUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.5086955Z [312/435] Building CXX object CMakeFiles/sevenzip_engine.dir/CPP/Windows/SystemInfo.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.6754916Z [313/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/ExtractCallbackConsole.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.7376448Z [314/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/HashCon.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:57.9864794Z [315/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/MainAr.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.0947210Z [316/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/OpenCallbackConsole.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.2037328Z [317/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/PercentPrinter.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.3707107Z [318/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/List.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.4455259Z [319/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/UserInputUtils.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.6801595Z [320/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/UpdateCallbackConsole.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:32:58.9896442Z [321/435] Building CXX object CMakeFiles/7zz.dir/CPP/7zip/UI/Console/Main.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:07.8303771Z [322/435] Linking CXX static library libsevenzip_engine.a
+native	Reconstruct and build pinned source	2026-11-15T02:33:07.8592344Z [323/435] Automatic MOC for target sevenzip_agent
+native	Reconstruct and build pinned source	2026-11-15T02:33:07.8987867Z [324/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/sevenzip_agent_autogen/mocs_compilation.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:08.0238886Z [325/435] Linking CXX executable 7zz
+native	Reconstruct and build pinned source	2026-11-15T02:33:08.6307609Z [326/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/AgentProxy.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:09.0817260Z [327/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/ArchiveFolder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:09.5605045Z [328/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/ArchiveFolderOpen.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:09.9230808Z [329/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/Agent.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:09.9786108Z [330/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/UpdateCallbackAgent.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:10.2917165Z [331/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/FileManager/TextPairs.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:10.5997360Z [332/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/FileManager/FSFolder.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:10.7651406Z [333/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/FileManager/FSFolderCopy.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:11.1309121Z [334/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/ArchiveFolderOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:11.3721187Z [335/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Common/WorkDir.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:11.6702545Z [336/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/__/__/Common/Lang.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:11.8793785Z [337/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/agent/AgentLinuxCompat.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:12.1236982Z [338/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/agent/WorkDirSettings.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:12.2767129Z [339/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/agent/FmCompareCompat.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:12.4596877Z [340/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/sevenzip_agent.dir/__/Agent/AgentOut.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:12.5642395Z [341/435] Linking CXX static library CPP/7zip/UI/Qt/libsevenzip_agent.a
+native	Reconstruct and build pinned source	2026-11-15T02:33:15.5436851Z [342/435] Automatic MOC for target 7zqt
+native	Reconstruct and build pinned source	2026-11-15T02:33:15.8894062Z [343/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/ProgressSync.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:16.5317014Z [344/435] Automatic MOC for target plasma6_dialog_test
+native	Reconstruct and build pinned source	2026-11-15T02:33:19.2117390Z [345/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/7zqt_autogen/mocs_compilation.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:19.3906881Z [346/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtProgressThreadVirt.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:20.5057410Z [347/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtProgressDialog.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7821323Z [348/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7837297Z FAILED: [code=1] CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o 
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7849596Z /usr/bin/c++ -DNDEBUG -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DZ7_COM_USE_ATOMIC -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_REENTRANT -I/home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/build/CPP/7zip/UI/Qt/7zqt_autogen/include -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -O3 -DNDEBUG -O2 -fPIC -Wall -Wextra -MD -MT CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o -MF CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o.d -o CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o -c /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7904027Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp: In member function ‘virtual LONG QtExtractCallback::RequestMemoryUse(UInt32, UInt32, UInt32, const wchar_t*, UInt64, UInt64*, UInt32*)’:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7907427Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: error: no matching function for call to ‘QMetaObject::invokeMethod(QtMemDialog*&, const char [4], Qt::ConnectionType, QArgument<int>, QArgument<int>, QArgument<bool>, QArgument<QString>, QArgument<QString>, QArgument<bool>, QArgument<int*>, QArgument<bool*>, QArgument<bool*>, QArgument<bool*>, QArgument<bool*>)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7909551Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7910256Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7910709Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7911151Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7911538Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7911929Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7912317Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7912687Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7913135Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7913575Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7914019Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7914499Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7914909Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7915334Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7956336Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7956907Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7957285Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7957681Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7958134Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7958529Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7958927Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7959321Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7959697Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7960119Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7960636Z In file included from /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaObject:1,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7961735Z                  from /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:14:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7964628Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:270:5: note: candidate: ‘template<class Func> static typename std::enable_if<((QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction && (! std::is_convertible<Func, const char*>::value)) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == 0)), bool>::type QMetaObject::invokeMethod(typename QtPrivate::FunctionPointer<Func>::Object*, Func, Qt::ConnectionType, typename QtPrivate::FunctionPointer<Func>::ReturnType*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7967534Z   270 |     invokeMethod(typename QtPrivate::FunctionPointer<Func>::Object *object,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7968166Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7968762Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:270:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7969867Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 4 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7970794Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7971366Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7971886Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7972272Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7972630Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7973072Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7973433Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7973839Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7974257Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7974691Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.7975185Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8016048Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8016700Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8017124Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8017505Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8017941Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8018342Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8018720Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8019100Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8019470Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8019869Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8020278Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8020702Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8021138Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8023547Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:282:5: note: candidate: ‘template<class Func> static typename std::enable_if<((QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction && (! std::is_convertible<Func, const char*>::value)) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == 0)), bool>::type QMetaObject::invokeMethod(typename QtPrivate::FunctionPointer<Func>::Object*, Func, typename QtPrivate::FunctionPointer<Func>::ReturnType*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8025833Z   282 |     invokeMethod(typename QtPrivate::FunctionPointer<Func>::Object *object,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8026384Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8026977Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:282:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8028147Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 3 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8029549Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8030232Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8030719Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8031106Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8031656Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8032016Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8032497Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8032846Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8033244Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8033748Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8034196Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8034702Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8035119Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8075838Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8076622Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8077014Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8077547Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8077990Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8078368Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8078797Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8079184Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8079557Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8079989Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8080412Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8082729Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:294:5: note: candidate: ‘template<class Func> static typename std::enable_if<(((! QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction) && (! std::is_convertible<Func, const char*>::value)) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == 0)), bool>::type QMetaObject::invokeMethod(QObject*, Func, Qt::ConnectionType, typename QtPrivate::FunctionPointer<Func>::ReturnType*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8084560Z   294 |     invokeMethod(QObject *context, Func function,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8084963Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8085846Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:294:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8086931Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 4 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8088004Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8088608Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8089058Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8089480Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8089859Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8090265Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8090662Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8091048Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8091500Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8091941Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8092417Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8092878Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8093301Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8093887Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8094252Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8094684Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8095069Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8095449Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8136624Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8137274Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8137693Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8138143Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8138545Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8138960Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8141277Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:305:5: note: candidate: ‘template<class Func> static typename std::enable_if<(((! QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction) && (! std::is_convertible<Func, const char*>::value)) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == 0)), bool>::type QMetaObject::invokeMethod(QObject*, Func, typename QtPrivate::FunctionPointer<Func>::ReturnType*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8142998Z   305 |     invokeMethod(QObject *context, Func function,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8143456Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8144056Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:305:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8145149Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 3 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8146469Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8147049Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8147559Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8147970Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8148440Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8148853Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8149313Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8149723Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8150147Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8150618Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8151098Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8151554Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8152022Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8152403Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8152782Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8153188Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8153588Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8153993Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8154374Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8154744Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8155218Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8206077Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8206755Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8207153Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8209335Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:316:5: note: candidate: ‘template<class Func> static typename std::enable_if<(((! QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == -1)) && (! std::is_convertible<Func, const char*>::value)), bool>::type QMetaObject::invokeMethod(QObject*, Func, Qt::ConnectionType, decltype (function())*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8211225Z   316 |     invokeMethod(QObject *context, Func function,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8211632Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8212289Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:316:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8213380Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 4 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8214439Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8215094Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8215902Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8216328Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8216704Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8217110Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8217533Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8217885Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8218284Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8218731Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8219189Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8219665Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8220059Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8220477Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8220876Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8221278Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8221680Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8222045Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8222414Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8222820Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8223210Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8223605Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8224047Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8224385Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8236946Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:329:5: note: candidate: ‘template<class Func> static typename std::enable_if<(((! QtPrivate::FunctionPointer<Func>::IsPointerToMemberFunction) && (QtPrivate::FunctionPointer<Func>::ArgumentCount == -1)) && (! std::is_convertible<Func, const char*>::value)), bool>::type QMetaObject::invokeMethod(QObject*, Func, decltype (function())*)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8238726Z   329 |     invokeMethod(QObject *context, Func function, decltype(function()) *ret)
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8239315Z       |     ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8239958Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:329:5: note:   template argument deduction/substitution failed:
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8241028Z /home/runner/work/CodexFiles/CodexFiles/7zqt-plasma6/work/source/CPP/7zip/UI/Qt/QtExtractCallback.cpp:850:32: note:   candidate expects 3 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8242045Z   850 |       QMetaObject::invokeMethod(MemPrompt, "Ask", Qt::BlockingQueuedConnection,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8242636Z       |       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8243131Z   851 |           Q_ARG(int, (int)required_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8243540Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8243913Z   852 |           Q_ARG(int, (int)limit_GB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8244311Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8244693Z   853 |           Q_ARG(bool, TestMode),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8245072Z       |           ~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8245931Z   854 |           Q_ARG(QString, WcsToQString(arcPath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8246378Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8246842Z   855 |           Q_ARG(QString, WcsToQString(filePath.Ptr())),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8247263Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8247660Z   856 |           Q_ARG(bool, showRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8248067Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8248568Z   857 |           Q_ARG(int *, &outLimitGB),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8248950Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8249330Z   858 |           Q_ARG(bool *, &outNeedSave),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8249689Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8250084Z   859 |           Q_ARG(bool *, &outRemember),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8250445Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8250817Z   860 |           Q_ARG(bool *, &outSkipArc),
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8251203Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8251602Z   861 |           Q_ARG(bool *, &outAccepted));
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8252037Z       |           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8253979Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:194:17: note: candidate: ‘static bool QMetaObject::invokeMethod(QObject*, const char*, Qt::ConnectionType, QGenericReturnArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8296201Z   194 |     static bool invokeMethod(QObject *obj, const char *member,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8296844Z       |                 ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8298133Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:196:53: note:   no known conversion for argument 4 from ‘QArgument<int>’ to ‘QGenericReturnArgument’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8299001Z   196 |                              QGenericReturnArgument ret,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8299505Z       |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8301391Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:208:24: note: candidate: ‘static bool QMetaObject::invokeMethod(QObject*, const char*, QGenericReturnArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8303066Z   208 |     static inline bool invokeMethod(QObject *obj, const char *member,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8303558Z       |                        ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8304162Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:208:24: note:   candidate expects 13 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8326818Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:225:24: note: candidate: ‘static bool QMetaObject::invokeMethod(QObject*, const char*, Qt::ConnectionType, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8328719Z   225 |     static inline bool invokeMethod(QObject *obj, const char *member,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8329272Z       |                        ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8329874Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:225:24: note:   candidate expects 13 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8331845Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:242:24: note: candidate: ‘static bool QMetaObject::invokeMethod(QObject*, const char*, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument, QGenericArgument)’
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8333331Z   242 |     static inline bool invokeMethod(QObject *obj, const char *member,
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8333838Z       |                        ^~~~~~~~~~~~
+native	Reconstruct and build pinned source	2026-11-15T02:33:21.8334614Z /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:242:24: note:   candidate expects 12 arguments, 14 provided
+native	Reconstruct and build pinned source	2026-11-15T02:33:22.4666962Z [349/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractPrompts.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:22.8096308Z [350/435] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtMemDialog.cpp.o
+native	Reconstruct and build pinned source	2026-11-15T02:33:24.2432675Z [351/435] Automatic MOC for target 7zqt_fm
+native	Reconstruct and build pinned source	2026-11-15T02:33:24.2433771Z ninja: build stopped: subcommand failed.
+native	Reconstruct and build pinned source	2026-11-15T02:33:24.2457722Z ##[error]Process completed with exit code 1.

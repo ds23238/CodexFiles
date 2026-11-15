@@ -4,8 +4,10 @@
 Dies ist ein implementierter und geprüfter **Quellzwischenstand**, keine
 vollständige Abnahme aller im Auftrag verlangten Desktop-/Paketierungsfunktionen.
 Abgabeziel: privates Repository `ds23238/CodexFiles`, Branch `main`,
-Projektpfad `7zqt-plasma6/`. Den tatsächlich bestätigten Abgabe-Commit nennt
-die begleitende Fertigmeldung; seine Dateien sind in der Git-Historie prüfbar.
+Projektpfad `7zqt-plasma6/`. Die erste Quellabgabe ist als Commit
+`b83f026d75c6e71c3d62e52103576e575e6f6169` per Push und GitHub-API bestätigt.
+Nachfolgende Kompatibilitätskorrekturen stehen in den folgenden Commits auf main;
+die begleitende Meldung nennt den endgültig bestätigten HEAD.
 
 ## Umgebung und Quellen
 
@@ -23,7 +25,7 @@ Das Vorhandensein der Plasma-Pakete bedeutet keine bestandene Plasma-Sitzung.
 - `upstream.lock` und `patches/SHA256SUMS` fixieren Quelle und Änderungen.
 - Frische Rekonstruktion: 1377 Quelldateien, gleiche Inhalte wie geprüfter
   Entwicklungsbaum (Windows-dsp/dsw-Zeilenenden normalisiert), Baumhash
-  `f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac`.
+  `4e4ffe288c50328b5dd923daccb7bbf1491e1768d3c0243cbace7f9bc6076148`.
   [Rekonstruktionslog](logs/reconstruction.log).
 
 ## Tatsächlich ausgeführte Prüfungen
@@ -101,6 +103,27 @@ KDE-spezifische `Type=Service`-/`all/allfiles`-Erweiterungen. Diese Meldungen
 werden im Dolphin-Log unverändert gezeigt, nicht unterdrückt oder als sauberer
 Validator-Pass ausgegeben. Dolphin erkennt und startet die Menüs tatsächlich.
 
+## Zusätzliche Qt-Kompatibilitätskorrektur
+
+Der erste [GitHub-Actions-Lauf](https://github.com/ds23238/CodexFiles/actions/runs/43668158879)
+fand auf Ubuntu 24.04 mit Qt 6.4 eine schon im ursprünglichen Port vorhandene
+Überladung mit elf Argumenten für `QMetaObject::invokeMethod`; Qt 6.4 unterstützt
+bei diesem String-Aufruf höchstens zehn. Der Aufruf des Speicherdialogs verwendet
+jetzt einen blockierenden Funktor und bewahrt GUI-Thread sowie Lebensdauer der
+Stack-Ausgabeparameter. [Ursprünglicher CI-Fehler](logs/ci-ubuntu-qt64-initial.log),
+[lokaler Build der Korrektur](logs/qt-compat-build.log). Die vorherigen Clean-Build-
+Logs beziehen sich auf den Stand vor dieser kleinen Kompatibilitätskorrektur;
+der erneute GitHub-Clean-Build prüft den abschließenden Stand separat.
+
+Der Qt-Harness prüft jetzt außerdem den echten `IArchiveRequestMemoryUseCallback`
+aus einem Worker-Thread: sichtbarer Speicherdialog, Abbrechen im GUI-Thread,
+`E_ABORT` und Stop-Flag zurück im Worker, ohne Deadlock. Dieser zusätzliche
+interaktive Test besteht unter X11 und Weston/Wayland und ergänzt die 50
+Python-/Backend-Tests. Der vollständige Passwort-/Pause-/Fehlerdialogkatalog
+bleibt trotzdem offen. Der Weston-Runner berücksichtigt beide Rendereroptionen
+älterer/neuerer Weston-Versionen. Im Paketierungsentwurf entfällt eine unnötige
+Abhängigkeit von `rg`; der komplette Paketierungsablauf bleibt ungeprüft.
+
 ## Vollständige Abnahmematrix
 
 `OK` bedeutet die hier genannte Teilprüfung bestanden. `BLOCKED`/`NOT TESTED`
@@ -130,7 +153,7 @@ bleiben Release-Hindernisse. Gemischte Einträge sind bewusst nicht grün.
 | P03 | NOT TESTED | Python-/Qt-Bundlingentwurf vorhanden; saubere Zielruntime nicht geprüft |
 | S01 | OK / NOT TESTED | vollständige 26.06-Engine integriert und Regressionstests bestanden; RAR-Korpus/weiterer Security-Review offen |
 | S02 | OK / NOT TESTED | Quelllizenzen/Attribution mitgeliefert; endgültiger Bundle-Lizenzreview offen |
-| R01 | siehe GitHub | tatsächlicher Abgabe-Commit wird nach Push/API-Prüfung im Chat bestätigt |
+| R01 | OK | Quellabgabe b83f026 auf main per GitHub-API bestätigt; aktuelle Korrekturen in nachfolgenden Commits |
 | R02 | BLOCKED | kein AppImage erzeugt, kein Release publiziert |
 | R03 | OK | reproduzierbare Quellen, Tests, Logs, Screenshots und dieser Bericht |
 

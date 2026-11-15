@@ -1,0 +1,43 @@
+[1/12] Automatic MOC for target 7zqt
+[2/11] Automatic MOC for target plasma6_dialog_test
+[3/10] Automatic MOC for target 7zqt_fm
+[4/9] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt_fm.dir/QtExtractCallback.cpp.o
+[5/9] Linking CXX executable CPP/7zip/UI/Qt/7zqt_fm
+[6/9] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/7zqt.dir/QtExtractCallback.cpp.o
+[7/9] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/QtExtractCallback.cpp.o
+[8/9] Linking CXX executable CPP/7zip/UI/Qt/7zqt
+[9/9] Linking CXX executable CPP/7zip/UI/Qt/plasma6_dialog_test
+[1/4] Automatic MOC for target plasma6_dialog_test
+[2/3] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o
+FAILED: CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o 
+/usr/bin/c++ -DNDEBUG -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG -DQT_TESTCASE_BUILDDIR=\"/workspace/work/build-port/CPP/7zip/UI/Qt\" -DQT_TESTCASE_SOURCEDIR=\"/workspace/work/port/CPP/7zip/UI/Qt\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -DZ7_COM_USE_ATOMIC -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_REENTRANT -I/workspace/work/build-port/CPP/7zip/UI/Qt/plasma6_dialog_test_autogen/include -I/workspace/work/port/CPP/7zip/UI/Qt -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -O3 -DNDEBUG -MD -MT CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o -MF CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o.d -o CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o -c /workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp
+/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp: In lambda function:
+/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp:134:46: error: 'virtual LONG QtExtractCallback::RequestMemoryUse(UInt32, UInt32, UInt32, const wchar_t*, UInt64, UInt64*, UInt32*)' is private within this context
+  134 |     memoryResult = callback->RequestMemoryUse(
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  135 |         NRequestMemoryUseFlags::k_AllowedSize_WasForced | NRequestMemoryUseFlags::k_NoErrorMessage,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  136 |         0, 0, nullptr, (UInt64)8 << 30, &allowed, &answer);
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /workspace/work/port/CPP/7zip/UI/Qt/../../IStream.h:10,
+                 from /workspace/work/port/CPP/7zip/UI/Qt/../../ICoder.h:6,
+                 from /workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp:3:
+/workspace/work/port/CPP/7zip/UI/Qt/../../Archive/IArchive.h:614:5: note: declared private here
+  614 |   x(RequestMemoryUse(UInt32 flags, UInt32 indexType, UInt32 index, const wchar_t *path, \
+      |     ^~~~~~~~~~~~~~~~
+/workspace/work/port/CPP/7zip/UI/Qt/../../IDecl.h:50:46: note: in definition of macro 'Z7_COM7F_IMF'
+   50 | #define Z7_COM7F_IMF(f)       Z7_COM7F_B     f Z7_COM7F_E
+      |                                              ^
+/workspace/work/port/CPP/7zip/UI/Qt/../../Archive/IArchive.h:614:3: note: in expansion of macro 'Z7_COM7F_IMP'
+  614 |   x(RequestMemoryUse(UInt32 flags, UInt32 indexType, UInt32 index, const wchar_t *path, \
+      |   ^
+/workspace/work/port/CPP/7zip/UI/Qt/../../IDecl.h:64:43: note: in expansion of macro 'Z7_IFACEM_IArchiveRequestMemoryUseCallback'
+   64 | #define Z7_IFACE_COM7_IMP(name)           Z7_IFACEM_ ## name(Z7_COM7F_IMP)
+      |                                           ^~~~~~~~~~
+/workspace/work/port/CPP/7zip/UI/Qt/QtExtractCallback.h:110:3: note: in expansion of macro 'Z7_IFACE_COM7_IMP'
+  110 |   Z7_IFACE_COM7_IMP(IArchiveRequestMemoryUseCallback) // G.8a : memory-limit gate
+      |   ^~~~~~~~~~~~~~~~~
+ninja: build stopped: subcommand failed.
+[1/4] Automatic MOC for target plasma6_dialog_test
+[2/3] Building CXX object CPP/7zip/UI/Qt/CMakeFiles/plasma6_dialog_test.dir/workspace/work/output-CodexFiles/7zqt-plasma6/tests/dialog_test.cpp.o
+[3/3] Linking CXX executable CPP/7zip/UI/Qt/plasma6_dialog_test

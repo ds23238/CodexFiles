@@ -8,7 +8,10 @@ PROFILE="$(mktemp -d)"
 trap 'rm -rf "$PROFILE"' EXIT
 mkdir -m700 "$PROFILE/runtime"
 export XDG_RUNTIME_DIR="$PROFILE/runtime" HOME="$PROFILE" LANG=C.UTF-8
-weston --backend=headless --renderer=pixman --width=1920 --height=1080 --socket=7zqt-wayland \
+renderer=(--use-pixman)
+help="$(weston --help 2>&1)"
+[[ "$help" == *--renderer* ]] && renderer=(--renderer=pixman)
+weston --backend=headless "${renderer[@]}" --width=1920 --height=1080 --socket=7zqt-wayland \
   --idle-time=0 --log="$OUT/weston.log" &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$PROFILE"' EXIT
