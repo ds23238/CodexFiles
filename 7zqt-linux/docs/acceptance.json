@@ -1,8 +1,8 @@
 {
   "date": "2026-11-15",
   "overall": "BLOCKED",
-  "source_sha256": "88ef93e1fc525c24f1f6459d92474bff6eed422eb31c4ff48c42a93cf8c2546f",
-  "note": "Experimental UI4 test build explicitly authorized. Full current desktop-session acceptance remains open; see DESKTOP_SUPPORT.md and DIALOG_AUDIT.md.",
+  "source_sha256": "6e343fba816aa9e45f31acc0ed125f71358a43babde584e682179519ccb4dcf5",
+  "note": "Experimental UI5 icon fix explicitly authorized. New icon/export/upgrade tests: WINDOW_ICONS.md. Full current desktop-session acceptance remains open; older evidence retains its documented scope.",
   "checks": {
     "B01": {
       "status": "PASS",

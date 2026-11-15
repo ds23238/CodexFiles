@@ -189,7 +189,7 @@ def desktop_app(image: Path) -> str:
         'Comment=7-Zip archive manager with Qt interface',
         'Comment[de]=7-Zip-Archivverwaltung mit Qt-Oberfläche',
         'Terminal=false', 'Categories=Utility;Archiving;',
-        'Icon=7zqt', f'Exec={escape_desktop(str(image))} --appimage-extract-and-run %F',
+        'Icon=org.7zqt.linux', f'Exec={escape_desktop(str(image))} --appimage-extract-and-run %F',
         'MimeType=' + ';'.join(ARCHIVE_MIMES) + ';',
         'StartupNotify=true', 'StartupWMClass=7zqt_fm', ''])
 
@@ -282,8 +282,9 @@ def install(image: Path | None, binary: Path | None, flat: bool,
                       home / 'kio/servicemenus' / FILENAME_ARCHIVES,
                       home / 'applications' / FILENAME_APP):
         check_owned_text(candidate)
-    check_owned_text(home / 'icons/hicolor/scalable/apps/7zqt.svg',
-                     '<!-- Managed by ' + IDENT + ' -->')
+    for icon_name in ('7zqt', IDENT):
+        check_owned_text(home / ('icons/hicolor/scalable/apps/' + icon_name + '.svg'),
+                         '<!-- Managed by ' + IDENT + ' -->')
     check_owned_image(state / '7zqt.AppImage')
     extra = additional_files(home, state, MARKER,
         state / '7zqt.AppImage' if image is not None else None,
@@ -339,7 +340,8 @@ def install(image: Path | None, binary: Path | None, flat: bool,
         desktop = home / 'applications' / FILENAME_APP
         if atomic_text(desktop, desktop_app(executable), 0o644):
             changes.append(desktop)
-        write_icon(home / 'icons' / 'hicolor' / 'scalable' / 'apps' / '7zqt.svg')
+        for icon_name in ('7zqt', IDENT):
+            write_icon(home / 'icons/hicolor/scalable/apps' / (icon_name + '.svg'))
 
     for path, content, mode in extra:
         if atomic_text(path, content, mode):
@@ -371,8 +373,9 @@ def uninstall() -> list[Path]:
             check_owned_text(p)
         if p.suffix == '.desktop' or p.name == 'bridge.py':
             check_owned_text(p)
-    icon = home / 'icons/hicolor/scalable/apps/7zqt.svg'
-    check_owned_text(icon, '<!-- Managed by ' + IDENT + ' -->')
+    for icon_name in ('7zqt', IDENT):
+        icon = home / 'icons/hicolor/scalable/apps' / (icon_name + '.svg')
+        check_owned_text(icon, '<!-- Managed by ' + IDENT + ' -->')
     removed: list[Path] = []
     for p in files:
         if not p.exists():
@@ -382,12 +385,11 @@ def uninstall() -> list[Path]:
                 raise ValueError('Fremde Datei nicht entfernt: ' + str(p))
         p.unlink()
         removed.append(p)
-    icon = home / 'icons' / 'hicolor' / 'scalable' / 'apps' / '7zqt.svg'
-    if icon.exists():
-        if not icon.read_text(encoding='utf-8').startswith('<!-- Managed by ' + IDENT + ' -->'):
-            raise ValueError('Fremdes Icon nicht entfernt: ' + str(icon))
-        icon.unlink()
-        removed.append(icon)
+    for icon_name in ('7zqt', IDENT):
+        icon = home / 'icons/hicolor/scalable/apps' / (icon_name + '.svg')
+        if icon.exists():
+            icon.unlink()  # Ownership was checked before any files were removed.
+            removed.append(icon)
     if removed:
         refresh_kde()
     return removed

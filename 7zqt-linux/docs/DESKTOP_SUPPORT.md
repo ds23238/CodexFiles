@@ -42,3 +42,5 @@ Bei X11-/Wayland-Tests werden echte Fenster gerendert. Umgebungsnamen wie `XDG_C
 - [Cinnamon 6.8.0](https://github.com/linuxmint/cinnamon/releases/tag/6.8.0), Tag-Commit `9ab3e561caae487f5b5053b525d4a6779ddd80be`.
 - [Nemo 6.8.3](https://github.com/linuxmint/nemo/releases/tag/6.8.3), Tag-Commit `f2dc10777dcb0d025b24db455f0a6ee1ae81619c`.
 - [Offizielles Nemo-Aktionsformat](https://github.com/linuxmint/nemo/blob/master/files/usr/share/nemo/actions/sample.nemo_action).
+
+Die UI5-Korrektur für gemeinsame Anwendungs-/Fenstericons und deren tatsächliche Prüfungen stehen in [WINDOW_ICONS.md](WINDOW_ICONS.md).

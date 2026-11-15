@@ -49,6 +49,38 @@ class DesktopTests(unittest.TestCase):
         self.assertFalse((self.home/'nautilus-python/extensions/sevenzip_qt.py').exists())
         self.assertFalse(list((self.home/'nemo/actions').glob('7zqt-*')))
 
+    def test_desktop_icon_identity_upgrade_and_owned_uninstall(self):
+        install.install(self.download,None,False)
+        icons=self.home/'icons/hicolor/scalable/apps'
+        self.assertEqual((icons/'org.7zqt.linux.svg').read_bytes(),
+                         (icons/'7zqt.svg').read_bytes())
+        desktop=self.home/'applications/org.7zqt.linux.desktop'
+        self.assertIn('Icon=org.7zqt.linux\n',desktop.read_text())
+        # Reproduce UI4's old launcher and absent identity-named icon.
+        desktop.write_text(desktop.read_text().replace('Icon=org.7zqt.linux','Icon=7zqt'))
+        (icons/'org.7zqt.linux.svg').unlink()
+        install.install(self.download,None,False)
+        self.assertTrue((icons/'org.7zqt.linux.svg').is_file())
+        self.assertIn('Icon=org.7zqt.linux\n',desktop.read_text())
+        install.uninstall()
+        self.assertFalse((icons/'org.7zqt.linux.svg').exists())
+        self.assertFalse((icons/'7zqt.svg').exists())
+
+    def test_foreign_identity_icon_blocks_install_and_uninstall(self):
+        icons=self.home/'icons/hicolor/scalable/apps'
+        icons.mkdir(parents=True)
+        path=icons/'org.7zqt.linux.svg'
+        path.write_text('foreign icon')
+        with self.assertRaises(ValueError):install.install(self.download,None,False)
+        self.assertFalse((self.home/'7zqt/7zqt.AppImage').exists())
+        self.assertEqual(path.read_text(),'foreign icon')
+        path.unlink()
+        install.install(self.download,None,False)
+        path.write_text('foreign icon')
+        with self.assertRaises(ValueError):install.uninstall()
+        self.assertTrue((self.home/'7zqt/7zqt.AppImage').is_file())
+        self.assertEqual(path.read_text(),'foreign icon')
+
     def test_foreign_nautilus_extension_blocks_before_menu_writes(self):
         path=self.home/'nautilus-python/extensions/sevenzip_qt.py'
         path.parent.mkdir(parents=True);path.write_text('foreign extension')

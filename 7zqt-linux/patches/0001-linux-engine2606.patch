@@ -28081,10 +28081,26 @@ index 6bb6693..f522af5 100644
    #endif
  
 diff --git a/CPP/7zip/UI/Qt/CMakeLists.txt b/CPP/7zip/UI/Qt/CMakeLists.txt
-index 201ffc3..6717bc6 100644
+index 201ffc3..c5623a0 100644
 --- a/CPP/7zip/UI/Qt/CMakeLists.txt
 +++ b/CPP/7zip/UI/Qt/CMakeLists.txt
-@@ -500,3 +500,8 @@ target_link_libraries(7zqt_fm_browser PRIVATE
+@@ -110,6 +110,7 @@ set(QT_7ZQT_SOURCES
+     main_7zqt.cpp
+ )
+ 
++list(APPEND QT_7ZQT_SOURCES application_resources.qrc)
+ add_executable(7zqt ${QT_7ZQT_SOURCES})
+ 
+ target_compile_definitions(7zqt PRIVATE
+@@ -412,6 +413,7 @@ set(QT_FM_SOURCES
+     fm/QtArchiveUpdateCallback.cpp
+     # --- B.4b : Qt-native drag & drop (text/uri-list) helper ---
+     fm/QtFsDnd.cpp
++    application_resources.qrc
+     fm/fm_resources.qrc       # AUTORCC: embeds the ORIGINAL bmps + ico
+     # --- Milestone-C operation flows (wired by QtFmActions) ---
+     ProgressSync.cpp
+@@ -500,3 +502,8 @@ target_link_libraries(7zqt_fm_browser PRIVATE
      sevenzip_agent
      "$<LINK_LIBRARY:WHOLE_ARCHIVE,sevenzip_engine>"
      Qt6::Widgets)
@@ -28093,6 +28109,29 @@ index 201ffc3..6717bc6 100644
 +if(PLASMA6_TESTS)
 +  include("${PLASMA6_TESTS}/dialogs.cmake")
 +endif()
+diff --git a/CPP/7zip/UI/Qt/QtApplicationIcon.h b/CPP/7zip/UI/Qt/QtApplicationIcon.h
+new file mode 100644
+index 0000000..dd88eb1
+--- /dev/null
++++ b/CPP/7zip/UI/Qt/QtApplicationIcon.h
+@@ -0,0 +1,17 @@
++#pragma once
++#include <QtWidgets/QApplication>
++#include <QtGui/QIcon>
++
++// A named icon lets Wayland/Plasma resolve the desktop identity; the embedded
++// PNG also supplies window pixels without a host theme or SVG/ICO plugin.
++inline QIcon QtApplicationIcon()
++{
++  return QIcon::fromTheme(QStringLiteral("org.7zqt.linux"),
++                         QIcon(QStringLiteral(":/7zqt/application.png")));
++}
++
++inline void QtSetApplicationIdentity()
++{
++  QGuiApplication::setDesktopFileName(QStringLiteral("org.7zqt.linux"));
++  QApplication::setWindowIcon(QtApplicationIcon());
++}
 diff --git a/CPP/7zip/UI/Qt/QtCompressDialog.cpp b/CPP/7zip/UI/Qt/QtCompressDialog.cpp
 index 6360714..b69dff4 100644
 --- a/CPP/7zip/UI/Qt/QtCompressDialog.cpp
@@ -29176,6 +29215,106 @@ index adf1229..bc54614 100644
    QPushButton *_cancelButton;
    QPushButton *_pauseButton;
  
+diff --git a/CPP/7zip/UI/Qt/application-icon.png b/CPP/7zip/UI/Qt/application-icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e5696d4bfcc88c6841dc116be7b16a7ef8f75b64
+GIT binary patch
+literal 4334
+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
+Daz7Vg
+
+literal 0
+HcmV?d00001
+
+diff --git a/CPP/7zip/UI/Qt/application_resources.qrc b/CPP/7zip/UI/Qt/application_resources.qrc
+new file mode 100644
+index 0000000..299da16
+--- /dev/null
++++ b/CPP/7zip/UI/Qt/application_resources.qrc
+@@ -0,0 +1,5 @@
++<RCC>
++  <qresource prefix="/7zqt">
++    <file alias="application.png">application-icon.png</file>
++  </qresource>
++</RCC>
 diff --git a/CPP/7zip/UI/Qt/fm/QtBenchmarkDialog.cpp b/CPP/7zip/UI/Qt/fm/QtBenchmarkDialog.cpp
 index 6917a20..0a84468 100644
 --- a/CPP/7zip/UI/Qt/fm/QtBenchmarkDialog.cpp
@@ -29251,7 +29390,7 @@ index 6917a20..0a84468 100644
      }
  
 diff --git a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
-index 7b33946..13e246c 100644
+index 7b33946..85ba596 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 @@ -1,3 +1,4 @@
@@ -29268,15 +29407,17 @@ index 7b33946..13e246c 100644
  
  #include "FmIcons.h"
  #include "QtPanel.h"
-@@ -163,7 +164,7 @@ QtFileManagerWindow::QtFileManagerWindow(const UString &leftStart,
+@@ -163,8 +164,8 @@ QtFileManagerWindow::QtFileManagerWindow(const UString &leftStart,
    // archives) and the archive extract worker (encrypted DATA); both worker threads
    // reach it via BlockingQueuedConnection, the GUI thread via DirectConnection.
    _passwordPrompt = new QtPasswordPrompt(this);
 -  setWindowTitle(QStringLiteral("7-Zip File Manager"));
+-  setWindowIcon(FmIcons::windowIcon());            // resource.rc IDI_ICON (FM.ico)
 +  setWindowTitle(QStringLiteral("7-Zip Qt"));
-   setWindowIcon(FmIcons::windowIcon());            // resource.rc IDI_ICON (FM.ico)
++  setWindowIcon(QApplication::windowIcon());  // shared desktop identity + embedded PNG
    resize(1000, 640);
  
+   // --- two panels in a horizontal splitter (App.h: Panels[2]) -------------
 @@ -274,7 +275,7 @@ QtFileManagerWindow::QtFileManagerWindow(const UString &leftStart,
    // CApp::Read). Loaded BEFORE buildMenuBar() so the "2 Panels" item's initial
    // checkmark is correct; the actual show/hide is applied AFTER setFocusedPanel()
@@ -30288,10 +30429,18 @@ index 7f1791c..ec92565 100644
  }
  
 diff --git a/CPP/7zip/UI/Qt/fm/main_fm.cpp b/CPP/7zip/UI/Qt/fm/main_fm.cpp
-index c413f34..68ca329 100644
+index c413f34..1d0db49 100644
 --- a/CPP/7zip/UI/Qt/fm/main_fm.cpp
 +++ b/CPP/7zip/UI/Qt/fm/main_fm.cpp
-@@ -69,7 +69,7 @@
+@@ -42,6 +42,7 @@
+ #include <cstring>
+ 
+ #include <QtWidgets/QApplication>
++#include "../QtApplicationIcon.h"
+ #include <QtGui/QClipboard>           // G.5f : Edit -> Copy read-back
+ #include <QtWidgets/QTreeView>
+ #include <QtWidgets/QListView>
+@@ -69,7 +70,7 @@
  
  #include "../../../../Common/MyString.h"
  #include "../../../../Common/StringConvert.h"
@@ -30300,7 +30449,7 @@ index c413f34..68ca329 100644
  #include "../../../../Windows/PropVariant.h"   // P.3 : NCOM::CPropVariant (dark-probe)
  #include "../../../../Windows/FileDir.h"
  #include "../../../../Windows/FileName.h"
-@@ -371,14 +371,15 @@ static int RunSelfTest()
+@@ -371,14 +372,15 @@ static int RunSelfTest()
              arcOn.isNull(), arcOn != txtOn, onOk ? "PASS" : "FAIL");
          if (!onOk) g9d_ok = false;
  
@@ -30321,7 +30470,7 @@ index c413f34..68ca329 100644
          if (!offOk) g9d_ok = false;
  
          // Toggle back ON restores the per-format icon (live setter repaints).
-@@ -1726,7 +1727,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
+@@ -1726,7 +1728,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
    if (getPhase)
    {
      // Run 2 : a fresh window must restore the persisted single-panel layout.
@@ -30330,7 +30479,7 @@ index c413f34..68ca329 100644
      QtFileManagerWindow win(leftDir, rightDir, /*headless*/ true);
      const bool leftShown  = !win.leftPanel()->isHidden();
      const bool rightShown = !win.rightPanel()->isHidden();
-@@ -1808,7 +1809,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
+@@ -1808,7 +1810,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
        copiedToOther ? 1 : 0, OemUtf8(dstProbe));
  
    // (d) NumPanels==1 must be persisted (CApp::Save).
@@ -30339,7 +30488,7 @@ index c413f34..68ca329 100644
    printf("ONE_PANEL: persistedNumPanels=%d\n", persisted);
  
    // Clean up the probe files (leave the persisted NumPanels==1 for --one-panel-get).
-@@ -3150,6 +3151,17 @@ static int RunLangRetranslateProbe(const UString &leftDir, const UString &rightD
+@@ -3150,6 +3152,17 @@ static int RunLangRetranslateProbe(const UString &leftDir, const UString &rightD
    printf("LANG_RETRANSLATE: File->Open after =\"%s\"\n", after.toUtf8().constData());
    printf("LANG_RETRANSLATE: toolbar Add before=\"%s\"\n", tbBefore.toUtf8().constData());
    printf("LANG_RETRANSLATE: toolbar Add after =\"%s\"\n", tbAfter.toUtf8().constData());
@@ -30357,7 +30506,7 @@ index c413f34..68ca329 100644
    const bool menuChanged = loaded && !after.isEmpty() && after != before;
    const bool tbChanged   = loaded && !tbAfter.isEmpty() && tbAfter != tbBefore;
    printf("LANG_RETRANSLATE: menuChanged=%d toolbarChanged=%d [%s]\n",
-@@ -3415,6 +3427,10 @@ static int RunLangDump()
+@@ -3415,6 +3428,10 @@ static int RunLangDump()
    return 0;
  }
  
@@ -30368,15 +30517,15 @@ index c413f34..68ca329 100644
  int main(int argc, char **argv)
  {
    const char *leftDir = nullptr;
-@@ -3658,6 +3674,7 @@ int main(int argc, char **argv)
+@@ -3658,6 +3675,7 @@ int main(int argc, char **argv)
      qputenv("QT_QPA_PLATFORM", "offscreen");
  
    QApplication app(argc, argv);
-+  QGuiApplication::setDesktopFileName(QStringLiteral("org.7zqt.linux"));
++  QtSetApplicationIdentity();
  
    // Icon-theme fallback. The per-type file icons come from QIcon::fromTheme(), which
    // needs a current icon-theme NAME. On a normal desktop the platform-theme plugin
-@@ -3724,6 +3741,12 @@ int main(int argc, char **argv)
+@@ -3724,6 +3742,12 @@ int main(int argc, char **argv)
      app.setPalette(p);
    }
  
@@ -30390,10 +30539,17 @@ index c413f34..68ca329 100644
      return RunSelfTest();
  
 diff --git a/CPP/7zip/UI/Qt/main_7zqt.cpp b/CPP/7zip/UI/Qt/main_7zqt.cpp
-index 149c9be..46c390b 100644
+index 149c9be..c1edff2 100644
 --- a/CPP/7zip/UI/Qt/main_7zqt.cpp
 +++ b/CPP/7zip/UI/Qt/main_7zqt.cpp
-@@ -34,6 +34,8 @@
+@@ -28,12 +28,15 @@
+ #include "../Common/IFileExtractCallback.h"  // IFolder*ExtractCallback / IGetProp IIDs
+ 
+ #include <QtWidgets/QApplication>
++#include "QtApplicationIcon.h"
+ #include <QtCore/QCoreApplication>   // P.2 : Lang dir
+ #include <QtCore/QDir>
+ #include <QtCore/QFileInfo>
  #include <QtCore/QSettings>          // P.2 : [Options] Lang
  #include <QtCore/QString>
  
@@ -30402,7 +30558,7 @@ index 149c9be..46c390b 100644
  #include "QtLang.h"                  // P.2 : QtLang_LoadFile (translate the dialogs)
  #include "../GUI/ExtractRes.h"       // G.1l : IDS_MEM_ERROR / IDS_UNSUPPORTED_ARCHIVE_TYPE / IDS_UPDATE_NOT_SUPPORTED
  
-@@ -450,41 +452,46 @@ static int Run7zqt(const UStringVector &commandStrings, bool headless)
+@@ -450,41 +453,46 @@ static int Run7zqt(const UStringVector &commandStrings, bool headless)
  // without dragging the FM-only QtFmSettings TU into this binary.
  static void LoadLangFor7zqt()
  {
@@ -30439,7 +30595,7 @@ index 149c9be..46c390b 100644
  int main(int argc, char *argv[])
  {
    QApplication app(argc, argv);
-+  QGuiApplication::setDesktopFileName(QStringLiteral("org.7zqt.linux"));
++  QtSetApplicationIdentity();
  
    LoadLangFor7zqt();   // P.2 : translate dialogs per [Options] Lang (English default)
  

@@ -61,11 +61,16 @@ for category in wayland-shell-integration wayland-decoration-client wayland-grap
 done
 libs=()
 while IFS= read -r -d '' lib; do libs+=(--library "$lib"); done < <(find "$APPDIR/usr/lib" "$APPDIR/usr/plugins" -name '*.so' -type f -print0)
+cp "$ROOT/packaging/7zqt.png" "$WRAP/org.7zqt.linux.png"
 "$TOOLS/linuxdeploy.AppImage" --appdir "$APPDIR" \
   --executable "$APPDIR/usr/bin/7zqt" --executable "$APPDIR/usr/bin/7zqt_fm" \
   --executable "$APPDIR/usr/bin/7zz" --executable "$APPDIR/usr/bin/python3" \
-  --desktop-file "$ROOT/packaging/org.7zqt.linux.desktop" --icon-file "$ROOT/packaging/7zqt.png" \
+  --desktop-file "$ROOT/packaging/org.7zqt.linux.desktop" --icon-file "$WRAP/org.7zqt.linux.png" \
   "${libs[@]}" --plugin qt
+# Match the Wayland app ID / desktop basename, including theme lookup in Plasma.
+mkdir -p "$APPDIR/usr/share/icons/hicolor/128x128/apps"
+cp "$ROOT/packaging/7zqt.png" "$APPDIR/usr/share/icons/hicolor/128x128/apps/org.7zqt.linux.png"
+cp "$ROOT/packaging/7zqt.png" "$APPDIR/org.7zqt.linux.png"
 cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
 cp "$ROOT/packaging/7zqt.png" "$APPDIR/.DirIcon"
 # Include redistribution notices and a precise build-package inventory.

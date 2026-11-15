@@ -4,6 +4,10 @@ Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Unterstützte Integ
 
 **[Aktuelle Test-AppImage](test-builds/README.md)** · **[Dialogprüfung mit Bildern](docs/DIALOG_AUDIT.md)** · **[Desktop-Unterstützung und Testgrenzen](docs/DESKTOP_SUPPORT.md)**
 
+## Icon-Korrektur in UI5
+
+Gemeinsames eingebettetes PNG-Fenstericon für Dateimanager und eigenständige Dialoge; Iconname und Desktop-Kennung sind `org.7zqt.linux`. Der Installer aktualisiert bestehende UI4-Installationen und installiert das passende Theme-Icon. [Prüfung und Grenzen](docs/WINDOW_ICONS.md).
+
 ## Änderungen in UI4
 
 - Projektverzeichnis `7zqt-linux/`, verwaltete AppImage unter `${XDG_DATA_HOME:-~/.local/share}/7zqt/7zqt.AppImage`, Anwendungsstarter `org.7zqt.linux.desktop`.
@@ -16,17 +20,17 @@ Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Unterstützte Integ
 ## Start und Installation
 
 ```bash
-chmod +x 7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage
-./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage
+chmod +x 7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage
 # Ohne FUSE:
-./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage --appimage-extract-and-run
 ```
 
 Außerhalb des verwalteten Ordners bietet die AppImage **Installieren und Download entfernen**, **Download behalten** oder **Abbrechen** an. Entfernt wird der Download erst nach Prüfung der installierten Kopie. Danach startet die verwaltete AppImage direkt.
 
 ```bash
-./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run --7zqt-integration-status
-./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run --7zqt-uninstall
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage --appimage-extract-and-run --7zqt-integration-status
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage --appimage-extract-and-run --7zqt-uninstall
 ```
 
 ## Quellaufbau

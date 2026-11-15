@@ -1,4 +1,31 @@
-# UI4-Test-AppImage: Linux-Desktops und Übersetzungen
+# UI5-Test-AppImage: Fenster- und Taskleisten-Icon
+
+**[7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage](7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage)**
+
+Größe: 49,424,888 Bytes. SHA256:
+
+```text
+9a7d9e6536ba2ae64f86d0904d996cf829f552df9153de72966976c9ba0a03b6
+```
+
+```bash
+chmod +x 7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage
+# Ohne FUSE:
+./7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage --appimage-extract-and-run
+```
+
+Die Installation aktualisiert die verwaltete AppImage und Desktop-/Icon-Dateien. Ein eingebettetes PNG liefert auch ohne verfügbares Host-Icon-Theme Fenstericons. App-ID, Desktop-Datei und neues Theme-Icon heißen gemeinsam `org.7zqt.linux`.
+
+**OK:** 73 Regressionstests einschließlich UI4-Iconmigration/Fremddateischutz; tatsächliche Fenstericon-Pixel und Desktop-Zuordnung für Dateimanager, Installer und Kompressionsdialog aus dieser AppImage; X11 und Weston/Wayland; Installation, wiederholter Start, Verschieben des Downloads und Deinstallation. Der Icon-Test weist den fehlenden Installer-Iconexport in der bisherigen UI4 nach.
+
+**NOT TESTED:** Die sichtbare Taskleiste einer vollständigen Plasma-Sitzung und vollständige aktuelle GNOME-/Hyprland-/Cinnamon-Sitzungen. Die geprüften Icon-/Desktop-Schnittstellen ersetzen diese Sitzungsprüfung nicht. [Details](../docs/WINDOW_ICONS.md).
+
+**BLOCKED:** Produktionsfreigabe bleibt offen; experimenteller Testbuild.
+
+---
+
+## Bisherige UI4-Test-AppImage: Linux-Desktops und Übersetzungen
 
 **[7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage](7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage)**
 
