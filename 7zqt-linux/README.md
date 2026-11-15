@@ -11,7 +11,7 @@ Gemeinsames eingebettetes PNG-Fenstericon für Dateimanager und eigenständige D
 ## Änderungen in UI4
 
 - Projektverzeichnis `7zqt-linux/`, verwaltete AppImage unter `${XDG_DATA_HOME:-~/.local/share}/7zqt/7zqt.AppImage`, Anwendungsstarter `org.7zqt.linux.desktop`.
-- Migration der bisherigen Plasma-Installation nach Kennzeichnungs-/SHA256-Prüfung; fremde Menüdateien bleiben erhalten. Die alten Test-Downloads bleiben unter [`../7zqt-plasma6/test-builds/`](../7zqt-plasma6/test-builds/) erreichbar.
+- Migration der bisherigen Plasma-Installation nach Kennzeichnungs-/SHA256-Prüfung; fremde Menüdateien bleiben erhalten. Die alten Test-Downloads bleiben unter [`https://github.com/ds23238/CodexFiles/tree/26e44927f83a652cece38a14a5444e6c1680c84f/7zqt-plasma6/test-builds/`](https://github.com/ds23238/CodexFiles/tree/26e44927f83a652cece38a14a5444e6c1680c84f/7zqt-plasma6/test-builds/) erreichbar.
 - Kontextmenüs für Dolphin, Nautilus und Nemo. Für Nautilus wird das Systempaket `nautilus-python` benötigt (oft `python3-nautilus` genannt); ein Hinweis erscheint beim Installieren unter GNOME. Ein laufender Nautilus muss danach neu gestartet werden. Der Installer beendet keine Dateimanager-Sitzung.
 - Gemeinsame Sprachauswahl für Archivprogramm und 7zFM, ergänzte deutsche Qt-Texte und Qt-eigene Dialogübersetzung. Originale Sprachdateien bleiben enthalten; systematisch geprüft werden hier **Deutsch und Englisch**.
 - 36 Ansichten einschließlich 7zFM, fünf Optionsseiten, Komprimieren/Entpacken, Passwort, Überschreiben, Speicherabfrage, Link, Aufteilen, Benchmark, Prüfsummen, Dateiauswahl und Rückfragen werden als echte Dialoge erfasst und gegen verbliebene englische Bedientexte geprüft.
@@ -36,7 +36,7 @@ Außerhalb des verwalteten Ordners bietet die AppImage **Installieren und Downlo
 ## Quellaufbau
 
 ```bash
-git clone https://github.com/ds23238/CodexFiles.git
+git clone --branch 7zqt-linux https://github.com/ds23238/CodexFiles.git
 cd CodexFiles/7zqt-linux
 sudo apt-get update
 sudo apt-get install -y git build-essential cmake ninja-build pkg-config \

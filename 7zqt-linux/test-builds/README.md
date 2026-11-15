@@ -63,4 +63,4 @@ Beim Start außerhalb von `${XDG_DATA_HOME:-~/.local/share}/7zqt/7zqt.AppImage` 
 
 Für die direkte Nautilus-Kontextmenü-Erweiterung ist `nautilus-python` / `python3-nautilus` nötig. Der Installer weist unter GNOME darauf hin und beendet keine laufende Dateimanager-Sitzung. Die App selbst benötigt diese optionale Erweiterung nicht.
 
-Die bisherigen Testdateien bleiben unter [7zqt-plasma6/test-builds](../../7zqt-plasma6/test-builds/) erhalten. Die neue Datei wurde nach dem unveränderten `--test-build`-Ablauf um den Buildnamen `ui4-desktop-test` ergänzt.
+Die bisherigen Testdateien bleiben unter [7zqt-plasma6/test-builds](https://github.com/ds23238/CodexFiles/tree/26e44927f83a652cece38a14a5444e6c1680c84f/7zqt-plasma6/test-builds/) erhalten. Die neue Datei wurde nach dem unveränderten `--test-build`-Ablauf um den Buildnamen `ui4-desktop-test` ergänzt.
