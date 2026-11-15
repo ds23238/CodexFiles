@@ -113,7 +113,18 @@ jetzt einen blockierenden Funktor und bewahrt GUI-Thread sowie Lebensdauer der
 Stack-Ausgabeparameter. [Ursprünglicher CI-Fehler](logs/ci-ubuntu-qt64-initial.log),
 [lokaler Build der Korrektur](logs/qt-compat-build.log). Die vorherigen Clean-Build-
 Logs beziehen sich auf den Stand vor dieser kleinen Kompatibilitätskorrektur;
-der erneute GitHub-Clean-Build prüft den abschließenden Stand separat.
+der [erneute GitHub-Clean-Build](https://github.com/ds23238/CodexFiles/actions/runs/43668613728)
+auf Quellcommit `216058c5291bdb13bd6e43efea51c50c7539edb4` hat den abschließenden
+Stand erfolgreich gebaut. Auch native Tests, X11-Dialogmatrix und Wayland-Test
+bestehen dort mit Qt6.4. [Bestätigte Schrittstatus](logs/ci-ubuntu-qt64-steps.json).
+
+Der gesamte Workflow ist trotzdem **FAILURE**: Der anschließende Upload der
+19 Belegdateien scheitert an der ausgeschöpften **GitHub-Actions-Artefaktquote**
+des Kontos. [Originalmeldung](logs/ci-artifact-quota.log). Dieser Fehler wird
+nicht durch Überspringen/Grünsetzen des Uploadschritts verdeckt. Bestehende
+fremde Artefakte wurden nicht gelöscht. Die lokalen Originalbelege liegen
+bereits als versionierte Dateien in dieser privaten Quellabgabe. Nachfolgende
+reine Berichtsnachträge ändern den in CI geprüften Programmcode nicht.
 
 Der Qt-Harness prüft jetzt außerdem den echten `IArchiveRequestMemoryUseCallback`
 aus einem Worker-Thread: sichtbarer Speicherdialog, Abbrechen im GUI-Thread,

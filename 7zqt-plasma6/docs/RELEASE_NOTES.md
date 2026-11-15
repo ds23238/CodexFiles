@@ -20,3 +20,8 @@ sind noch nicht vollständig abgenommen. Kein production-ready-Status,
 keine Signatur und keine AppImage-SHA256. Der Entwurf der Paketierung ist
 nicht durch einen erfolgreich gebündelten und auf frischer Zieldistro
 getesteten Lauf belegt.
+
+Zusätzliche CI-Abnahme: Ubuntu24.04/Qt6.4 baut und besteht native Tests,
+Dialogmatrix und Weston-Wayland-Test auf Quellcommit 216058c. Der gesamte
+Workflow bleibt wegen ausgeschöpfter GitHub-Artefaktquote fehlgeschlagen;
+Details und belegte Schrittstatus stehen im BUILD_REPORT.
