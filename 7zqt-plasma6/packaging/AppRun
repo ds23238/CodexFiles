@@ -33,7 +33,7 @@ case "${1:-}" in
   --7zqt-action)
     shift
     [[ -n "${APPIMAGE:-}" ]] || { echo 'AppImage path missing.' >&2; exit 2; }
-    exec /usr/bin/env python3 "$INTEGRATION/bridge.py" --appimage "$APPIMAGE" "$@"
+    exec /usr/bin/env python3 "$INTEGRATION/bridge.py" --binary "$BIN/7zqt" "$@"
     ;;
   --7zqt-uninstall)
     exec /usr/bin/env python3 "$INTEGRATION/install.py" --uninstall

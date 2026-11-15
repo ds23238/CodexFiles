@@ -15,8 +15,8 @@ und Lizenzvermerke bleiben erhalten.
   überarbeitet. Neue Projektänderungen und Tests unter LGPL-2.1-or-later;
   bestehende Rechte und Vermerke werden dadurch nicht eingeschränkt.
 - Build-/Testumgebung: Debian 13, Qt 6.8.2, KDE Frameworks 6.13,
-  Dolphin 25.04.3. Diese Abhängigkeiten werden **nicht** im Git-Repository
-  als Binärdateien mitgeliefert. Ihre jeweiligen Debian-Lizenztexte liegen
+  Dolphin 25.04.3. Das experimentelle Test-AppImage bündelt Qt/Python und benötigte Bibliotheken.
+  Ihre Debian-Lizenztexte werden darin mitgeliefert; im Runner liegen sie
   in der Testumgebung unter `/usr/share/doc/<Paket>/copyright`.
 
 Vor einer Binärauslieferung sind die tatsächlichen gebündelten Qt-, Python-,

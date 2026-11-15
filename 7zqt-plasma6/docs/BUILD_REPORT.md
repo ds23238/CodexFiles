@@ -1,6 +1,6 @@
 # Build- und Abnahmebericht
 
-**15.11.2026, Gesamtstatus: BLOCKED für AppImage/Release.**
+**15.11.2026: experimentelles Test-AppImage vorhanden; Produktionsfreigabe weiterhin BLOCKED.**
 Dies ist ein implementierter und geprüfter **Quellzwischenstand**, keine
 vollständige Abnahme aller im Auftrag verlangten Desktop-/Paketierungsfunktionen.
 Abgabeziel: privates Repository `ds23238/CodexFiles`, Branch `main`,
@@ -8,6 +8,40 @@ Projektpfad `7zqt-plasma6/`. Die erste Quellabgabe ist als Commit
 `b83f026d75c6e71c3d62e52103576e575e6f6169` per Push und GitHub-API bestätigt.
 Nachfolgende Kompatibilitätskorrekturen stehen in den folgenden Commits auf main;
 die begleitende Meldung nennt den endgültig bestätigten HEAD.
+
+## Nachtrag: ausdrücklich angefordertes Test-AppImage
+
+Der Auftraggeber hat anschließend ausdrücklich erlaubt, trotz offener
+Produktions-Gates ein **zu testendes AppImage zu bauen und direkt zu committen**.
+Der Builder bietet dafür den gekennzeichneten Modus `--test-build`; reguläre
+Produktionspaketierung bleibt gesperrt. [Download/Testanleitung](../test-builds/README.md),
+[Image-Prüfsumme](../test-builds/SHA256SUMS).
+
+Das Image ist 47.991.288 Bytes groß (45,8 MiB), enthält Engine 26.06, Qt, Python,
+XCB, Offscreen und die vollständigen clientseitigen Wayland-Integrationsplugins.
+Der separiert heruntergeladene AppImage-Runtime ist per SHA256 fixiert.
+Dateirechte wurden für andere ausführende Benutzer korrigiert; Lizenztexte,
+Paketquellen-/Versionsliste und Testversionshinweis sind im Image enthalten.
+Der interne Menüdispatcher startet die bereits gebündelte Binary direkt,
+vermeidet also ein unnötiges erneutes Öffnen desselben Images.
+
+**51 Tests PASS**, wobei die 13 Engine-Tests über exakt das ausgelieferte
+AppImage laufen. Zusätzlich bestehen der echte Erst-/Zweitstart im isolierten
+Profil, unveränderte Datei-Hashes/mtimes beim Zweitstart, Aktion über die stabile
+Kopie nach Umbenennen des Downloads und Deinstallation bei erhaltenem fremdem
+Menü. Der tatsächliche FM startet sichtbar unter X11 und rendert unter Weston/
+Wayland eine echte Fensteraufnahme. FUSE-freie Ausführung wurde verwendet;
+echtes FUSE-Mounting und die vollständige Plasma6-Zieldistro bleiben offen.
+
+Belege: [51 Tests](logs/test-appimage-all-tests.log),
+[Build](logs/test-appimage-build.log), [Lifecycle](logs/test-appimage-lifecycle.log),
+[GUI](logs/test-appimage-gui.log),
+[Wayland-Aufnahme](SCREENSHOTS/test-appimage/appimage-wayland.png).
+Ein vorheriger Wayland-FM-Selbsttest scheiterte ausschließlich an Clipboard-
+Tests bei Westons fehlendem Eingabegerät (`no wl_seats`). Dieser nicht bestandene
+Versuch bleibt [protokolliert](logs/test-appimage-wayland-clipboard-initial.log);
+der endgültige Wayland-GUI-Nachweis verwendet den echten Screenshotpfad des FM.
+Keine Produktionsfreigabe und kein GitHub-Release werden daraus abgeleitet.
 
 ## Umgebung und Quellen
 
@@ -155,17 +189,17 @@ bleiben Release-Hindernisse. Gemischte Einträge sind bewusst nicht grün.
 | D01 | OK / NOT TESTED | Untermenü in echtem Dolphin/KIO6.13; Zusammenführung beider MIME-Menüs und KF6.29/6.30 noch nicht vollständig geprüft |
 | D02 | OK / NOT TESTED | echte einzelne ZIP-Menüaktion plus Engine-/Argumenttests; alle Datei-/Ordner-/Multiselect-/Archivvarianten als Dolphin-Klickpfade offen |
 | D03 | BLOCKED | kbuildsycoca6 und ausführbare Menüs vorhanden; Standard-Validator beanstandet KDE-Erweiterungen, siehe Log |
-| D04 | NOT TESTED | AppRun-Erst-/Zweitstart nur mit Stub getestet, kein wirkliches AppImage |
-| D05 | NOT TESTED | stabile Kopie implementiert/Unit-getestet; Verschieben echten Images offen |
-| D06 | OK / NOT TESTED | Schutz fremder Dateien und Rückbau Unit-getestet; echter Image-Lebenszyklus offen |
-| D07 | NOT TESTED | Dispatcher-/Menürouting getestet, noch kein tatsächliches Image |
-| P01 | NOT TESTED | native Qt-X11/Wayland-Läufe bestanden; kein AppImage-Startnachweis |
+| D04 | OK / Testprofil | tatsächliches Test-AppImage, normaler Dispatcher mit --selftest, idempotenter Zweitstart; vollständige Zieldistro offen |
+| D05 | OK | tatsächliches Image umbenannt; stabile Kopie erzeugt und testet ZIP weiterhin |
+| D06 | OK / Testprofil | tatsächliches Image entfernt eigene Integration und erhält fremdes Menü |
+| D07 | OK / NOT TESTED | echter --exec-/--action-Pfad des Images geprüft; vollständige Dolphin-Klickmatrix mit Image noch offen |
+| P01 | OK / Testumgebung | tatsächliche Image-GUI unter X11 und Weston/Wayland gestartet; kein vollständiger Plasma-Zieldistrotest |
 | P02 | BLOCKED | vollständige frische Plasma6-Zieldistro nicht abgenommen |
-| P03 | NOT TESTED | Python-/Qt-Bundlingentwurf vorhanden; saubere Zielruntime nicht geprüft |
+| P03 | OK / NOT TESTED | Qt/Python gebündelt, Image-Installer und GUI geprüft; saubere Zieldistro offen |
 | S01 | OK / NOT TESTED | vollständige 26.06-Engine integriert und Regressionstests bestanden; RAR-Korpus/weiterer Security-Review offen |
 | S02 | OK / NOT TESTED | Quelllizenzen/Attribution mitgeliefert; endgültiger Bundle-Lizenzreview offen |
 | R01 | OK | Quellabgabe b83f026 auf main per GitHub-API bestätigt; aktuelle Korrekturen in nachfolgenden Commits |
-| R02 | BLOCKED | kein AppImage erzeugt, kein Release publiziert |
+| R02 | BLOCKED / Testbuild | experimentelles AppImage direkt im Git; kein Produktionsrelease |
 | R03 | OK | reproduzierbare Quellen, Tests, Logs, Screenshots und dieser Bericht |
 
 KWin Wayland kann im eingeschränkten Container nicht ausgeführt werden:
@@ -176,15 +210,14 @@ prüft die Qt-Wayland-Funktion, erfüllt aber das vollständige Plasma-Gate nich
 
 ## Paketierung und nächste notwendige Abnahme
 
-Kein AppImage, kein Release-Asset, keine AppImage-SHA256 und keine Signatur
-vorhanden. `docs/acceptance.json` hält die offenen Gates maschinenlesbar fest;
-der Builder verweigert Imageerstellung, solange diese nicht mit Belegen und
-passendem Quellhash bestanden sind. Der Paketierungsentwurf mit gebündeltem
-Python und Qt wurde nicht end-to-end ausgeführt. Es gibt ausdrücklich kein
-production-ready-Versprechen.
+Das experimentelle Test-AppImage und seine SHA256 sind jetzt unter `test-builds/`
+vorhanden. Es gibt weiterhin kein Produktions-Release-Asset und keine Signatur.
+`docs/acceptance.json` hält die offenen Produktions-Gates maschinenlesbar fest;
+der Standard-Builder verweigert die Erstellung regulärer Releasepakete.
+Der ausdrückliche Testmodus ermöglicht nur den gekennzeichneten Kandidaten.
 
 Auf geeigneter Plasma6-Zieldistro fehlen: vollständige interaktive Abnahme und
 Menümatrix, Klärung/gezielte Validierung der KDE-Desktop-Erweiterungen, RAR-/weitere
-Security-Regression, fertiger Bundle-Lizenzreview, dann Paketierung und echte
-AppImage-Tests (Kaltstart, Zweitstart, Verschieben, Rückbau, saubere Hostabhängigkeiten,
+Security-Regression, abschließender Bundle-Lizenzreview sowie die noch ausstehenden
+AppImage-/Zieldistrotests (Kaltstart, Zweitstart, Verschieben, Rückbau, saubere Hostabhängigkeiten,
 X11 und Wayland). Erst danach ist ein GitHub-Release zulässig.

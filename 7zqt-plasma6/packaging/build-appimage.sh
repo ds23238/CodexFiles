@@ -2,7 +2,14 @@
 # Packaging candidate only. Publishing requires separate actual image acceptance.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
-python3 "$ROOT/scripts/release-gate.py"
+TEST_BUILD=0
+if [[ "${1:-}" == --test-build ]]; then
+  TEST_BUILD=1
+  shift
+  echo 'EXPERIMENTAL TEST BUILD: explicitly requested; full desktop acceptance is incomplete.'
+else
+  python3 "$ROOT/scripts/release-gate.py"
+fi
 SOURCE="$(cd "${1:?source directory}" && pwd -P)"
 BUILD="$(cd "${2:?tested build directory}" && pwd -P)"
 OUT="${3:-$ROOT/dist}"
@@ -38,15 +45,37 @@ trap 'rm -rf "$APPDIR" "$WRAP"' EXIT
 printf '#!/bin/sh\nexec "%s" "$@"\n' "$TOOLS/linuxdeploy-plugin-qt.AppImage" > "$WRAP/linuxdeploy-plugin-qt"
 chmod +x "$WRAP/linuxdeploy-plugin-qt"
 export PATH="$WRAP:$PATH"
-export EXTRA_PLATFORM_PLUGINS='libqwayland-egl.so;libqwayland-generic.so'
+export EXTRA_PLATFORM_PLUGINS='libqwayland-egl.so;libqwayland-generic.so;libqoffscreen.so'
+# Wayland platforms dynamically load shell/decoration/graphics integrations;
+# these are not visible in the platform plugin's ELF dependency list.
+QT_PLUGINS="$("${QMAKE:-qmake6}" -query QT_INSTALL_PLUGINS)"
+for category in wayland-shell-integration wayland-decoration-client wayland-graphics-integration-client; do
+  [[ -d "$QT_PLUGINS/$category" ]]
+  mkdir -p "$APPDIR/usr/plugins/$category"
+  cp -a "$QT_PLUGINS/$category/." "$APPDIR/usr/plugins/$category/"
+done
 libs=()
-while IFS= read -r -d '' lib; do libs+=(--library "$lib"); done < <(find "$APPDIR/usr/lib" -name '*.so' -type f -print0)
+while IFS= read -r -d '' lib; do libs+=(--library "$lib"); done < <(find "$APPDIR/usr/lib" "$APPDIR/usr/plugins" -name '*.so' -type f -print0)
 "$TOOLS/linuxdeploy.AppImage" --appdir "$APPDIR" \
   --executable "$APPDIR/usr/bin/7zqt" --executable "$APPDIR/usr/bin/7zqt_fm" \
   --executable "$APPDIR/usr/bin/7zz" --executable "$APPDIR/usr/bin/python3" \
-  --desktop-file "$ROOT/packaging/7zqt-plasma6.desktop" --icon-file "$ROOT/packaging/7zqt-plasma6.svg" \
+  --desktop-file "$ROOT/packaging/7zqt-plasma6.desktop" --icon-file "$ROOT/packaging/7zqt-plasma6.png" \
   "${libs[@]}" --plugin qt
 cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
+cp "$ROOT/packaging/7zqt-plasma6.png" "$APPDIR/.DirIcon"
+# Include redistribution notices and a precise build-package inventory.
+mkdir -p "$APPDIR/usr/share/7zqt-plasma6/third-party-licenses"
+for copyright in /usr/share/doc/*/copyright; do
+  [[ -f "$copyright" ]] || continue
+  package="${copyright%/copyright}"; package="${package##*/}"
+  cp -L "$copyright" "$APPDIR/usr/share/7zqt-plasma6/third-party-licenses/$package.txt"
+done
+cp -a /usr/share/common-licenses "$APPDIR/usr/share/7zqt-plasma6/"
+dpkg-query -W -f='${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n' > "$APPDIR/usr/share/7zqt-plasma6/build-packages.tsv"
+cp "$ROOT/upstream.lock" "$ROOT/LICENSE_NOTICES.md" "$APPDIR/usr/share/7zqt-plasma6/"
+if [[ "$TEST_BUILD" == 1 ]]; then
+  printf 'EXPERIMENTAL TEST BUILD, not a production release. Full Plasma acceptance remains incomplete.\n' > "$APPDIR/usr/share/7zqt-plasma6/TEST_BUILD_NOTICE.txt"
+fi
 for platform in libqxcb.so libqwayland-generic.so; do
   [[ -n "$(find "$APPDIR" -name "$platform" -print -quit)" ]]
 done
@@ -54,9 +83,12 @@ APPDIR="$APPDIR" QT_QPA_PLATFORM=offscreen "$APPDIR/AppRun" --7zqt-exec 7zqt_fm 
 # Explicitly verify that the copied Python runs without host PythonHOME/paths.
 PYTHONHOME="$APPDIR/usr" LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/x86_64-linux-gnu" \
   "$APPDIR/usr/bin/python3" -I -c 'import argparse,fcntl,hashlib,json,pathlib,subprocess,urllib.parse'
-OUTPUT="$OUT/7zqt-plasma6-26.06-x86_64.AppImage"
+SUFFIX=
+[[ "$TEST_BUILD" == 1 ]] && SUFFIX=-experimental-test
+OUTPUT="$OUT/7zqt-plasma6-26.06${SUFFIX}-x86_64.AppImage"
 [[ ! -e "$OUTPUT" ]] || { echo 'Refusing to overwrite an existing artifact.' >&2; exit 2; }
-"$TOOLS/appimagetool.AppImage" "$APPDIR" "$OUTPUT"
+chmod -R a+rX "$APPDIR"
+"$TOOLS/appimagetool.AppImage" --runtime-file "$TOOLS/runtime.AppImage" "$APPDIR" "$OUTPUT"
 file "$OUTPUT"
 sha256sum "$OUTPUT" > "$OUTPUT.sha256"
 echo 'CANDIDATE ONLY: first-start, relocation, uninstall, X11/Wayland and clean Plasma distro tests required before publishing.'

@@ -71,6 +71,14 @@ class AppRunTests(unittest.TestCase):
         self.assertFalse(d.exists())
         self.assertFalse((self.data / '7zqt-plasma6/7zqt.AppImage').exists())
 
+    def test_action_dispatch_uses_bundled_binary_without_reentering_image(self):
+        selected = self.root / 'file with spaces.txt'
+        selected.write_text('test')
+        out = self.run_image('--7zqt-action', 'hash-sha256', str(selected))
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn('7zqt:h -scrcSHA256 -spd ', self.log.read_text())
+        self.assertFalse(self.data.exists())
+
     def test_reject_other_bundled_program(self):
         out = self.run_image('--7zqt-exec','rm','-rf','/tmp')
         self.assertEqual(out.returncode, 2)

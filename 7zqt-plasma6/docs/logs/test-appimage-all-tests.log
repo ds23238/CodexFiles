@@ -1,0 +1,65 @@
+test_action_dispatch_uses_bundled_binary_without_reentering_image (test_apprun.AppRunTests.test_action_dispatch_uses_bundled_binary_without_reentering_image) ... ok
+test_exec_dispatch_is_not_reinstalled (test_apprun.AppRunTests.test_exec_dispatch_is_not_reinstalled) ... ok
+test_first_run_installs_and_starts_manager (test_apprun.AppRunTests.test_first_run_installs_and_starts_manager) ... ok
+test_flat_fallback_and_reversal (test_apprun.AppRunTests.test_flat_fallback_and_reversal) ... ok
+test_reject_other_bundled_program (test_apprun.AppRunTests.test_reject_other_bundled_program) ... ok
+test_7z_roundtrip_special_names (test_backend.BackendTests.test_7z_roundtrip_special_names) ... ok
+test_add_dialog_7z (test_backend.BackendTests.test_add_dialog_7z) ... ok
+test_add_dialog_respects_zip_format (test_backend.BackendTests.test_add_dialog_respects_zip_format) ... ok
+test_cancel_does_not_delete_sources (test_backend.BackendTests.test_cancel_does_not_delete_sources) ... ok
+test_corrupt_archive_rejected (test_backend.BackendTests.test_corrupt_archive_rejected) ... ok
+test_encrypted_headers_and_wrong_password (test_backend.BackendTests.test_encrypted_headers_and_wrong_password) ... ok
+test_hash_methods (test_backend.BackendTests.test_hash_methods) ... ok
+test_real_bridge_literal_wildcard_collision_and_duplicate_selection (test_backend.BackendTests.test_real_bridge_literal_wildcard_collision_and_duplicate_selection) ... ok
+test_traversal_and_symlink_cannot_write_outside_destination (test_backend.BackendTests.test_traversal_and_symlink_cannot_write_outside_destination) ... ok
+test_update (test_backend.BackendTests.test_update) ... ok
+test_volumes (test_backend.BackendTests.test_volumes) ... ok
+test_zip_aes (test_backend.BackendTests.test_zip_aes) ... ok
+test_zip_roundtrip_independent_python (test_backend.BackendTests.test_zip_roundtrip_independent_python) ... ok
+test_add_dialog (test_integration.TestBridge.test_add_dialog) ... ok
+test_appimage_invocation (test_integration.TestBridge.test_appimage_invocation) ... ok
+test_collision_unique (test_integration.TestBridge.test_collision_unique) ... ok
+test_extract_modes (test_integration.TestBridge.test_extract_modes) ... ok
+test_file_url (test_integration.TestBridge.test_file_url) ... ok
+test_hash_test (test_integration.TestBridge.test_hash_test) ... ok
+test_multiple_unicode (test_integration.TestBridge.test_multiple_unicode) ... ok
+test_open_archive_uses_file_manager (test_integration.TestBridge.test_open_archive_uses_file_manager) ... ok
+test_reject_dirs_for_extract (test_integration.TestBridge.test_reject_dirs_for_extract) ... ok
+test_reject_nonexisting (test_integration.TestBridge.test_reject_nonexisting) ... ok
+test_reject_remote (test_integration.TestBridge.test_reject_remote) ... ok
+test_selection_spanning_root_never_writes_to_root (test_integration.TestBridge.test_selection_spanning_root_never_writes_to_root) ... ok
+test_special_leading_filename_does_not_become_7zip_switch_or_listfile (test_integration.TestBridge.test_special_leading_filename_does_not_become_7zip_switch_or_listfile) ... ok
+test_appimage_copy_uninstall (test_integration.TestInstaller.test_appimage_copy_uninstall) ... ok
+test_does_not_overwrite_foreign_file (test_integration.TestInstaller.test_does_not_overwrite_foreign_file) ... ok
+test_flat_mode_persists (test_integration.TestInstaller.test_flat_mode_persists) ... ok
+test_menus_and_idempotence (test_integration.TestInstaller.test_menus_and_idempotence) ... ok
+test_submenu_default_does_not_guess_kio_version (test_integration.TestInstaller.test_submenu_default_does_not_guess_kio_version) ... ok
+test_missing_acceptance_stops_before_packaging_or_tool_downloads (test_release_gate.ReleaseGateTest.test_missing_acceptance_stops_before_packaging_or_tool_downloads) ... ok
+test_dangling_symlink_is_name_collision (test_security.SecurityTests.test_dangling_symlink_is_name_collision) ... ok
+test_dangling_symlink_menu_is_never_replaced (test_security.SecurityTests.test_dangling_symlink_menu_is_never_replaced) ... ok
+test_dot_archive_does_not_escape_parent (test_security.SecurityTests.test_dot_archive_does_not_escape_parent) ... ok
+test_exec_escaping_preserves_desktop_line_boundaries (test_security.SecurityTests.test_exec_escaping_preserves_desktop_line_boundaries) ... ok
+test_file_url_query_rejected (test_security.SecurityTests.test_file_url_query_rejected) ... ok
+test_foreign_image_preserved_on_install_and_uninstall (test_security.SecurityTests.test_foreign_image_preserved_on_install_and_uninstall) ... ok
+test_foreign_menu_conflict_causes_no_partial_install (test_security.SecurityTests.test_foreign_menu_conflict_causes_no_partial_install) ... ok
+test_literal_tilde_is_not_expanded (test_security.SecurityTests.test_literal_tilde_is_not_expanded) ... ok
+test_mixed_parents_store_relative_subtree (test_security.SecurityTests.test_mixed_parents_store_relative_subtree) ... ok
+test_modified_managed_image_preserved (test_security.SecurityTests.test_modified_managed_image_preserved) ... ok
+test_selection_across_root_fails_explicitly (test_security.SecurityTests.test_selection_across_root_fails_explicitly) ... ok
+test_symlink_state_directory_is_rejected (test_security.SecurityTests.test_symlink_state_directory_is_rejected) ... ok
+test_uninstall_preflights_all_files (test_security.SecurityTests.test_uninstall_preflights_all_files) ... ok
+test_wildcards_are_literal_for_add_and_hash (test_security.SecurityTests.test_wildcards_are_literal_for_add_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 9.059s
+
+OK
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-s9h93i1r/application data with spaces/kio/servicemenus
+Modus: flache Einträge
+Neu installiert/aktualisiert: 3
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-s9h93i1r/application data with spaces/kio/servicemenus
+Modus: flache Einträge
+Neu installiert/aktualisiert: 0
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-s9h93i1r/application data with spaces/kio/servicemenus
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 2

@@ -1,6 +1,11 @@
 # 7-Zip Qt für KDE Plasma 6
 
-**Status: geprüfter Quellzwischenstand, noch kein freigegebenes AppImage.**
+**Status: experimentelles Test-AppImage vorhanden, keine Produktionsfreigabe.**
+
+Auf ausdrücklichen Wunsch liegt ein [Test-AppImage](test-builds/) direkt im Git-
+Repository. Download, Prüfsumme, Start und Testumfang: [Testanleitung](test-builds/README.md).
+Die ursprüngliche Release-Sperre bleibt für eine Produktionsfreigabe bestehen;
+der neue Modus `--test-build` erlaubt ausdrücklich gekennzeichnete Testpakete.
 Der integrierte 7-Zip-Kern ist auf **26.06** aktualisiert. `7zqt`, `7zqt_fm`
 und `7zz` bauen unter Debian 13 / Qt 6.8.2. Der Windows-nahe zweispaltige
 Komprimierungsdialog und die nutzerlokale Dolphin-Integration sind implementiert.
@@ -87,7 +92,7 @@ Statusordner mit Sperrdatei darf zurückbleiben.
 
 ## Paketierung und Freigabe
 
-**Derzeit blockiert.** `packaging/build-appimage.sh` prüft zuerst
+**Produktionsfreigabe weiterhin blockiert.** Ohne `--test-build` prüft `packaging/build-appimage.sh` zuerst
 `docs/acceptance.json` und den dazugehörigen Quellhash. Fehlende/negative
 Desktop-, Sicherheits- oder Lizenzbelege stoppen vor Tooldownload und
 Imageerstellung. Die dokumentierten offenen Gates nicht durch Umetikettieren
@@ -95,7 +100,7 @@ von Testergebnissen umgehen.
 
 Nach vollständiger nativer Abnahme kann der Paketierungsentwurf einen Kandidaten
 mit `7zqt`, `7zqt_fm`, `7zz`, Sprachdateien, Python und Qt-Plugins herstellen.
-Dieser Ablauf wurde hier **nicht als Ganzes ausgeführt**. Tool-URLs/Hashes stehen
+Der Ablauf wurde inzwischen als ausdrücklich angeforderter experimenteller Testbuild ausgeführt; siehe Testanleitung. Tool-URLs/Hashes stehen
 in `packaging/tools.lock.json`; mutable Download-URLs werden nur mit passendem
 festgelegtem SHA256 akzeptiert. Der Entwurf nutzt `--appimage-extract-and-run`
 für die Buildwerkzeuge, damit FUSE dabei nicht vorausgesetzt wird.
@@ -106,7 +111,7 @@ frische Plasma-6-Zieldistro prüfen. Qt/Python-Bundling, Laufzeitabhängigkeiten
 Lizenzen/Quellenangebote und glibc-Kompatibilität gehören zur Paketabnahme.
 
 SFX, Windows-Shared-File-Option und NTFS-ACLs sind unter Linux nicht freigegeben.
-Es gibt bislang weder einen Release-Link noch eine AppImage-Prüfsumme.
+Es gibt keinen Produktionsrelease. Die Prüfsumme des experimentellen Images liegt unter `test-builds/SHA256SUMS`.
 
 ## Herkunft
 

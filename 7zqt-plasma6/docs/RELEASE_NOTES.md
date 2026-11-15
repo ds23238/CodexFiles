@@ -25,3 +25,10 @@ Zusätzliche CI-Abnahme: Ubuntu24.04/Qt6.4 baut und besteht native Tests,
 Dialogmatrix und Weston-Wayland-Test auf Quellcommit 216058c. Der gesamte
 Workflow bleibt wegen ausgeschöpfter GitHub-Artefaktquote fehlgeschlagen;
 Details und belegte Schrittstatus stehen im BUILD_REPORT.
+
+## Nachtrag: experimenteller Testbuild
+
+Nach ausdrücklicher Freigabe des Auftraggebers ist ein ca. 46-MiB-Test-AppImage
+unter `test-builds/` direkt im Git abgelegt. Kein Produktionsrelease. 51 Tests,
+reale Image-Lifecycle-Prüfung und X11-/Wayland-GUI-Nachweise liegen bei.
+Die Testanleitung enthält Download, SHA256, Start und Deinstallation.
