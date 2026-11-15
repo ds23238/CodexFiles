@@ -4,6 +4,8 @@ Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Unterstützte Integ
 
 **[Aktuelle Test-AppImage](test-builds/README.md)** · **[Dialogprüfung mit Bildern](docs/DIALOG_AUDIT.md)** · **[Desktop-Unterstützung und Testgrenzen](docs/DESKTOP_SUPPORT.md)**
 
+**[Linux-Ausbauplan](docs/LINUX_PLAN.md):** Code-/Buildbereinigung, breite Dateimanager-Integration einschließlich COSMIC und LXQt, ARM64 und Paketformate. Praktischer Testraum des Assistenten: Plasma/Dolphin; weitere Zielsystemprüfungen übernimmt der Nutzer. Geplante Unterstützung ist noch keine bestätigte Kompatibilität.
+
 ## Icon-Korrektur in UI5
 
 Gemeinsames eingebettetes PNG-Fenstericon für Dateimanager und eigenständige Dialoge; Iconname und Desktop-Kennung sind `org.7zqt.linux`. Der Installer aktualisiert bestehende UI4-Installationen und installiert das passende Theme-Icon. [Prüfung und Grenzen](docs/WINDOW_ICONS.md).
