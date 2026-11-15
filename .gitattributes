@@ -1,6 +1,0 @@
-*.bundle binary
-*.gz binary
-*.zip binary
-*.txt text eol=lf
-*.json text eol=lf
-SHA256SUMS text eol=lf
