@@ -1,0 +1,36 @@
+test_exec_dispatch_is_not_reinstalled (test_apprun.AppRunTests.test_exec_dispatch_is_not_reinstalled) ... ok
+test_first_run_installs_and_starts_manager (test_apprun.AppRunTests.test_first_run_installs_and_starts_manager) ... ok
+test_flat_fallback_and_reversal (test_apprun.AppRunTests.test_flat_fallback_and_reversal) ... ok
+test_reject_other_bundled_program (test_apprun.AppRunTests.test_reject_other_bundled_program) ... ok
+test_add_dialog (test_integration.TestBridge.test_add_dialog) ... ok
+test_appimage_invocation (test_integration.TestBridge.test_appimage_invocation) ... ok
+test_collision_unique (test_integration.TestBridge.test_collision_unique) ... ok
+test_extract_modes (test_integration.TestBridge.test_extract_modes) ... ok
+test_file_url (test_integration.TestBridge.test_file_url) ... ok
+test_hash_test (test_integration.TestBridge.test_hash_test) ... ok
+test_multiple_unicode (test_integration.TestBridge.test_multiple_unicode) ... ok
+test_open_archive_uses_file_manager (test_integration.TestBridge.test_open_archive_uses_file_manager) ... ok
+test_reject_dirs_for_extract (test_integration.TestBridge.test_reject_dirs_for_extract) ... ok
+test_reject_nonexisting (test_integration.TestBridge.test_reject_nonexisting) ... ok
+test_reject_remote (test_integration.TestBridge.test_reject_remote) ... ok
+test_selection_spanning_root_never_writes_to_root (test_integration.TestBridge.test_selection_spanning_root_never_writes_to_root) ... ok
+test_special_leading_filename_does_not_become_7zip_switch_or_listfile (test_integration.TestBridge.test_special_leading_filename_does_not_become_7zip_switch_or_listfile) ... ok
+test_appimage_copy_uninstall (test_integration.TestInstaller.test_appimage_copy_uninstall) ... ok
+test_does_not_overwrite_foreign_file (test_integration.TestInstaller.test_does_not_overwrite_foreign_file) ... ok
+test_flat_mode_persists (test_integration.TestInstaller.test_flat_mode_persists) ... ok
+test_kio_629_regression_is_detected (test_integration.TestInstaller.test_kio_629_regression_is_detected) ... ok
+test_menus_and_idempotence (test_integration.TestInstaller.test_menus_and_idempotence) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.895s
+
+OK
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-th4hmtdz/application data with spaces/kio/servicemenus
+Modus: flache Einträge
+Neu installiert/aktualisiert: 3
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-th4hmtdz/application data with spaces/kio/servicemenus
+Modus: flache Einträge
+Neu installiert/aktualisiert: 0
+7-Zip-Dolphin-Integration bereit: /tmp/7zqt-install-th4hmtdz/application data with spaces/kio/servicemenus
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 2

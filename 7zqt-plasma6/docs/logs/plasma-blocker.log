@@ -1,0 +1,3 @@
+timeout: failed to run command 'kwin_wayland': Operation not permitted
+kwin_wayland exit=126
+/usr/bin/kwin_wayland cap_sys_nice=ep

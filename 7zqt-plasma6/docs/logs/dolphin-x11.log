@@ -1,0 +1,28 @@
+7-Zip-Dolphin-Integration bereit: /tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 3
+/tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus/7zqt-plasma6-archives.desktop: error: key "MimeType" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus/7zqt-plasma6-archives.desktop: error: key "Actions" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus/7zqt-plasma6-compress.desktop: error: (will be fatal in the future): value "all/allfiles;inode/directory;" for key "MimeType" in group "Desktop Entry" contains value "all/allfiles" which is an invalid MIME type: "all" is an unregistered media type
+/tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus/7zqt-plasma6-compress.desktop: error: key "MimeType" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.QgHqBlEuDm/.local/share/kio/servicemenus/7zqt-plasma6-compress.desktop: error: key "Actions" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+dbus-daemon[8602]: [session uid=1000 pid=8602 pidfd=5] Activating service name='org.freedesktop.systemd1' requested by ':1.0' (uid=1000 pid=8604 comm="dolphin --new-window --select /tmp/tmp.QgHqBlEuDm/" label="kernel")
+dbus-daemon[8602]: [session uid=1000 pid=8602 pidfd=5] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
+
+7-Zip (z) 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:3 OPEN_MAX:4096
+
+Scanning the drive for archives:
+1 file, 175 bytes (1 KiB)
+
+Testing archive: /tmp/tmp.QgHqBlEuDm/selection/file ä.zip
+--
+Path = /tmp/tmp.QgHqBlEuDm/selection/file ä.zip
+Type = zip
+Physical Size = 175
+
+Everything is Ok
+
+Size:       19
+Compressed: 175
+PASS Dolphin context-menu ZIP action produced valid archive.

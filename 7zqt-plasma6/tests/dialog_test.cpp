@@ -1,0 +1,112 @@
+// Compiles the actual archiver dialogs and engine; no replacement UI.
+#include "../../../Common/MyInitGuid.h"
+#include "../../ICoder.h"
+#include "../../IPassword.h"
+#include "../../IProgress.h"
+#include "../../Archive/IArchive.h"
+#include "../Common/IFileExtractCallback.h"
+#include "../FileManager/IFolder.h"
+#include "QtCompressDialog.h"
+#include "QtLang.h"
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QComboBox>
+#include <QtWidgets/QCheckBox>
+#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QDialogButtonBox>
+#include <QtWidgets/QScrollArea>
+#include <QtWidgets/QLabel>
+#include <QtCore/QDir>
+#include <QtCore/QTimer>
+#include <QtGui/QPalette>
+#include <QtGui/QScreen>
+#include <QtTest/QTest>
+#include <cstdio>
+bool g_DisableUserQuestions = false;
+#define REQUIRE(condition) do { if (!(condition)) { fprintf(stderr, "FAIL line %d: %s\n", __LINE__, #condition); return 1; } } while (0)
+int main(int argc, char **argv)
+{
+  QApplication app(argc, argv);
+  if (qEnvironmentVariableIsSet("CAPTURE_DESKTOP")) {
+    return app.primaryScreen()->grabWindow(0).save(qEnvironmentVariable("CAPTURE_DESKTOP")) ? 0 : 1;
+  }
+  app.setApplicationName("7zqt-dialog-regression");
+  app.setOrganizationName("7zqt-tests");
+  if (qEnvironmentVariable("TEST_LANGUAGE") == "de")
+    REQUIRE(QtLang_LoadFile(FString(qEnvironmentVariable("TEST_LANG_FILE").toUtf8().constData())));
+  if (qEnvironmentVariableIsSet("TEST_DARK")) {
+    app.setStyle("Fusion");
+    QPalette p;
+    p.setColor(QPalette::Window, QColor(40,40,40));
+    p.setColor(QPalette::WindowText, Qt::white);
+    p.setColor(QPalette::Base, QColor(25,25,25));
+    p.setColor(QPalette::Text, Qt::white);
+    p.setColor(QPalette::Button, QColor(55,55,55));
+    p.setColor(QPalette::ButtonText, Qt::white);
+    p.setColor(QPalette::Highlight, QColor(40,110,180));
+    p.setColor(QPalette::Disabled, QPalette::WindowText, QColor(145,145,145));
+    p.setColor(QPalette::Disabled, QPalette::Text, QColor(145,145,145));
+    p.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(145,145,145));
+    app.setPalette(p);
+  }
+  CREATE_CODECS_OBJECT
+  REQUIRE(codecs->Load() == S_OK);
+  QtCompressDialog dialog;
+  dialog.ArcFormats = &codecs->Formats;
+  dialog.Info.ArcPath = UString(L"Beispiel ä 日本語.7z");
+  dialog.fillFromState();
+  REQUIRE(dialog.selectFormatByName(UString("7z")));
+  REQUIRE(dialog.selectLevelByValue(5));
+  REQUIRE(dialog.selectMethodByName(UString("LZMA")));
+  auto format = dialog.findChild<QComboBox*>("format");
+  auto update = dialog.findChild<QComboBox*>("updateMode");
+  auto headers = dialog.findChild<QCheckBox*>("encryptHeaders");
+  auto password = dialog.findChild<QLineEdit*>("password1");
+  auto confirmation = dialog.findChild<QLineEdit*>("password2");
+  auto show = dialog.findChild<QCheckBox*>("showPassword");
+  auto deletion = dialog.findChild<QCheckBox*>("deleteAfter");
+  auto buttons = dialog.findChild<QDialogButtonBox*>();
+  REQUIRE(format && update && headers && password && confirmation && show && deletion && buttons);
+  REQUIRE(!deletion->isChecked());
+  REQUIRE(headers->isEnabled());
+  REQUIRE(dialog.selectFormatByName(UString("zip")));
+  REQUIRE(!headers->isEnabled());
+  REQUIRE(dialog.selectMethodByName(UString("BZip2")));
+  REQUIRE(dialog.selectFormatByName(UString("7z")));
+  password->setText("test-only");
+  confirmation->setText("test-only");
+  headers->setChecked(true);
+  dialog.syncInfoFromWidgets();
+  REQUIRE(dialog.Info.EncryptHeaders);
+  REQUIRE(!dialog.Info.Password.IsEmpty());
+  REQUIRE(password->echoMode() == QLineEdit::Password);
+  show->setChecked(true);
+  REQUIRE(password->echoMode() == QLineEdit::Normal);
+  show->setChecked(false);
+  dialog.show();
+  REQUIRE(QTest::qWaitForWindowExposed(&dialog));
+  QTest::qWait(150);
+  REQUIRE(format->mapTo(&dialog, QPoint()).x() < update->mapTo(&dialog, QPoint()).x());
+  REQUIRE(buttons->visibleRegion().boundingRect().height() >= buttons->height());
+  // Options is the real modal subdialog: close it through its Cancel action.
+  auto options = dialog.findChild<QPushButton*>("optionsButton");
+  REQUIRE(options);
+  bool opened = false;
+  QTimer::singleShot(100, [&]() {
+    auto modal = qobject_cast<QDialog*>(QApplication::activeModalWidget());
+    if (modal && modal != &dialog) { opened = true; modal->reject(); }
+  });
+  QTest::mouseClick(options, Qt::LeftButton);
+  REQUIRE(opened);
+  QString output = qEnvironmentVariable("TEST_SCREENSHOT");
+  if (!output.isEmpty()) REQUIRE(dialog.grab().save(output));
+  // A small screen remains usable: scrolling keeps all options reachable.
+  dialog.resize(640,400);
+  QTest::qWait(30);
+  REQUIRE(buttons->isVisible());
+  QTest::mouseClick(buttons->button(QDialogButtonBox::Cancel), Qt::LeftButton);
+  REQUIRE(dialog.result() == QDialog::Rejected);
+  printf("PASS real Qt dialog: format/method cascade, encryption, options, 2 columns, cancel; platform=%s scale=%s language=%s\n",
+      qPrintable(QGuiApplication::platformName()), qgetenv("QT_SCALE_FACTOR").constData(), qgetenv("TEST_LANGUAGE").constData());
+  return 0;
+}

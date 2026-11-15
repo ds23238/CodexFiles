@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=7-Zip Qt
+Name[de]=7-Zip Qt
+GenericName=Archive Manager
+GenericName[de]=Archivverwaltung
+Comment=7-Zip for KDE Plasma 6
+Terminal=false
+Icon=7zqt-plasma6
+Exec=7zqt_fm %F
+Categories=Utility;Archiving;
+MimeType=application/x-7z-compressed;application/zip;application/vnd.rar;application/x-tar;application/gzip;application/x-bzip2;application/x-xz;
+StartupNotify=true

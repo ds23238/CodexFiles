@@ -1,0 +1,16 @@
+patches/0001-plasma6-engine2606.patch: OK
+/workspace/work/output-CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:361: trailing whitespace.
+      
+/workspace/work/output-CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:928: trailing whitespace.
+    
+/workspace/work/output-CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:941: trailing whitespace.
+      
+/workspace/work/output-CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:951: trailing whitespace.
+      
+/workspace/work/output-CodexFiles/7zqt-plasma6/patches/0001-plasma6-engine2606.patch:1003: trailing whitespace.
+      
+warning: squelched 109 whitespace errors
+warning: 114 lines add whitespace errors.
+1377 source files, tree SHA256=f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac (Windows project line endings normalized)
+1377 source files, tree SHA256=f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac (Windows project line endings normalized)
+PASS fresh checkout + pinned patch reconstructs all source files; Linux C/C++ bytes identical.

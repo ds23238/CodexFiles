@@ -1,0 +1,24 @@
+x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+ldd (Debian GLIBC 2.41-12+deb13u4) 2.41
+cmake version 3.31.6
+1.12.1
+c++ (Debian 14.2.0-19) 14.2.0
+dolphin	4:25.04.3-1+deb13u1
+fonts-noto-cjk	1:20240730+repack1-1
+git	1:2.47.3-0+deb13u1
+libkf6kiocore6:amd64	6.13.0-6
+libqt6widgets6:amd64	6.8.2+dfsg-9+deb13u2
+plasma-workspace	4:6.3.6-2
+qt6-base-dev:amd64	6.8.2+dfsg-9+deb13u2
+qt6-wayland:amd64	6.8.2-4
+weston	14.0.2-1

@@ -1,0 +1,156 @@
+# Build- und Abnahmebericht
+
+**15.11.2026, Gesamtstatus: BLOCKED für AppImage/Release.**
+Dies ist ein implementierter und geprüfter **Quellzwischenstand**, keine
+vollständige Abnahme aller im Auftrag verlangten Desktop-/Paketierungsfunktionen.
+Abgabeziel: privates Repository `ds23238/CodexFiles`, Branch `main`,
+Projektpfad `7zqt-plasma6/`. Den tatsächlich bestätigten Abgabe-Commit nennt
+die begleitende Fertigmeldung; seine Dateien sind in der Git-Historie prüfbar.
+
+## Umgebung und Quellen
+
+Isolierter Docker-Runner, Task-Nutzer UID 1000, x86_64, Debian 13.7,
+glibc 2.41, GCC 14.2.0, CMake 3.31.6, Ninja 1.12.1, Qt 6.8.2,
+KDE Frameworks/KIO 6.13.0, Dolphin 25.04.3, installierte Plasma-Pakete 6.3.6,
+Weston 14.0.2. Genaue Paketversionen: [environment.log](logs/environment.log).
+Das Vorhandensein der Plasma-Pakete bedeutet keine bestandene Plasma-Sitzung.
+
+- Qt-Upstream: `9704bf4ac770f1491d24381afc09b801cd4ea4a8`.
+- Engine-Basis 26.01: `8c63d71ff886bda90c86db28466287f977374237`.
+- Offizielle Engine 26.06: `d3296e39e1f1f92c7b41c0c3848e65640428d42d`.
+- Offizielles Quellarchiv SHA256:
+  `a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4`.
+- `upstream.lock` und `patches/SHA256SUMS` fixieren Quelle und Änderungen.
+- Frische Rekonstruktion: 1377 Quelldateien, gleiche Inhalte wie geprüfter
+  Entwicklungsbaum (Windows-dsp/dsw-Zeilenenden normalisiert), Baumhash
+  `f5e2af0d6d78180f9d547c0a1ff7b431985d98845bd25bc76dae12610c9f80ac`.
+  [Rekonstruktionslog](logs/reconstruction.log).
+
+## Tatsächlich ausgeführte Prüfungen
+
+Unveränderter Upstream wurde zuerst mit CMake/Ninja gebaut (411 Schritte).
+Danach erfolgten Engine-/Layoutintegration und Fehlerkorrekturen. Der unabhängige
+Neubau aus rekonstruierten Quellen umfasst 435 Schritte einschließlich des
+Qt-Dialogtestprogramms. [Baseline](logs/build-baseline.log),
+[Clean-Build](logs/build-clean.log).
+
+Befehle im Runner (Quell-/Buildpfade sind frei wählbar):
+
+```bash
+bash scripts/build.sh /workspace/work/reconstructed /workspace/work/build-clean
+bash scripts/test.sh /workspace/work/build-clean
+bash tests/dialog-matrix.sh /workspace/work/build-port /workspace/work/port docs/SCREENSHOTS
+bash tests/gui-workflow.sh /workspace/work/build-port docs/SCREENSHOTS
+bash tests/desktop-x11.sh /workspace/work/build-clean docs/SCREENSHOTS
+SPECIAL_PATHS=1 bash tests/desktop-x11.sh /workspace/work/build-clean docs/SCREENSHOTS/special-paths
+bash tests/dialog-wayland.sh /workspace/work/build-clean docs/SCREENSHOTS
+```
+
+- **50 Tests PASS**: 34 ursprüngliche/gehärtete Integrations-/AppRun-/Sicherheitstests,
+  13 echte Engine-Tests, zwei zusätzliche Mixed-Parent-/Wurzelordner-Tests und
+  ein Test gegen Paketierung ohne Abnahme. Ohne `SEVENZIP_BUILD` werden die
+  13 Engine-Tests ausdrücklich übersprungen; `scripts/test.sh` setzt diese
+  Variable und der protokollierte Endlauf enthält keine übersprungenen Tests.
+  [Endlauf](logs/final-tests.log).
+- Original-Engine-Roundtrips 7z/ZIP, zusätzlich unabhängiger ZIP-Leser aus Python;
+  Unicode, führende -/@, Prozent, Quotes, Tabs/Newlines und Literal-Wildcards;
+  AES-256/verschlüsselte Header/falsches Passwort, Volumes, Updates,
+  Abbruch ohne Quelldateilöschung, vier Hashmethoden, kaputte Archive sowie
+  Traversal-/Symlink-Test. [13 Backend-Tests](logs/backend-port.log).
+- **Dateimanager-Selbsttest PASS** im Endlauf, einschließlich Original-Icons,
+  Zweipanelstruktur und Meldungs-/Clipboard-Prüfungen. Eine veraltete Erwartung
+  zu ShowRealFileIcons wurde an das bereits dokumentierte Verhalten lokaler
+  Ordner angepasst; keine produktive Modelländerung dafür.
+- **16 Dialogvarianten PASS**: Deutsch/Englisch × hell/dunkel × 100/125/150/200 %.
+  Echte Qt-Widgets, Format-/Methodenkaskade, Verschlüsselung, Optionsdialog,
+  Zweispaltigkeit, kleine Fenstergröße/Scrollbereich und Cancel.
+  [Matrixlog](logs/dialog-matrix.log). Dunkeltest verwendet eine Fusion-Palette;
+  dies ist kein Nachweis für alle Breeze-/KDE-Themen.
+- **Nativer GUI-Roundtrip PASS**: 24 MiB Zufallsdatei mit tatsächlichem `7zqt`
+  komprimiert, sichtbarer Engine-Fortschritt aufgenommen, über echten
+  Entpackdialog zurückgelesen und byteweise verglichen.
+  [GUI-Log](logs/gui-workflow.log), [Fortschritt](SCREENSHOTS/actual-progress.png),
+  [Entpackdialog](SCREENSHOTS/actual-extract.png).
+- **Dolphin-Klickpfad PASS**: echter Dolphin-Prozess unter Xvfb, installiertes
+  7-Zip-Untermenü, Auswahl einer Datei, ZIP-Menüaktion, erzeugtes Archiv mit
+  `7zz t` geprüft. Auch ein XDG-Datenpfad mit Leerzeichen, Prozent, Quotes,
+  Dollar, Backtick und Backslash besteht. [Dolphin](logs/dolphin-x11.log),
+  [Sonderpfad](logs/dolphin-special-paths.log),
+  [Menüaufnahme](SCREENSHOTS/dolphin-context.png).
+- **Wayland-Dialog PASS** unter Weston headless/pixman, nicht offscreen;
+  [Log](logs/dialog-wayland.log), [Aufnahme](SCREENSHOTS/dialog-wayland.png).
+  Weston ist keine Plasma-Sitzung und beweist kein AppImage-Verhalten.
+- Alle Shellskripte einzeln mit `bash -n` geprüft. Python-Tests führen echte
+  Pythonmodule aus. Die im Starter protokollierten Tests wurden unabhängig
+  wiederholt; dessen frühere Ergebnisse werden nicht als eigene Belege verwendet.
+
+## Fehler und Korrekturen während der Arbeit
+
+Der unveränderte Port überschreibt beim Befüllen der Format-Combo die
+ZIP-Vorauswahl durch ein zu früh ausgelöstes Signal. Der neue ZIP-Dialogtest
+scheitert im [Baseline-Testlauf](logs/backend-baseline.log), besteht nach
+Signalblockierung jedoch im Endlauf. Beim Engine-Upgrade waren die entfernte
+MultiStream.cpp, der umbenannte WinDefs.h-Header und NT-Status-Typen im
+Dateimanager anzupassen. Compilerfehler und die spätere erfolgreiche Reparatur
+stehen in `build-port*.log`. Der zusätzliche Dialogharness benötigte seine
+eigenen Interface-GUID-Definitionen; er linkt die tatsächlichen Dialogquellen.
+
+Der Starter nutzte Unterstriche in Desktop-Aktionskennungen; diese sind durch
+zulässige Bindestriche ersetzt. Der Standard-Validator meldet danach weiterhin
+KDE-spezifische `Type=Service`-/`all/allfiles`-Erweiterungen. Diese Meldungen
+werden im Dolphin-Log unverändert gezeigt, nicht unterdrückt oder als sauberer
+Validator-Pass ausgegeben. Dolphin erkennt und startet die Menüs tatsächlich.
+
+## Vollständige Abnahmematrix
+
+`OK` bedeutet die hier genannte Teilprüfung bestanden. `BLOCKED`/`NOT TESTED`
+bleiben Release-Hindernisse. Gemischte Einträge sind bewusst nicht grün.
+
+| ID | Status | Ergebnis / offene Abgrenzung |
+|---|---|---|
+| B01 | OK | Baseline und unabhängiger Clean-Build aller drei Zielprogramme |
+| B02 | OK | echte Parserpfade a -ad, x -ad, t und h |
+| B03 | OK | 7z-/ZIP-Roundtrips, Bytevergleich, unabhängiger ZIP-Leser |
+| B04 | OK / NOT TESTED | Engine-Sondernamen und echte ungewöhnliche Installationspfade geprüft; nicht jede Auswahlvariante in Dolphin |
+| B05 | OK / NOT TESTED | AES, Header und falsches Passwort automatisiert; sämtliche interaktiven Promptvarianten offen |
+| B06 | OK | Volumes erzeugt, getestet und identisch wiederhergestellt |
+| B07 | OK / NOT TESTED | Updates, Quick-Add-Kollision und Engine-Abbruch geprüft; interaktives Overwrite/Rollback nicht vollständig |
+| U01 | OK | tatsächlicher zweispaltiger Qt-Dialog, echte Screenshots |
+| U02 | OK / NOT TESTED | 16 skalierte Sprach-/Palettenvarianten, Fokusreihenfolge implementiert; vollständige manuelle Tastatur-/Breeze-Abnahme offen |
+| U03 | OK / NOT TESTED | echte Extract-/Progressdialoge, Options/Cancel; Pause/Resume und alle Fehler-/Passwortdialoge nicht vollständig |
+| D01 | OK / NOT TESTED | Untermenü in echtem Dolphin/KIO6.13; Zusammenführung beider MIME-Menüs und KF6.29/6.30 noch nicht vollständig geprüft |
+| D02 | OK / NOT TESTED | echte einzelne ZIP-Menüaktion plus Engine-/Argumenttests; alle Datei-/Ordner-/Multiselect-/Archivvarianten als Dolphin-Klickpfade offen |
+| D03 | BLOCKED | kbuildsycoca6 und ausführbare Menüs vorhanden; Standard-Validator beanstandet KDE-Erweiterungen, siehe Log |
+| D04 | NOT TESTED | AppRun-Erst-/Zweitstart nur mit Stub getestet, kein wirkliches AppImage |
+| D05 | NOT TESTED | stabile Kopie implementiert/Unit-getestet; Verschieben echten Images offen |
+| D06 | OK / NOT TESTED | Schutz fremder Dateien und Rückbau Unit-getestet; echter Image-Lebenszyklus offen |
+| D07 | NOT TESTED | Dispatcher-/Menürouting getestet, noch kein tatsächliches Image |
+| P01 | NOT TESTED | native Qt-X11/Wayland-Läufe bestanden; kein AppImage-Startnachweis |
+| P02 | BLOCKED | vollständige frische Plasma6-Zieldistro nicht abgenommen |
+| P03 | NOT TESTED | Python-/Qt-Bundlingentwurf vorhanden; saubere Zielruntime nicht geprüft |
+| S01 | OK / NOT TESTED | vollständige 26.06-Engine integriert und Regressionstests bestanden; RAR-Korpus/weiterer Security-Review offen |
+| S02 | OK / NOT TESTED | Quelllizenzen/Attribution mitgeliefert; endgültiger Bundle-Lizenzreview offen |
+| R01 | siehe GitHub | tatsächlicher Abgabe-Commit wird nach Push/API-Prüfung im Chat bestätigt |
+| R02 | BLOCKED | kein AppImage erzeugt, kein Release publiziert |
+| R03 | OK | reproduzierbare Quellen, Tests, Logs, Screenshots und dieser Bericht |
+
+KWin Wayland kann im eingeschränkten Container nicht ausgeführt werden:
+`Operation not permitted`, Exit 126. Das installierte Binary trägt
+`cap_sys_nice=ep`; die Containergrenze wurde nicht verändert oder umgangen.
+[Reproduzierter Blocker](logs/plasma-blocker.log). Der alternative Weston-Lauf
+prüft die Qt-Wayland-Funktion, erfüllt aber das vollständige Plasma-Gate nicht.
+
+## Paketierung und nächste notwendige Abnahme
+
+Kein AppImage, kein Release-Asset, keine AppImage-SHA256 und keine Signatur
+vorhanden. `docs/acceptance.json` hält die offenen Gates maschinenlesbar fest;
+der Builder verweigert Imageerstellung, solange diese nicht mit Belegen und
+passendem Quellhash bestanden sind. Der Paketierungsentwurf mit gebündeltem
+Python und Qt wurde nicht end-to-end ausgeführt. Es gibt ausdrücklich kein
+production-ready-Versprechen.
+
+Auf geeigneter Plasma6-Zieldistro fehlen: vollständige interaktive Abnahme und
+Menümatrix, Klärung/gezielte Validierung der KDE-Desktop-Erweiterungen, RAR-/weitere
+Security-Regression, fertiger Bundle-Lizenzreview, dann Paketierung und echte
+AppImage-Tests (Kaltstart, Zweitstart, Verschieben, Rückbau, saubere Hostabhängigkeiten,
+X11 und Wayland). Erst danach ist ein GitHub-Release zulässig.

@@ -1,0 +1,18 @@
+test_7z_roundtrip_special_names (test_backend.BackendTests.test_7z_roundtrip_special_names) ... ok
+test_add_dialog_7z (test_backend.BackendTests.test_add_dialog_7z) ... ok
+test_add_dialog_respects_zip_format (test_backend.BackendTests.test_add_dialog_respects_zip_format) ... ok
+test_cancel_does_not_delete_sources (test_backend.BackendTests.test_cancel_does_not_delete_sources) ... ok
+test_corrupt_archive_rejected (test_backend.BackendTests.test_corrupt_archive_rejected) ... ok
+test_encrypted_headers_and_wrong_password (test_backend.BackendTests.test_encrypted_headers_and_wrong_password) ... ok
+test_hash_methods (test_backend.BackendTests.test_hash_methods) ... ok
+test_real_bridge_literal_wildcard_collision_and_duplicate_selection (test_backend.BackendTests.test_real_bridge_literal_wildcard_collision_and_duplicate_selection) ... ok
+test_traversal_and_symlink_cannot_write_outside_destination (test_backend.BackendTests.test_traversal_and_symlink_cannot_write_outside_destination) ... ok
+test_update (test_backend.BackendTests.test_update) ... ok
+test_volumes (test_backend.BackendTests.test_volumes) ... ok
+test_zip_aes (test_backend.BackendTests.test_zip_aes) ... ok
+test_zip_roundtrip_independent_python (test_backend.BackendTests.test_zip_roundtrip_independent_python) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.049s
+
+OK

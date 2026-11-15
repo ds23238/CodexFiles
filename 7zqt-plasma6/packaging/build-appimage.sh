@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+# Packaging candidate only. Publishing requires separate actual image acceptance.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+python3 "$ROOT/scripts/release-gate.py"
+SOURCE="$(cd "${1:?source directory}" && pwd -P)"
+BUILD="$(cd "${2:?tested build directory}" && pwd -P)"
+OUT="${3:-$ROOT/dist}"
+[[ "$(uname -m)" == x86_64 ]]
+TOOLS="$ROOT/work/tools"
+python3 "$ROOT/scripts/fetch-tools.py" "$TOOLS"
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd -P)"
+APPDIR="$(mktemp -d "$OUT/AppDir.XXXXXX")"
+# Only this newly-created directory is cleaned up on failure.
+trap 'rm -rf "$APPDIR"' EXIT
+BIN="$BUILD/CPP/7zip/UI/Qt"
+mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/7zqt-plasma6" "$APPDIR/usr/share/applications" "$APPDIR/usr/lib"
+cp "$BIN/7zqt" "$BIN/7zqt_fm" "$BUILD/7zz" "$APPDIR/usr/bin/"
+cp -a "$SOURCE/Lang" "$APPDIR/usr/bin/Lang"
+cp "$ROOT"/integration/*.{py,svg} "$APPDIR/usr/share/7zqt-plasma6/"
+cp "$ROOT/packaging/7zqt-plasma6.desktop" "$APPDIR/usr/share/applications/"
+cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
+chmod +x "$APPDIR/AppRun"
+# Ship a complete interpreter/stdlib instead of assuming Python on the target.
+PYTHON="$(command -v python3)"
+STDLIB="$(python3 -c 'import sysconfig;print(sysconfig.get_path("stdlib"))')"
+cp -L "$PYTHON" "$APPDIR/usr/bin/python3"
+cp -a "$STDLIB" "$APPDIR/usr/lib/"
+if [[ -d "$STDLIB/../python3/dist-packages" ]]; then
+  : # Distribution packages are not required by the standard-library-only bridge.
+fi
+cp -a "$ROOT/LICENSES" "$APPDIR/usr/share/7zqt-plasma6/"
+export ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1
+# Qt plugin is an AppImage too; a wrapper allows linuxdeploy to locate it.
+WRAP="$(mktemp -d "$OUT/tools.XXXXXX")"
+trap 'rm -rf "$APPDIR" "$WRAP"' EXIT
+printf '#!/bin/sh\nexec "%s" "$@"\n' "$TOOLS/linuxdeploy-plugin-qt.AppImage" > "$WRAP/linuxdeploy-plugin-qt"
+chmod +x "$WRAP/linuxdeploy-plugin-qt"
+export PATH="$WRAP:$PATH"
+export EXTRA_PLATFORM_PLUGINS='libqwayland-egl.so;libqwayland-generic.so'
+libs=()
+while IFS= read -r -d '' lib; do libs+=(--library "$lib"); done < <(find "$APPDIR/usr/lib" -name '*.so' -type f -print0)
+"$TOOLS/linuxdeploy.AppImage" --appdir "$APPDIR" \
+  --executable "$APPDIR/usr/bin/7zqt" --executable "$APPDIR/usr/bin/7zqt_fm" \
+  --executable "$APPDIR/usr/bin/7zz" --executable "$APPDIR/usr/bin/python3" \
+  --desktop-file "$ROOT/packaging/7zqt-plasma6.desktop" --icon-file "$ROOT/packaging/7zqt-plasma6.svg" \
+  "${libs[@]}" --plugin qt
+cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"
+for platform in libqxcb.so libqwayland-generic.so; do
+  find "$APPDIR" -name "$platform" -print -quit | rg -q .
+done
+APPDIR="$APPDIR" QT_QPA_PLATFORM=offscreen "$APPDIR/AppRun" --7zqt-exec 7zqt_fm --selftest
+# Explicitly verify that the copied Python runs without host PythonHOME/paths.
+PYTHONHOME="$APPDIR/usr" LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/x86_64-linux-gnu" \
+  "$APPDIR/usr/bin/python3" -I -c 'import argparse,fcntl,hashlib,json,pathlib,subprocess,urllib.parse'
+OUTPUT="$OUT/7zqt-plasma6-26.06-x86_64.AppImage"
+[[ ! -e "$OUTPUT" ]] || { echo 'Refusing to overwrite an existing artifact.' >&2; exit 2; }
+"$TOOLS/appimagetool.AppImage" "$APPDIR" "$OUTPUT"
+file "$OUTPUT"
+sha256sum "$OUTPUT" > "$OUTPUT.sha256"
+echo 'CANDIDATE ONLY: first-start, relocation, uninstall, X11/Wayland and clean Plasma distro tests required before publishing.'

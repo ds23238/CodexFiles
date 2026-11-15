@@ -1,0 +1,7 @@
+find_package(Qt6 REQUIRED COMPONENTS Test)
+set(PROBE_SOURCES ${QT_7ZQT_SOURCES})
+list(REMOVE_ITEM PROBE_SOURCES main_7zqt.cpp)
+add_executable(plasma6_dialog_test ${PROBE_SOURCES} "${PLASMA6_TESTS}/dialog_test.cpp")
+target_include_directories(plasma6_dialog_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(plasma6_dialog_test PRIVATE NDEBUG _REENTRANT _FILE_OFFSET_BITS=64 _LARGEFILE_SOURCE Z7_COM_USE_ATOMIC)
+target_link_libraries(plasma6_dialog_test PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,sevenzip_engine>" Qt6::Widgets Qt6::Test)
