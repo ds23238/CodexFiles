@@ -156,7 +156,7 @@ class TestInstaller(unittest.TestCase):
         self.binary = Path(self.tmp.name) / 'test-7zqt'
         self.binary.write_text('#!/bin/sh\nexit 0\n')
         self.binary.chmod(0o755)
-        self.patch = mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(self.home)})
+        self.patch = mock.patch.dict(os.environ, {'XDG_DATA_HOME': str(self.home), 'XDG_CONFIG_HOME': str(Path(self.tmp.name)/'config')})
         self.patch.start()
         self.addCleanup(self.patch.stop)
 
@@ -171,16 +171,17 @@ class TestInstaller(unittest.TestCase):
         self.assertIn('hash-sha256', menu.read_text())
         self.assertIn('application/x-7z-compressed', archives.read_text())
         self.assertEqual(installer.install(None, self.binary, False), [])
-        self.assertEqual(len(installer.uninstall()), 3 + len(installer.additional_paths(self.home, installer.COMPRESSION + installer.EXTRACT)))
+        expected = {p for p in self.home.rglob('*') if p.is_file() and p.name != '.lock'}
+        self.assertEqual(set(installer.uninstall()), expected)
         self.assertFalse(menu.exists())
 
     def test_flat_mode_persists(self):
-        self.assertEqual(installer.main(['--install','--binary',str(self.binary),'--flat-menu']), 0)
+        self.assertEqual(installer.main(['--install','--file-managers','dolphin','--binary',str(self.binary),'--flat-menu']), 0)
         m = self.home / 'kio/servicemenus/7zqt-compress.desktop'
         self.assertNotIn('X-KDE-Submenu', m.read_text())
-        self.assertEqual(installer.main(['--install','--binary',str(self.binary)]), 0)
+        self.assertEqual(installer.main(['--install','--file-managers','dolphin','--binary',str(self.binary)]), 0)
         self.assertNotIn('X-KDE-Submenu', m.read_text())
-        self.assertEqual(installer.main(['--install','--binary',str(self.binary),'--submenu']), 0)
+        self.assertEqual(installer.main(['--install','--file-managers','dolphin','--binary',str(self.binary),'--submenu']), 0)
         self.assertIn('X-KDE-Submenu=7-Zip', m.read_text())
 
     def test_does_not_overwrite_foreign_file(self):

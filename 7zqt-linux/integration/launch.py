@@ -10,7 +10,7 @@ import sys
 
 import install
 import legacy
-from desktops import installation_note
+from desktops import installation_note, selected_managers
 
 
 def remove_verified_download(source: Path, target: Path, original: os.stat_result) -> None:
@@ -46,7 +46,7 @@ def main() -> int:
     target = install.data_home() / '7zqt/7zqt.AppImage'
     args = sys.argv[1:]
     if source == target or (target.exists() and source.samefile(target)):
-        install.install(source, None, False)
+        install.install(source, None, False, managers=selected_managers('auto'))
         os.execv(str(appdir / 'usr/bin/7zqt_fm'), ['7zqt_fm', *args])
     original = source.lstat()
     tool = str(appdir / 'usr/bin/7zqt')
@@ -56,7 +56,7 @@ def main() -> int:
     if choice not in (0, 10):
         return 0 if choice == 20 else 2
     try:
-        install.install(source, None, False)
+        install.install(source, None, False, managers=selected_managers('auto'))
         install.check_owned_image(target)
         if install.sha256(source) != install.sha256(target):
             raise ValueError('Installed copy verification failed.')

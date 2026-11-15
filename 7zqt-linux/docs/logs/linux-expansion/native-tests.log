@@ -1,0 +1,167 @@
+test_action_dispatch_uses_bundled_binary_without_reentering_image (test_apprun.AppRunTests.test_action_dispatch_uses_bundled_binary_without_reentering_image) ... ok
+test_cancel_installer_leaves_download_and_profile_untouched (test_apprun.AppRunTests.test_cancel_installer_leaves_download_and_profile_untouched) ... ok
+test_exec_dispatch_is_not_reinstalled (test_apprun.AppRunTests.test_exec_dispatch_is_not_reinstalled) ... ok
+test_first_run_installs_and_starts_manager (test_apprun.AppRunTests.test_first_run_installs_and_starts_manager) ... ok
+test_flat_fallback_and_reversal (test_apprun.AppRunTests.test_flat_fallback_and_reversal) ... ok
+test_installer_removes_download_and_starts_managed_copy (test_apprun.AppRunTests.test_installer_removes_download_and_starts_managed_copy) ... ok
+test_reject_other_bundled_program (test_apprun.AppRunTests.test_reject_other_bundled_program) ... ok
+test_7z_roundtrip_special_names (test_backend.BackendTests.test_7z_roundtrip_special_names) ... ok
+test_add_dialog_7z (test_backend.BackendTests.test_add_dialog_7z) ... ok
+test_add_dialog_respects_zip_format (test_backend.BackendTests.test_add_dialog_respects_zip_format) ... ok
+test_cancel_does_not_delete_sources (test_backend.BackendTests.test_cancel_does_not_delete_sources) ... ok
+test_corrupt_archive_rejected (test_backend.BackendTests.test_corrupt_archive_rejected) ... ok
+test_encrypted_headers_and_wrong_password (test_backend.BackendTests.test_encrypted_headers_and_wrong_password) ... ok
+test_hash_methods (test_backend.BackendTests.test_hash_methods) ... ok
+test_real_bridge_literal_wildcard_collision_and_duplicate_selection (test_backend.BackendTests.test_real_bridge_literal_wildcard_collision_and_duplicate_selection) ... ok
+test_traversal_and_symlink_cannot_write_outside_destination (test_backend.BackendTests.test_traversal_and_symlink_cannot_write_outside_destination) ... ok
+test_update (test_backend.BackendTests.test_update) ... ok
+test_volumes (test_backend.BackendTests.test_volumes) ... ok
+test_zip_aes (test_backend.BackendTests.test_zip_aes) ... ok
+test_zip_roundtrip_independent_python (test_backend.BackendTests.test_zip_roundtrip_independent_python) ... ok
+test_changed_previous_image_blocks_migration_without_deletion (test_desktops.DesktopTests.test_changed_previous_image_blocks_migration_without_deletion) ... ok
+test_desktop_icon_identity_upgrade_and_owned_uninstall (test_desktops.DesktopTests.test_desktop_icon_identity_upgrade_and_owned_uninstall) ... ok
+test_explicitly_kept_legacy_download_survives_subsequent_launch (test_desktops.DesktopTests.test_explicitly_kept_legacy_download_survives_subsequent_launch) ... ok
+test_foreign_identity_icon_blocks_install_and_uninstall (test_desktops.DesktopTests.test_foreign_identity_icon_blocks_install_and_uninstall) ... ok
+test_foreign_nautilus_extension_blocks_before_menu_writes (test_desktops.DesktopTests.test_foreign_nautilus_extension_blocks_before_menu_writes) ... ok
+test_foreign_nemo_action_is_preserved_on_uninstall (test_desktops.DesktopTests.test_foreign_nemo_action_is_preserved_on_uninstall) ... ok
+test_fresh_install_writes_all_file_manager_adapters (test_desktops.DesktopTests.test_fresh_install_writes_all_file_manager_adapters) ... ok
+test_real_previous_installer_migrates_to_neutral_paths (test_desktops.DesktopTests.test_real_previous_installer_migrates_to_neutral_paths) ... ok
+test_running_previous_image_is_retained_until_explicit_removal (test_desktops.DesktopTests.test_running_previous_image_is_retained_until_explicit_removal) ... ok
+test_source_build_provider_command_keeps_argv_separate (test_desktops.DesktopTests.test_source_build_provider_command_keeps_argv_separate) ... ok
+test_all_adapters_install_repeat_and_remove_keep_personal_actions (test_expanded_desktops.ExpandedDesktopTests.test_all_adapters_install_repeat_and_remove_keep_personal_actions) ... ok
+test_auto_detection_uses_host_path_and_multiple_managers (test_expanded_desktops.ExpandedDesktopTests.test_auto_detection_uses_host_path_and_multiple_managers) ... ok
+test_caja_adapter_import_is_generated_for_its_api (test_expanded_desktops.ExpandedDesktopTests.test_caja_adapter_import_is_generated_for_its_api) ... ok
+test_modified_shared_action_blocks_before_other_files_change (test_expanded_desktops.ExpandedDesktopTests.test_modified_shared_action_blocks_before_other_files_change) ... ok
+test_pcmanfm_and_thunar_commands_preserve_literal_arguments (test_expanded_desktops.ExpandedDesktopTests.test_pcmanfm_and_thunar_commands_preserve_literal_arguments) ... ok
+test_ron_strings_nested_comments_and_invalid_input (test_expanded_desktops.ExpandedDesktopTests.test_ron_strings_nested_comments_and_invalid_input) ... ok
+test_shared_symlink_and_malformed_config_are_preserved (test_expanded_desktops.ExpandedDesktopTests.test_shared_symlink_and_malformed_config_are_preserved) ... ok
+test_add_dialog (test_integration.TestBridge.test_add_dialog) ... ok
+test_appimage_invocation (test_integration.TestBridge.test_appimage_invocation) ... ok
+test_collision_unique (test_integration.TestBridge.test_collision_unique) ... ok
+test_extract_modes (test_integration.TestBridge.test_extract_modes) ... ok
+test_file_url (test_integration.TestBridge.test_file_url) ... ok
+test_hash_test (test_integration.TestBridge.test_hash_test) ... ok
+test_multiple_unicode (test_integration.TestBridge.test_multiple_unicode) ... ok
+test_open_archive_uses_file_manager (test_integration.TestBridge.test_open_archive_uses_file_manager) ... ok
+test_reject_dirs_for_extract (test_integration.TestBridge.test_reject_dirs_for_extract) ... ok
+test_reject_nonexisting (test_integration.TestBridge.test_reject_nonexisting) ... ok
+test_reject_remote (test_integration.TestBridge.test_reject_remote) ... ok
+test_selection_spanning_root_never_writes_to_root (test_integration.TestBridge.test_selection_spanning_root_never_writes_to_root) ... ok
+test_special_leading_filename_does_not_become_7zip_switch_or_listfile (test_integration.TestBridge.test_special_leading_filename_does_not_become_7zip_switch_or_listfile) ... ok
+test_appimage_copy_uninstall (test_integration.TestInstaller.test_appimage_copy_uninstall) ... ok
+test_does_not_overwrite_foreign_file (test_integration.TestInstaller.test_does_not_overwrite_foreign_file) ... ok
+test_flat_mode_persists (test_integration.TestInstaller.test_flat_mode_persists) ... ok
+test_menus_and_idempotence (test_integration.TestInstaller.test_menus_and_idempotence) ... ok
+test_submenu_default_does_not_guess_kio_version (test_integration.TestInstaller.test_submenu_default_does_not_guess_kio_version) ... ok
+test_changed_installed_copy_prevents_removal (test_launcher.LauncherTests.test_changed_installed_copy_prevents_removal) ... ok
+test_managed_image_cannot_be_removed_as_download (test_launcher.LauncherTests.test_managed_image_cannot_be_removed_as_download) ... ok
+test_reentry_removes_old_mount_environment (test_launcher.LauncherTests.test_reentry_removes_old_mount_environment) ... ok
+test_remove_only_verified_download (test_launcher.LauncherTests.test_remove_only_verified_download) ... ok
+test_replaced_download_is_preserved (test_launcher.LauncherTests.test_replaced_download_is_preserved) ... ok
+test_symlink_download_is_preserved (test_launcher.LauncherTests.test_symlink_download_is_preserved) ... ok
+test_archive_actions_are_filtered_by_real_interface_mime (test_nautilus_api.NautilusNativeTests.test_archive_actions_are_filtered_by_real_interface_mime) ... ok
+test_corrupt_config_returns_no_menu (test_nautilus_api.NautilusNativeTests.test_corrupt_config_returns_no_menu) ... ok
+test_native_menu_activation_creates_real_zip_without_shell (test_nautilus_api.NautilusNativeTests.test_native_menu_activation_creates_real_zip_without_shell) ... ok
+test_real_menu_labels_follow_explicit_language (test_nautilus_api.NautilusNativeTests.test_real_menu_labels_follow_explicit_language) ... ok
+test_missing_acceptance_stops_before_packaging_or_tool_downloads (test_release_gate.ReleaseGateTest.test_missing_acceptance_stops_before_packaging_or_tool_downloads) ... ok
+test_dangling_symlink_is_name_collision (test_security.SecurityTests.test_dangling_symlink_is_name_collision) ... ok
+test_dangling_symlink_menu_is_never_replaced (test_security.SecurityTests.test_dangling_symlink_menu_is_never_replaced) ... ok
+test_dot_archive_does_not_escape_parent (test_security.SecurityTests.test_dot_archive_does_not_escape_parent) ... ok
+test_exec_escaping_preserves_desktop_line_boundaries (test_security.SecurityTests.test_exec_escaping_preserves_desktop_line_boundaries) ... ok
+test_file_url_query_rejected (test_security.SecurityTests.test_file_url_query_rejected) ... ok
+test_foreign_image_preserved_on_install_and_uninstall (test_security.SecurityTests.test_foreign_image_preserved_on_install_and_uninstall) ... ok
+test_foreign_menu_conflict_causes_no_partial_install (test_security.SecurityTests.test_foreign_menu_conflict_causes_no_partial_install) ... ok
+test_literal_tilde_is_not_expanded (test_security.SecurityTests.test_literal_tilde_is_not_expanded) ... ok
+test_mixed_parents_store_relative_subtree (test_security.SecurityTests.test_mixed_parents_store_relative_subtree) ... ok
+test_modified_managed_image_preserved (test_security.SecurityTests.test_modified_managed_image_preserved) ... ok
+test_selection_across_root_fails_explicitly (test_security.SecurityTests.test_selection_across_root_fails_explicitly) ... ok
+test_symlink_state_directory_is_rejected (test_security.SecurityTests.test_symlink_state_directory_is_rejected) ... ok
+test_uninstall_preflights_all_files (test_security.SecurityTests.test_uninstall_preflights_all_files) ... ok
+test_wildcards_are_literal_for_add_and_hash (test_security.SecurityTests.test_wildcards_are_literal_for_add_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 2.523s
+
+OK
+7-Zip-Desktop-Integration bereit: dolphin
+Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.
+Modus: flache Einträge
+Neu installiert/aktualisiert: 5
+7-Zip-Desktop-Integration bereit: dolphin
+Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.
+Modus: flache Einträge
+Neu installiert/aktualisiert: 0
+7-Zip-Desktop-Integration bereit: dolphin
+Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 2
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+---- B.3 resource self-check (FmIcons over ORIGINAL bitmaps) ----
+  L Add      OK  : 48x36  rawMagenta=1215  masked->transparent=1215  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Add      OK  : 24x24  rawMagenta=324  masked->transparent=324  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Extract  OK  : 48x36  rawMagenta=1411  masked->transparent=1411  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Extract  OK  : 24x24  rawMagenta=426  masked->transparent=426  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Test     OK  : 48x36  rawMagenta=1348  masked->transparent=1348  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Test     OK  : 24x24  rawMagenta=445  masked->transparent=445  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Copy     OK  : 48x36  rawMagenta=1342  masked->transparent=1342  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Copy     OK  : 24x24  rawMagenta=402  masked->transparent=402  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Move     OK  : 48x36  rawMagenta=1310  masked->transparent=1310  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Move     OK  : 24x24  rawMagenta=392  masked->transparent=392  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Delete   OK  : 48x36  rawMagenta=1341  masked->transparent=1341  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Delete   OK  : 24x24  rawMagenta=398  masked->transparent=398  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  L Info     OK  : 48x36  rawMagenta=1449  masked->transparent=1449  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  s Info     OK  : 24x24  rawMagenta=432  masked->transparent=432  opaqueMagentaLeft=0  iconNull=0  [PASS]
+  FM.ico window icon: null=0 sizes=3  [PASS]
+  7zipLogo.ico about logo: null=0  [PASS]
+  two-panel structure: left=0x55631b2cb5a0 right=0x55631b300520 other(left)==right -> PASS
+---- B.6 format icons (ext -> stock Archive/Icons) ----
+  .7z     archive=1 iconNull=0 [PASS]
+  .zip    archive=1 iconNull=0 [PASS]
+  .rar    archive=1 iconNull=0 [PASS]
+  .tar    archive=1 iconNull=0 [PASS]
+  .gz     archive=1 iconNull=0 [PASS]
+  .xz     archive=1 iconNull=0 [PASS]
+  .bz2    archive=1 iconNull=0 [PASS]
+  .zst    archive=1 iconNull=0 [PASS]
+  .tgz    archive=1 iconNull=0 [PASS]
+  .001    archive=1 iconNull=0 [PASS]
+  .lha    archive=1 iconNull=0 [PASS]
+  .vhdx   archive=1 iconNull=0 [PASS]
+  .7Z     archive=1 iconNull=0 [PASS]
+  .txt    archive=0 iconNull=1 [PASS]
+  .png    archive=0 iconNull=1 [PASS]
+  .exe    archive=0 iconNull=1 [PASS]
+  .       archive=0 iconNull=1 [PASS]
+  7z.ico != zip.ico : PASS
+---- B.6 live model (QtFolderModel::data DecorationRole) ----
+  foo.txt  archive=0 iconNull=1 distinctFromTxt=0 [PASS]
+  foo.7z   archive=1 iconNull=0 distinctFromTxt=1 [PASS]
+  foo.zip  archive=1 iconNull=0 distinctFromTxt=1 [PASS]
+  foo.rar  archive=1 iconNull=0 distinctFromTxt=1 [PASS]
+  foo.tar  archive=1 iconNull=0 distinctFromTxt=1 [PASS]
+---- G.9d ShowRealFileIcons gate (model DecorationRole) ----
+  ShowRealFileIcons ON : arcNull=0 arc!=txt=1 [PASS]
+  ShowRealFileIcons OFF: local type icons preserved=1 [PASS]
+  ShowRealFileIcons ON-again restores per-format=1 [PASS]
+---- G.8e message '\n'-split + numbering (QtProgressDialog) ----
+  row count = 4 (expect 4) [PASS]
+  raw[0] = "alpha" (expect "alpha") [PASS]
+  raw[1] = "beta" (expect "beta") [PASS]
+  raw[2] = "gamma" (expect "gamma") [PASS]
+  raw[3] = "delta" (expect "delta") [PASS]
+  numbering: row0=1 row1=0 row2=0 row3=1 (expect 1 0 0 1) [PASS]
+  clipboard ALL = alpha/beta/gamma/delta [PASS]
+  clipboard SELECTED(1,3) = beta/delta [PASS]
+---- self-check PASSED ----
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+PASS clean host-process environment for external apps
+PASS real extraction dialog: two columns, destination and password readback, Help control
+PASS progress layout: empty frame hidden, real sync diagnostic visible
+PASS real worker/GUI memory prompt cancellation
+PASS real Qt dialog: format/method cascade, encryption, options, 2 columns, cancel; platform=xcb scale= language=

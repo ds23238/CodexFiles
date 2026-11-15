@@ -1,0 +1,5 @@
+#!/bin/sh
+# Explicit per-user integration; package installation never edits user profiles.
+set -eu
+BIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec python3 "$BIN_DIR/@SEVENZIP_INTEGRATION_RELATIVE@/install.py" --binary "$BIN_DIR/7zqt" "$@"

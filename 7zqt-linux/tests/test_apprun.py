@@ -27,8 +27,10 @@ class AppRunTests(unittest.TestCase):
         (self.appdir / 'usr/share/applications').mkdir(parents=True)
         (self.appdir / 'AppRun').write_bytes((ROOT / 'packaging/AppRun').read_bytes())
         (self.appdir / 'AppRun').chmod(0o755)
-        for name in ('install.py','launch.py','legacy.py','desktops.py','nautilus_extension.py','bridge.py','7zqt.svg'):
+        for name in ('install.py','launch.py','legacy.py','desktops.py','shared_actions.py','nautilus_extension.py','bridge.py','7zqt.svg'):
             (self.appdir / 'usr/share/7zqt' / name).write_bytes((ROOT / 'integration' / name).read_bytes())
+        detector = self.appdir/'usr/bin/dolphin'
+        detector.write_text('#!/bin/sh\nexit 0\n'); detector.chmod(0o755)
         self.log = self.root / 'log.txt'
         for exe in ('7zqt', '7zqt_fm', '7zz'):
             path = self.appdir / 'usr/bin' / exe
@@ -37,7 +39,7 @@ class AppRunTests(unittest.TestCase):
         self.image.write_text('#!/bin/sh\nif [ "${1:-}" = --appimage-extract-and-run ]; then shift; fi\nAPPIMAGE="$0" APPDIR='+shlex.quote(str(self.appdir))+
                               ' exec '+shlex.quote(str(self.appdir / 'AppRun'))+' "$@"\n')
         self.image.chmod(0o755)
-        self.env = {**os.environ, 'XDG_DATA_HOME':str(self.data), 'QT_QPA_PLATFORM':'offscreen',
+        self.env = {**os.environ, 'XDG_DATA_HOME':str(self.data), 'XDG_CONFIG_HOME':str(self.root/'config'), 'PATH':str(self.appdir/'usr/bin')+':'+os.environ['PATH'], 'QT_QPA_PLATFORM':'offscreen',
                     'APPIMAGE':str(self.image), 'APPDIR':str(self.appdir)}
 
     def run_image(self, *args):

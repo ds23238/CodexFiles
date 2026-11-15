@@ -1,0 +1,37 @@
+(Reading database ... 32924 files and directories currently installed.)
+Preparing to unpack .../sevenzip-qt_26.06+linux1_amd64.deb ...
+Unpacking sevenzip-qt (26.06+linux1) over (26.06+linux1) ...
+Setting up sevenzip-qt (26.06+linux1) ...
+Processing triggers for desktop-file-utils (0.28-1) ...
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+ID500 MENU_FILE=&Datei
+ID540 MENU_OPEN=Ö&ffnen
+ID900 MENU_OPTIONS=&Optionen...
+ID961 MENU_ABOUT=Ü&ber 7-Zip...
+ID7200 BTN_ADD=Hinzufügen
+ID7201 BTN_EXTRACT=Entpacken
+ID7202 BTN_TEST=Überprüfen
+ID2100 DLG_OPTIONS=Optionen
+ID3002 STATUS_SELECTED={0} Objekt(e) markiert
+ID401 BTN_OK=OK
+ID402 BTN_CANCEL=Abbrechen
+LANG_LOADED=1
+7-Zip-Desktop-Integration bereit: dolphin, pcmanfm-qt
+Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 17
+{
+  "appimage": "/tmp/7zqt-installed-final-data/7zqt/7zqt.AppImage",
+  "dolphin": true,
+  "nautilus": false,
+  "caja": false,
+  "pcmanfm_actions": true,
+  "thunar": false,
+  "cosmic": false,
+  "detected": [],
+  "nemo": false
+}
+7-Zip-Integration entfernt (17 Dateien).

@@ -1,0 +1,30 @@
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+
+7-Zip (z) 26.06 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit arm_v:8-A locale=C.UTF-8 Threads:3 OPEN_MAX:4096
+
+Scanning the drive for archives:
+1 file, 152 bytes (1 KiB)
+
+Testing archive: /tmp/tmp.dOh1lZaHvG/test.7z
+--
+Path = /tmp/tmp.dOh1lZaHvG/test.7z
+Type = 7z
+Physical Size = 152
+Headers Size = 122
+Method = LZMA2:12
+Solid = -
+Blocks = 1
+
+Everything is Ok
+
+Size:       26
+Compressed: 152
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+PASS_ARM64_GUI_CLI_ROUNDTRIP

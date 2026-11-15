@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Packaging candidate only. Publishing requires separate actual image acceptance.
 set -euo pipefail
+umask 022
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 TEST_BUILD=0
 if [[ "${1:-}" == --test-build ]]; then
@@ -13,8 +14,19 @@ fi
 SOURCE="$(cd "${1:?source directory}" && pwd -P)"
 BUILD="$(cd "${2:?tested build directory}" && pwd -P)"
 OUT="${3:-$ROOT/dist}"
-[[ "$(uname -m)" == x86_64 ]]
-TOOLS="$ROOT/work/tools"
+ARCH="$(uname -m)"
+case "$ARCH" in
+  x86_64) EXPECTED_MACHINE='Advanced Micro Devices X86-64' ;;
+  aarch64) EXPECTED_MACHINE=AArch64 ;;
+  *) echo "Unsupported native AppImage architecture: $ARCH" >&2; exit 2 ;;
+esac
+ACTUAL_MACHINE="$(LC_ALL=C readelf -h "$BUILD/7zz" | sed -n 's/.*Machine: *//p')"
+[[ "$ACTUAL_MACHINE" == "$EXPECTED_MACHINE" ]] || {
+  echo 'AppImage bundling must run with target-architecture Qt/Python; cross binaries alone are insufficient.' >&2
+  exit 2
+}
+export ARCH
+TOOLS="$ROOT/work/tools/$ARCH"
 python3 "$ROOT/scripts/fetch-tools.py" "$TOOLS"
 mkdir -p "$OUT"
 OUT="$(cd "$OUT" && pwd -P)"
@@ -43,7 +55,7 @@ if [[ -d "$STDLIB/../python3/dist-packages" ]]; then
   : # Distribution packages are not required by the standard-library-only bridge.
 fi
 cp -a "$ROOT/LICENSES" "$APPDIR/usr/share/7zqt/"
-export ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1
+export APPIMAGE_EXTRACT_AND_RUN=1
 # Qt plugin is an AppImage too; a wrapper allows linuxdeploy to locate it.
 WRAP="$(mktemp -d "$OUT/tools.XXXXXX")"
 trap 'rm -rf "$APPDIR" "$WRAP"' EXIT
@@ -91,14 +103,15 @@ for platform in libqxcb.so libqwayland-generic.so; do
 done
 APPDIR="$APPDIR" QT_QPA_PLATFORM=offscreen "$APPDIR/AppRun" --7zqt-exec 7zqt_fm --selftest
 # Explicitly verify that the copied Python runs without host PythonHOME/paths.
-PYTHONHOME="$APPDIR/usr" LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/x86_64-linux-gnu" \
+PYTHONHOME="$APPDIR/usr" LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/$(gcc -dumpmachine)" \
   "$APPDIR/usr/bin/python3" -I -c 'import argparse,fcntl,hashlib,json,pathlib,subprocess,urllib.parse'
 SUFFIX=
 [[ "$TEST_BUILD" == 1 ]] && SUFFIX=-experimental-test
-OUTPUT="$OUT/7zqt-linux-26.06${SUFFIX}-x86_64.AppImage"
+OUTPUT="$OUT/7zqt-linux-26.06${SUFFIX}-${ARCH}.AppImage"
 [[ ! -e "$OUTPUT" ]] || { echo 'Refusing to overwrite an existing artifact.' >&2; exit 2; }
 chmod -R a+rX "$APPDIR"
+chmod -R go-w "$APPDIR"
 "$TOOLS/appimagetool.AppImage" --runtime-file "$TOOLS/runtime.AppImage" "$APPDIR" "$OUTPUT"
 file "$OUTPUT"
-sha256sum "$OUTPUT" > "$OUTPUT.sha256"
+(cd "$OUT" && sha256sum "$(basename "$OUTPUT")" > "$(basename "$OUTPUT").sha256")
 echo 'CANDIDATE ONLY: first-start, relocation, uninstall, X11/Wayland and clean target-desktop distro tests required before publishing.'

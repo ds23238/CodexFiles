@@ -1,0 +1,52 @@
+patches/0001-linux-engine2606.patch: OK
+patches/0002-linux-build-install.patch: OK
+warning: in the working copy of 'C/Util/7z/7z.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/7z/7z.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/7zipInstall/7zipInstall.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/7zipInstall/7zipInstall.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/7zipUninstall/7zipUninstall.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/7zipUninstall/7zipUninstall.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/Lzma/LzmaUtil.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/Lzma/LzmaUtil.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/LzmaLib/LzmaLib.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/LzmaLib/LzmaLib.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/SfxSetup/SfxSetup.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'C/Util/SfxSetup/SfxSetup.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Archive/7z/7z.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Archive/7z/7z.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Alone/Alone.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Alone/Alone.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Alone7z/Alone.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Alone7z/Alone.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Fm/FM.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Fm/FM.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Format7zF/Format7z.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/Format7zF/Format7z.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/LzmaCon/LzmaCon.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/LzmaCon/LzmaCon.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXCon/SFXCon.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXCon/SFXCon.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXSetup/SFXSetup.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXSetup/SFXSetup.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXWin/SFXWin.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/Bundles/SFXWin/SFXWin.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Client7z/Client7z.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Client7z/Client7z.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Console/Console.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Console/Console.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Explorer/Explorer.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Explorer/Explorer.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Far/Far.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/Far/Far.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/FileManager/FM.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/FileManager/FM.dsw', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/GUI/GUI.dsp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CPP/7zip/UI/GUI/GUI.dsw', LF will be replaced by CRLF the next time Git touches it
+Pinned patch series already present.
+-- Could NOT find XKB (missing: XKB_LIBRARY XKB_INCLUDE_DIR) (Required is at least version "0.5.0")
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/work/CodexFiles/7zqt-linux/work/build-arm64
+[1/9] Automatic MOC for target sevenzip_agent
+[2/7] Automatic MOC for target 7zqt
+[3/5] Automatic MOC for target 7zqt_fm

@@ -1,3 +1,5 @@
+**[Neue Builds zum Linux-Ausbau: x86_64 und ARM64](linux-expansion/README.md)** · [Prüfbericht](../docs/LINUX_EXPANSION_REPORT.md)
+
 # UI5-Test-AppImage: Fenster- und Taskleisten-Icon
 
 **[7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage](7zqt-linux-26.06-ui5-icon-test-x86_64.AppImage)**

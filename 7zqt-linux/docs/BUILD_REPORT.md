@@ -223,3 +223,9 @@ Menümatrix, Klärung/gezielte Validierung der KDE-Desktop-Erweiterungen, RAR-/w
 Security-Regression, abschließender Bundle-Lizenzreview sowie die noch ausstehenden
 AppImage-/Zieldistrotests (Kaltstart, Zweitstart, Verschieben, Rückbau, saubere Hostabhängigkeiten,
 X11 und Wayland). Erst danach ist ein GitHub-Release zulässig.
+
+## Linux-Ausbau
+
+Neue Build-, ARM64-Emulations-, Paket- und Dolphin-Nachweise sind im
+[Linux-Ausbaubericht](LINUX_EXPANSION_REPORT.md) getrennt dokumentiert.
+Die bisherigen Belege bleiben historische Prüfungen ihres jeweiligen Quellstands.

@@ -241,3 +241,11 @@ oder Umbenennung eingeführt. Bestehende Namen und historische Testbelege bleibe
 erhalten. Bestehende technische Veröffentlichungssperren werden durch dieses
 Planungsdokument weder geändert noch als zusätzliche Voraussetzung für die
 beschriebenen Entwicklungsarbeiten ausgeweitet.
+
+## Umsetzungsstand
+
+Der erste Ausbau ist implementiert: Build-/Installationsbasis, zusätzliche
+Dateimanager-Adapter, ARM64-Cross-Build, Archiv-/DEB-Pakete für beide Architekturen
+und eine aktuelle x86_64-AppImage. [Prüfungen und offene Grenzen](LINUX_EXPANSION_REPORT.md)
+sind getrennt dokumentiert. Eine ARM64-AppImage und die tatsächliche breite
+Zielsystemprüfung stehen aus; die [Prüfliste](TARGET_SYSTEM_CHECKLIST.md) ist vorbereitet.

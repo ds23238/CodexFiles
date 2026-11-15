@@ -1,0 +1,2 @@
+PASS amd64: native package layouts, permissions, dependencies, ELF architecture
+PASS arm64: native package layouts, permissions, dependencies, ELF architecture

@@ -1,0 +1,17 @@
+# x86_64 Debian multiarch builder; native ARM64 hosts can use the documented
+# native dependency list instead. APT packages are not a frozen snapshot.
+FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+RUN dpkg --add-architecture arm64 && apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      build-essential cmake ninja-build git ca-certificates python3 pkg-config \
+      qt6-base-dev qt6-base-dev-tools qt6-translations-l10n qt6-wayland qt6-svg-plugins \
+      g++-aarch64-linux-gnu qt6-base-dev:arm64 libgl-dev:arm64 \
+      file binutils-aarch64-linux-gnu dpkg-dev xz-utils \
+      xvfb xauth xdotool desktop-file-utils python3-gi gir1.2-nautilus-4.0 \
+      dbus-x11 fonts-dejavu-core && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb
+WORKDIR /project
+# Mount the project here and run as the workspace owner's uid/gid:
+# docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/project" 7zqt-builder bash scripts/build.sh
+# Dolphin is an optional, separate test dependency; a complete desktop is not
+# required for the virtual-X11 menu test. QEMU is optional for ARM64 execution.

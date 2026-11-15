@@ -21,7 +21,8 @@ import sys
 import tempfile
 
 import legacy
-from desktops import additional_files, additional_paths
+from desktops import additional_files, additional_paths, selected_managers, MANAGERS
+import shared_actions
 
 IDENT = 'org.7zqt.linux'
 MARKER = '# Managed by ' + IDENT + '. Do not edit this generated file.\n'
@@ -265,11 +266,13 @@ def locked(operation):
 
 @locked
 def install(image: Path | None, binary: Path | None, flat: bool,
-            force_submenu: bool = False) -> list[Path]:
+            force_submenu: bool = False, managers=None) -> list[Path]:
     if image is None and binary is None:
         raise ValueError('Bitte --appimage oder --binary angeben.')
+    managers = tuple(('dolphin', 'nautilus', 'nemo') if managers is None else managers)
     home = data_home()
     state = home / '7zqt'
+    check_owned_text(state/'integrations.json')
     legacy.preflight(home, reject_symlink, sha256)
     old_flat = home / '7zqt-plasma6/.flat-menu'
     carry_flat = old_flat.is_file() and not force_submenu
@@ -289,9 +292,13 @@ def install(image: Path | None, binary: Path | None, flat: bool,
     extra = additional_files(home, state, MARKER,
         state / '7zqt.AppImage' if image is not None else None,
         binary.expanduser().absolute() if binary is not None else None,
-        COMPRESSION + EXTRACT, ARCHIVE_MIMES, len(COMPRESSION))
+        COMPRESSION + EXTRACT, ARCHIVE_MIMES, len(COMPRESSION), managers)
     for candidate, content, mode in extra:
         check_owned_text(candidate)
+    command = ([str(state/'7zqt.AppImage'), '--appimage-extract-and-run', '--7zqt-action']
+               if image is not None else ['/usr/bin/env','python3',str(state/'bridge.py'),'--binary',str(binary.expanduser().absolute())])
+    shared = [shared_actions.prepare(name,state,MARKER,command,COMPRESSION+EXTRACT,
+              len(COMPRESSION),reject_symlink) for name in ('thunar','cosmic') if name in managers]
     bridge = state / 'bridge.py'
     src = Path(__file__).resolve().parent / 'bridge.py'
     if not src.exists():
@@ -332,7 +339,7 @@ def install(image: Path | None, binary: Path | None, flat: bool,
             desktop_menu('7-Zip', EXTRACT, bridge_exec, flat,
                          ';'.join(ARCHIVE_MIMES) + ';')),
     ]
-    for path, content in menus:
+    for path, content in (menus if 'dolphin' in managers else []):
         if atomic_text(path, content, 0o755):
             changes.append(path)
 
@@ -346,6 +353,11 @@ def install(image: Path | None, binary: Path | None, flat: bool,
     for path, content, mode in extra:
         if atomic_text(path, content, mode):
             changes.append(path)
+    for prepared in shared:
+        shared_actions.commit(prepared,reject_symlink,atomic_text)
+        if prepared[1] != prepared[2]: changes.append(prepared[0])
+    if atomic_text(state/'integrations.json',MARKER+json.dumps(list(managers))+'\n',0o600):
+        changes.append(state/'integrations.json')
     legacy.retire(home, image, reject_symlink, sha256)
     if changes:
         refresh_kde()
@@ -355,7 +367,11 @@ def install(image: Path | None, binary: Path | None, flat: bool,
 @locked
 def uninstall() -> list[Path]:
     home = data_home()
-    files = [home / 'kio' / 'servicemenus' / FILENAME_COMPRESS,
+    state = home/'7zqt'
+    shared = [shared_actions.prepare(name,state,MARKER,[],(),0,reject_symlink,remove=True)
+              for name in ('thunar','cosmic') if (state/(name+'-actions.json')).exists()]
+    check_owned_text(state/'integrations.json')
+    files = [state/'integrations.json', home / 'kio' / 'servicemenus' / FILENAME_COMPRESS,
              home / 'kio' / 'servicemenus' / FILENAME_ARCHIVES,
              home / 'applications' / FILENAME_APP,
              home / '7zqt' / 'bridge.py',
@@ -377,6 +393,8 @@ def uninstall() -> list[Path]:
         icon = home / 'icons/hicolor/scalable/apps' / (icon_name + '.svg')
         check_owned_text(icon, '<!-- Managed by ' + IDENT + ' -->')
     removed: list[Path] = []
+    for prepared in shared:
+        removed.append(shared_actions.commit(prepared,reject_symlink,atomic_text,remove=True))
     for p in files:
         if not p.exists():
             continue
@@ -403,6 +421,8 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument('--status', action='store_true')
     parser.add_argument('--appimage', type=Path)
     parser.add_argument('--binary', type=Path)
+    parser.add_argument('--file-managers', default='auto',
+                        help='auto, all, or comma-separated: '+','.join(MANAGERS))
     parser.add_argument('--flat-menu', action='store_true',
                         help='KIO 6.29 workaround: remove X-KDE-Submenu')
     parser.add_argument('--submenu', action='store_true',
@@ -415,6 +435,11 @@ def main(argv: list[str] | None = None) -> int:
                 'appimage': str(home/'7zqt/7zqt.AppImage'),
                 'dolphin': (home/'kio/servicemenus'/FILENAME_COMPRESS).is_file(),
                 'nautilus': (home/'nautilus-python/extensions/sevenzip_qt.py').is_file(),
+                'caja': (home/'caja-python/extensions/sevenzip_qt.py').is_file(),
+                'pcmanfm_actions': all((home/'file-manager/actions'/('7zqt-'+action[0]+'.desktop')).is_file() for action in COMPRESSION+EXTRACT),
+                'thunar': (home/'7zqt/thunar-actions.json').is_file(),
+                'cosmic': (home/'7zqt/cosmic-actions.json').is_file(),
+                'detected': list(selected_managers('auto')),
                 'nemo': all((home/'nemo/actions'/('7zqt-'+action[0]+'.nemo_action')).is_file() for action in COMPRESSION+EXTRACT),
             },ensure_ascii=False,indent=2))
             return 0
@@ -433,8 +458,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.flat_menu:
                 marker.parent.mkdir(parents=True, exist_ok=True)
                 atomic_text(marker, MARKER + 'flat-menu\n', 0o600)
-            changes = install(args.appimage, args.binary, args.flat_menu, args.submenu)
-            print('7-Zip-Desktop-Integration bereit: ' + str(data_home() / 'kio' / 'servicemenus'))
+            changes = install(args.appimage, args.binary, args.flat_menu, args.submenu, selected_managers(args.file_managers))
+            print('7-Zip-Desktop-Integration bereit: ' + ', '.join(selected_managers(args.file_managers)))
+            print('Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.')
             print('Modus: ' + ('flache Einträge' if marker.exists() else '7-Zip-Untermenü'))
             print('Neu installiert/aktualisiert: ' + str(len(changes)))
         return 0

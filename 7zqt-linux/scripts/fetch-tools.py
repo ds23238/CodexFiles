@@ -2,6 +2,8 @@
 """Download official packaging tools with fixed hashes. Never trust a moved tag."""
 import hashlib
 import json
+import os
+import platform
 from pathlib import Path
 import sys
 import urllib.request
@@ -9,7 +11,11 @@ import urllib.request
 root = Path(__file__).resolve().parents[1]
 dest = Path(sys.argv[1]) if len(sys.argv) > 1 else root/'work/tools'
 dest.mkdir(parents=True, exist_ok=True)
-lock = json.loads((root/'packaging/tools.lock.json').read_text())
+arch = os.environ.get('ARCH', platform.machine())
+if arch not in ('x86_64', 'aarch64'):
+    raise SystemExit('Unsupported packaging architecture: '+arch)
+lock_name = 'tools.lock.json' if arch == 'x86_64' else 'tools-aarch64.lock.json'
+lock = json.loads((root/'packaging'/lock_name).read_text())
 for name, item in lock.items():
     path = dest/(name+'.AppImage')
     temporary = path.with_suffix('.download')

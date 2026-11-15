@@ -44,3 +44,17 @@ Bei X11-/Wayland-Tests werden echte Fenster gerendert. Umgebungsnamen wie `XDG_C
 - [Offizielles Nemo-Aktionsformat](https://github.com/linuxmint/nemo/blob/master/files/usr/share/nemo/actions/sample.nemo_action).
 
 Die UI5-Korrektur für gemeinsame Anwendungs-/Fenstericons und deren tatsächliche Prüfungen stehen in [WINDOW_ICONS.md](WINDOW_ICONS.md).
+
+## Erweiterung des Linux-Plans
+
+Seit dem Linux-Ausbau sind zusätzlich Adapter für Thunar (Xfce), Caja (MATE),
+PCManFM-Qt (LXQt), PCManFM (LXDE) und aktuelle COSMIC Files implementiert.
+Budgie nutzt den jeweiligen Dateimanager; Hyprland hat keinen festgelegten.
+Das sind Implementierungsstände, keine bestätigten vollständigen Sitzungen.
+
+Der Assistent prüft praktisch Plasma/Dolphin als Referenz; in dieser Umgebung
+wurden tatsächliche Dolphin-Menüs unter Xvfb geprüft, keine vollständige
+Plasma-Sitzung. Weitere Zielsysteme einschließlich ARM64-Hardware prüft der Nutzer.
+[Ausbaubericht](LINUX_EXPANSION_REPORT.md), [Prüfliste](TARGET_SYSTEM_CHECKLIST.md)
+und [Adaptervoraussetzungen](PACKAGING.md) halten diese Grenzen getrennt fest.
+Die älteren Tabellen und Abnahmebelege oben behalten ihren historischen Umfang.

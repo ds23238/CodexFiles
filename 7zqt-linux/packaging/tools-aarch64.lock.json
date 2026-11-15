@@ -1,0 +1,22 @@
+{
+  "linuxdeploy": {
+    "url": "https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-aarch64.AppImage",
+    "sha256": "620095110d693282b8ebeb244a95b5e911cf8f65f76c88b4b47d16ae6346fcff",
+    "provenance": "GitHub Release asset digest"
+  },
+  "linuxdeploy-plugin-qt": {
+    "url": "https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/1-alpha-20250213-1/linuxdeploy-plugin-qt-aarch64.AppImage",
+    "sha256": "bf1c24aff6d749b5cf423afad6f15abd4440f81dec1aab95706b25f6667cdcf1",
+    "provenance": "Official release downloaded over TLS on 2026-11-15; release API supplies no digest"
+  },
+  "appimagetool": {
+    "url": "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage",
+    "sha256": "d6a061996de690434996c2a523eafedd0a23780aaf02d69ce364537e71607e94",
+    "provenance": "GitHub Release asset digest"
+  },
+  "runtime": {
+    "url": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64",
+    "sha256": "9a72a744d221576c9347ec074243acc5c3c7568896b12714e0e82e9f0bf47900",
+    "provenance": "GitHub Release asset digest"
+  }
+}

@@ -1,0 +1,30 @@
+7-Zip-Desktop-Integration bereit: dolphin
+Betroffene Dateimanager bei Bedarf selbst neu starten, damit neue Aktionen geladen werden.
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 5
+/tmp/tmp.eWP3B1zKbD/.local/share/kio/servicemenus/7zqt-archives.desktop: error: key "MimeType" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.eWP3B1zKbD/.local/share/kio/servicemenus/7zqt-archives.desktop: error: key "Actions" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.eWP3B1zKbD/.local/share/kio/servicemenus/7zqt-compress.desktop: error: (will be fatal in the future): value "all/allfiles;inode/directory;" for key "MimeType" in group "Desktop Entry" contains value "all/allfiles" which is an invalid MIME type: "all" is an unregistered media type
+/tmp/tmp.eWP3B1zKbD/.local/share/kio/servicemenus/7zqt-compress.desktop: error: key "MimeType" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+/tmp/tmp.eWP3B1zKbD/.local/share/kio/servicemenus/7zqt-compress.desktop: error: key "Actions" is present in group "Desktop Entry", but the type is "Service" while this key is only valid for type "Application"
+dbus-daemon[22239]: Could not get password database information for UID of current process: Looking up user ID 1000: not found
+dbus-daemon[22239]: Could not get password database information for UID of current process: Looking up user ID 1000: not found
+dbus-daemon[22239]: Could not get password database information for UID of current process: Looking up user ID 1000: not found
+
+7-Zip (z) 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:3 OPEN_MAX:4096
+
+Scanning the drive for archives:
+1 file, 175 bytes (1 KiB)
+
+Testing archive: /tmp/tmp.eWP3B1zKbD/selection/file ä.zip
+--
+Path = /tmp/tmp.eWP3B1zKbD/selection/file ä.zip
+Type = zip
+Physical Size = 175
+
+Everything is Ok
+
+Size:       19
+Compressed: 175
+PASS Dolphin context-menu ZIP action produced valid archive.

@@ -1,0 +1,133 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,8 +46,10 @@
+ # ST_MODE is NOT set -> multi-threaded build (no -DZ7_ST); MT sources are included.
+ # ============================================================================
+ 
+-cmake_minimum_required(VERSION 3.20)
++cmake_minimum_required(VERSION 3.24)
+ project(sevenzip_engine LANGUAGES C CXX)
++include(GNUInstallDirs)
++option(BUILD_TESTING "Build optional external regression harness" OFF)
+ 
+ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+@@ -443,11 +445,8 @@
+ option(BUILD_QT_GUI "Build the Qt/Linux GUI subtree (CPP/7zip/UI/Qt)" ON)
+ 
+ if(BUILD_QT_GUI)
+-  find_package(Qt6 QUIET COMPONENTS Widgets)
+-  if(Qt6_FOUND AND TARGET Qt6::Widgets)
+-    message(STATUS "Qt6 found - building Qt GUI subtree (CPP/7zip/UI/Qt)")
+-    add_subdirectory(CPP/7zip/UI/Qt)
+-  else()
+-    message(STATUS "Qt6 (Widgets) not found - skipping Qt GUI subtree; 7zz still builds")
+-  endif()
++  find_package(Qt6 6.4 REQUIRED COMPONENTS Widgets)
++  add_subdirectory(CPP/7zip/UI/Qt)
+ endif()
++
++install(TARGETS 7zz RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+diff --git a/CPP/7zip/UI/Qt/CMakeLists.txt b/CPP/7zip/UI/Qt/CMakeLists.txt
+--- a/CPP/7zip/UI/Qt/CMakeLists.txt
++++ b/CPP/7zip/UI/Qt/CMakeLists.txt
+@@ -504,6 +504,15 @@
+     Qt6::Widgets)
+ 
+ # Optional external regression harness; never needed by production executables.
+-if(PLASMA6_TESTS)
++if(BUILD_TESTING AND PLASMA6_TESTS)
+   include("${PLASMA6_TESTS}/dialogs.cmake")
+ endif()
++
++# Production installation; the optional harness is never a runtime dependency.
++install(TARGETS 7zqt 7zqt_fm RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
++install(DIRECTORY "${CMAKE_SOURCE_DIR}/Lang/"
++        DESTINATION "${CMAKE_INSTALL_DATADIR}/7zqt/Lang")
++
++if(SEVENZIP_LINUX_RESOURCES)
++  include("${SEVENZIP_LINUX_RESOURCES}/packaging/install.cmake")
++endif()
+diff --git a/CPP/7zip/UI/Qt/QtLangDirectory.h b/CPP/7zip/UI/Qt/QtLangDirectory.h
+new file mode 100644
+--- /dev/null
++++ b/CPP/7zip/UI/Qt/QtLangDirectory.h
+@@ -0,0 +1,20 @@
++#ifndef ZIP7_INC_QT_LANG_DIRECTORY_H
++#define ZIP7_INC_QT_LANG_DIRECTORY_H
++#include <QtCore/QCoreApplication>
++#include <QtCore/QDir>
++#include <QtCore/QStandardPaths>
++
++// Build/AppImage corpus first, relocatable installation second, host data last.
++inline QString QtLangDirectory()
++{
++  const QString overrideDir = qEnvironmentVariable("7ZIP_LANG_DIR");
++  if (!overrideDir.isEmpty()) return overrideDir;
++  const QDir executable(QCoreApplication::applicationDirPath());
++  for (const QString &relative : {QStringLiteral("Lang"), QStringLiteral("../share/7zqt/Lang")}) {
++    const QString path = executable.filePath(relative);
++    if (QDir(path).exists()) return QDir::cleanPath(path);
++  }
++  return QStandardPaths::locate(QStandardPaths::GenericDataLocation,
++                               QStringLiteral("7zqt/Lang"), QStandardPaths::LocateDirectory);
++}
++#endif
+diff --git a/CPP/7zip/UI/Qt/QtLang.h b/CPP/7zip/UI/Qt/QtLang.h
+--- a/CPP/7zip/UI/Qt/QtLang.h
++++ b/CPP/7zip/UI/Qt/QtLang.h
+@@ -1,3 +1,4 @@
++#include "QtLangDirectory.h"
+ // QtLang.h
+ // ----------------------------------------------------------------------------
+ // P.2 i18n : the Qt-side helper over 7-Zip's OWN CLang loader.
+@@ -185,8 +186,7 @@
+   // Explicit FmLang(resourceID, ...) still wins at call sites with known IDs.
+   static const QHash<QString, QList<unsigned>> resourceIds = [] {
+     QHash<QString, QList<unsigned>> ids;
+-    QString dir = qEnvironmentVariable("7ZIP_LANG_DIR");
+-    if (dir.isEmpty()) dir=QCoreApplication::applicationDirPath()+QStringLiteral("/Lang");
++    QString dir = QtLangDirectory();
+     CLang english;
+     const UString path((dir+QStringLiteral("/en.ttt")).toStdWString().c_str());
+     if (english.Open(us2fs(path), "7-Zip"))
+@@ -239,8 +239,7 @@
+   QSettings settings(QSettings::IniFormat, QSettings::UserScope,
+       QStringLiteral("7-Zip"), QStringLiteral("7-Zip"));
+   const QString choice = settings.value(QStringLiteral("Options/Lang")).toString().trimmed();
+-  QString dir = qEnvironmentVariable("7ZIP_LANG_DIR");
+-  if (dir.isEmpty()) dir = QCoreApplication::applicationDirPath() + QStringLiteral("/Lang");
++  QString dir = QtLangDirectory();
+   QStringList candidates;
+   if (choice == QStringLiteral("-"))
+   {
+diff --git a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
+--- a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
++++ b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
+@@ -1,3 +1,4 @@
++#include "../QtLangDirectory.h"
+ // QtFmSettings.cpp
+ // ----------------------------------------------------------------------------
+ // See QtFmSettings.h. QSettings identity / bridges mirror QtFavorites.cpp +
+@@ -436,18 +437,8 @@
+ // LangUtils.cpp:33-36). $7ZIP_LANG_DIR overrides (for an XDG install / tests).
+ UString GetLangDirPrefix()
+ {
+-  if (const char *env = getenv("7ZIP_LANG_DIR"))
+-    if (env[0])
+-    {
+-      UString d = GetUnicodeString(env);
+-      if (!d.IsEmpty() && d.Back() != L'/')
+-        d += L'/';
+-      return d;
+-    }
+-  UString d = QStr_to_UString(QCoreApplication::applicationDirPath());
+-  if (!d.IsEmpty() && d.Back() != L'/')
+-    d += L'/';
+-  d += L"Lang/";
++  UString d = QStr_to_UString(QtLangDirectory());
++  if (!d.IsEmpty() && d.Back() != L'/') d += L'/';
+   return d;
+ }
+ 

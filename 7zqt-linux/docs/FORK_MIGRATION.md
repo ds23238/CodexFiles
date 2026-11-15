@@ -1,5 +1,7 @@
 # Übergabe in ein eigenständiges Fork-Repository
 
+**Historische UI5-Importvorlage:** Der neuere [Linux-Ausbau](LINUX_EXPANSION_REPORT.md) ergänzt eine zweite Patchdatei und `cmake/`. Vor einem aktuellen Fork-Import diese Vorlage einschließlich Kopierliste und Commit-Nachricht aktualisieren; die folgenden UI5-Befehle nicht unverändert auf den neuen Stand übertragen.
+
 Stand: 15.11.2026, Implementierung einschließlich UI5. Diese Anleitung erstellt selbst kein Repository, veröffentlicht nichts und führt keinen Release durch. Das Ziel ist ein erster zusammengefasster Änderungscommit **auf erhaltener Upstream-Historie**. Die sachfremde CodexFiles-Historie wird nicht übernommen.
 
 Die vollständige vorbereitete Commit-Nachricht steht in [FORK_INITIAL_COMMIT_MESSAGE.txt](FORK_INITIAL_COMMIT_MESSAGE.txt). Sie beschreibt den erreichten Stand seit Beginn dieser Arbeit, einschließlich Herkunft, Tests und offener Grenzen. Sie ist eine Vorlage für den späteren Import; Anpassungen beim tatsächlichen Umzug müssen darin nachgetragen werden.

@@ -8,7 +8,11 @@ export SEVENZIP_HOST_PATH="${SEVENZIP_HOST_PATH-$PATH}"
 export SEVENZIP_HOST_XDG_DATA_DIRS="${SEVENZIP_HOST_XDG_DATA_DIRS-${XDG_DATA_DIRS:-/usr/local/share:/usr/share}}"
 export SEVENZIP_HOST_LD_LIBRARY_PATH="${SEVENZIP_HOST_LD_LIBRARY_PATH-${LD_LIBRARY_PATH:-}}"
 export PATH="$BIN:$PATH"
-export LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/x86_64-linux-gnu"
+LD_LIBRARY_PATH="$APPDIR/usr/lib"
+for dir in "$APPDIR"/usr/lib/*-linux-gnu; do
+    [[ ! -d "$dir" ]] || LD_LIBRARY_PATH+=":$dir"
+done
+export LD_LIBRARY_PATH
 unset PYTHONPATH
 if [[ -x "$BIN/python3" ]]; then export PYTHONHOME="$APPDIR/usr"; fi
 export QT_PLUGIN_PATH="$APPDIR/usr/plugins:$APPDIR/usr/lib/qt6/plugins"

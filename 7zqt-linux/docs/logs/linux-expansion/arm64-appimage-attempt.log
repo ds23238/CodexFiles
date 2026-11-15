@@ -1,0 +1,2 @@
+EXPERIMENTAL TEST BUILD: explicitly requested; full desktop acceptance is incomplete.
+AppImage bundling must run with target-architecture Qt/Python; cross binaries alone are insufficient.

@@ -1,0 +1,16 @@
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+ID500 MENU_FILE=&Datei
+ID540 MENU_OPEN=Ö&ffnen
+ID900 MENU_OPTIONS=&Optionen...
+ID961 MENU_ABOUT=Ü&ber 7-Zip...
+ID7200 BTN_ADD=Hinzufügen
+ID7201 BTN_EXTRACT=Entpacken
+ID7202 BTN_TEST=Überprüfen
+ID2100 DLG_OPTIONS=Optionen
+ID3002 STATUS_SELECTED={0} Objekt(e) markiert
+ID401 BTN_OK=OK
+ID402 BTN_CANCEL=Abbrechen
+LANG_LOADED=1

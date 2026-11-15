@@ -1,7 +1,7 @@
 # Herkunft und Lizenzen
 
-Quellen werden über `upstream.lock`, `scripts/bootstrap.sh` und den versionierten
-Patch vollständig rekonstruierbar bereitgestellt. Alle bestehenden Copyright-
+Quellen werden über `upstream.lock`, `scripts/bootstrap.sh` und die versionierte
+Patchserie vollständig rekonstruierbar bereitgestellt. Alle bestehenden Copyright-
 und Lizenzvermerke bleiben erhalten.
 
 - 7-Zip 26.06: Copyright (C) 1999–2026 Igor Pavlov. LGPL 2.1 oder später,

@@ -1,10 +1,25 @@
 # 7-Zip Qt für Linux
 
-Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Unterstützte Integrationswege: **Dolphin, Nautilus und Nemo**; die Anwendung selbst läuft unter X11 und Wayland. Zielumgebungen sind Plasma, GNOME, Hyprland und Cinnamon.
+Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Die Anwendung ist von einer bestimmten Desktopumgebung unabhängig und nutzt X11 oder Wayland. Neben **Dolphin, Nautilus und Nemo** sind Adapter für **Thunar, Caja, PCManFM/PCManFM-Qt und COSMIC Files** implementiert; deren praktische Zielsystemprüfung steht noch aus. [Stand und Nachweise](docs/LINUX_EXPANSION_REPORT.md).
 
 **[Aktuelle Test-AppImage](test-builds/README.md)** · **[Dialogprüfung mit Bildern](docs/DIALOG_AUDIT.md)** · **[Desktop-Unterstützung und Testgrenzen](docs/DESKTOP_SUPPORT.md)**
 
 **[Linux-Ausbauplan](docs/LINUX_PLAN.md):** Code-/Buildbereinigung, breite Dateimanager-Integration einschließlich COSMIC und LXQt, ARM64 und Paketformate. Praktischer Testraum des Assistenten: Plasma/Dolphin; weitere Zielsystemprüfungen übernimmt der Nutzer. Geplante Unterstützung ist noch keine bestätigte Kompatibilität.
+
+## Linux-Ausbau: Build und Integration
+
+- x86_64 und ARM64: Qt-Programme, entpackbare Archive und Debian-Pakete gebaut.
+- ARM64-Dateimanager-Selbsttest und Archiv-Roundtrip unter QEMU erfolgreich;
+  echte ARM64-Hardware und weitere Desktops prüft der Nutzer.
+- Produktionsbuild ohne Testtreiber, reguläres `cmake --install`, optionale Tests.
+- Pro Benutzer auswählbare/automatisch erkannte Dateimanager-Adapter;
+  persönliche Thunar-/COSMIC-Aktionen bleiben erhalten.
+- x86_64-AppImage gebaut; ARM64-AppImage benötigt eine passende native
+  Bündelumgebung und wurde hier nicht erzeugt.
+
+[Build- und Paketanleitung](docs/PACKAGING.md) ·
+[Prüfliste für Zielsysteme](docs/TARGET_SYSTEM_CHECKLIST.md) ·
+[Neue lokale Builds](test-builds/linux-expansion/README.md)
 
 ## Icon-Korrektur in UI5
 
@@ -45,7 +60,7 @@ sudo apt-get install -y git build-essential cmake ninja-build pkg-config \
   qt6-base-dev qt6-base-dev-tools qt6-wayland qt6-svg-plugins qt6-translations-l10n \
   libgl1-mesa-dev python3 xvfb xauth xdotool desktop-file-utils \
   fonts-dejavu-core fonts-noto-cjk
-bash scripts/build.sh
+BUILD_TESTING=ON bash scripts/build.sh
 bash scripts/test.sh
 bash tests/dialog-audit.sh work/build work/source work/audit
 bash tests/dialog-matrix.sh work/build work/source work/evidence
