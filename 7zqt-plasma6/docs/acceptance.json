@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "overall": "BLOCKED",
-  "source_sha256": "ffd0b547088d9a2b0c54b0220bf5f91ce79316ce0e63da7c26326887f988d942",
+  "source_sha256": "6290152234323c6db51ceb08834dbf377e74fd90de710103bcbb317d35fae4e1",
   "note": "Production gates remain incomplete. Explicit user request authorizes --test-build candidate committed under test-builds/. See test-builds/README.md.",
   "checks": {
     "B01": {

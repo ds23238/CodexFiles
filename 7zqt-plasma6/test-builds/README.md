@@ -1,3 +1,22 @@
+# Aktualisierte UI2-Testversion
+
+Neue Datei: [7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage](7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage)  
+Größe: 47,991,288 Bytes  
+SHA256: `3da26b22f5d6f8692f051d70d26233e43981947229ac8057492a8b3df05ffa94`
+
+Enthält den [UI-Abgleich mit der Windows-Referenz](../docs/UI_REFERENCE_COMPARISON.md), einschließlich 7zFM. Experimentelle Testversion; keine Produktionsfreigabe. Die vorherige Testdatei unten bleibt als Vergleich erhalten.
+
+```bash
+chmod +x 7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage
+./7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage
+# Bei fehlendem FUSE:
+./7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage --appimage-extract-and-run
+```
+
+**OK:** 13 Archivtests über diese neue Datei; Erst-/Zweitstart, Verschieben und Deinstallation; tatsächliche Fenster unter X11 und Weston/Wayland. Native Tests: 51 Regressionen und 16 Dialogvarianten. Protokolle: `docs/logs/ui2-*.log`. Installer-Verhalten unverändert.
+
+---
+
 # Experimentelles Test-AppImage – x86_64
 
 Auf ausdrücklichen Wunsch des Auftraggebers als **zu testende Version** gebaut

@@ -1,0 +1,4 @@
+PASS real extraction dialog: two columns, destination and password readback, Help control
+PASS progress layout: empty frame hidden, real sync diagnostic visible
+PASS real worker/GUI memory prompt cancellation
+PASS real Qt dialog: format/method cascade, encryption, options, 2 columns, cancel; platform=xcb scale= language=

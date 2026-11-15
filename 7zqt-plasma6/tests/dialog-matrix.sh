@@ -14,7 +14,8 @@ for language in en de; do
       xvfb-run -a -s '-screen 0 2560x1600x24' env LANG=C.UTF-8 QT_QPA_PLATFORM=xcb \
         XDG_CONFIG_HOME="$PROFILE/config-$language-$scale-$theme" \
         TEST_LANGUAGE="$language" TEST_LANG_FILE="$SOURCE/Lang/de.txt" QT_SCALE_FACTOR="$scale" \
-        TEST_SCREENSHOT="$OUT/dialog-$language-$scale-$theme.png" "${opts[@]}" \
+        TEST_SCREENSHOT="$OUT/dialog-$language-$scale-$theme.png" \
+        TEST_EXTRACT_SCREENSHOT="$OUT/extract-$language-$scale-$theme.png" "${opts[@]}" \
         "$BUILD/CPP/7zip/UI/Qt/plasma6_dialog_test"
     done
   done

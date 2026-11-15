@@ -7,6 +7,7 @@
 #include "../Common/IFileExtractCallback.h"
 #include "../FileManager/IFolder.h"
 #include "QtCompressDialog.h"
+#include "QtExtractDialog.h"
 #include "QtExtractCallback.h"
 #include "QtMemDialog.h"
 #include "QtProgressDialog.h"
@@ -22,6 +23,8 @@
 #include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QScrollArea>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QListWidget>
+#include <QtWidgets/QProgressBar>
 #include <QtCore/QDir>
 #include <QtCore/QTimer>
 #include <QtGui/QPalette>
@@ -112,11 +115,55 @@ int main(int argc, char **argv)
   REQUIRE(buttons->isVisible());
   QTest::mouseClick(buttons->button(QDialogButtonBox::Cancel), Qt::LeftButton);
   REQUIRE(dialog.result() == QDialog::Rejected);
+  QtExtractDialog extraction;
+  extraction.ArcPath = UString(L"reference.7z");
+  extraction.DirPath = UString(L"/tmp/7zqt-ui/result");
+  extraction.fillFromState();
+  auto extractPath = extraction.findChild<QComboBox*>("extractPath");
+  auto extractMode = extraction.findChild<QComboBox*>("extractPathMode");
+  auto overwrite = extraction.findChild<QComboBox*>("extractOverwriteMode");
+  auto extractPassword = extraction.findChild<QLineEdit*>("extractPassword");
+  auto split = extraction.findChild<QCheckBox*>("extractSplitDestination");
+  auto subfolder = extraction.findChild<QLineEdit*>("extractSubfolder");
+  auto extractButtons = extraction.findChild<QDialogButtonBox*>("extractButtons");
+  REQUIRE(extractPath && extractMode && overwrite && extractPassword && split && subfolder && extractButtons);
+  REQUIRE(extractButtons->button(QDialogButtonBox::Help));
+  extraction.show();
+  REQUIRE(QTest::qWaitForWindowExposed(&extraction));
+  REQUIRE(extractMode->mapTo(&extraction,QPoint()).x() < extractPassword->mapTo(&extraction,QPoint()).x());
+  REQUIRE(extractPath->width() > extractMode->width());
+  split->setChecked(true);
+  extractPath->setCurrentIndex(-1);
+  extractPath->setEditText("/tmp/7zqt-ui");
+  subfolder->setText("result");
+  extractPassword->setText("test-only");
+  QString extractShot = qEnvironmentVariable("TEST_EXTRACT_SCREENSHOT");
+  if (!extractShot.isEmpty()) REQUIRE(extraction.grab().save(extractShot));
+  QTest::mouseClick(extractButtons->button(QDialogButtonBox::Ok),Qt::LeftButton);
+  REQUIRE(extraction.result() == QDialog::Accepted);
+  REQUIRE(extraction.DirPath.IsEqualTo("/tmp/7zqt-ui/result/"));
+  REQUIRE(extraction.Password.IsEqualTo("test-only"));
+  printf("PASS real extraction dialog: two columns, destination and password readback, Help control\n");
   // Exercise the actual engine callback crossing worker -> GUI, with an
   // interactive memory prompt. Cancel returns E_ABORT to the blocked worker.
   QtMemDialog prompt;
   QtProgressDialog progress;
   progress.DisableUserQuestions = false;
+  auto messages = progress.findChild<QListWidget*>("progressMessages");
+  auto emptyArea = progress.findChild<QWidget*>("progressEmptyMessageArea");
+  auto progressFile = progress.findChild<QLabel*>("progressFileName");
+  auto progressBar = progress.findChild<QProgressBar*>("progressBar");
+  REQUIRE(messages && emptyArea && progressFile && progressBar);
+  progress.show();
+  REQUIRE(QTest::qWaitForWindowExposed(&progress));
+  REQUIRE(!messages->isVisible() && emptyArea->isVisible());
+  REQUIRE(progressBar->y() > progressFile->y());
+  progress.Sync.AddError_Message(L"Expected UI regression diagnostic");
+  for (int i=0;i<150 && !messages->isVisible();++i) QTest::qWait(10);
+  REQUIRE(messages->isVisible() && !emptyArea->isVisible());
+  REQUIRE(messages->count() == 1);
+  progress.hide();
+  printf("PASS progress layout: empty frame hidden, real sync diagnostic visible\n");
   auto *callback = new QtExtractCallback;
   CMyComPtr<IFolderArchiveExtractCallback> hold = callback;
   callback->MemPrompt = &prompt;

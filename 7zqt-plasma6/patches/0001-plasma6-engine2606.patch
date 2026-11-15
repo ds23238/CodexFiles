@@ -28363,8 +28363,237 @@ index c800bfc..7f42872 100644
  
        if (!outAccepted)
        {
+diff --git a/CPP/7zip/UI/Qt/QtExtractDialog.cpp b/CPP/7zip/UI/Qt/QtExtractDialog.cpp
+index e96f1a8..89c7b1c 100644
+--- a/CPP/7zip/UI/Qt/QtExtractDialog.cpp
++++ b/CPP/7zip/UI/Qt/QtExtractDialog.cpp
+@@ -15,6 +15,8 @@
+ #include "../../../Common/Wildcard.h"          // G.7e : SplitPathToParts_Smart
+ 
+ #include <QtCore/QDir>
++#include <QtCore/QUrl>
++#include <QtGui/QDesktopServices>
+ #include <QtWidgets/QCheckBox>
+ #include <QtWidgets/QComboBox>
+ #include <QtWidgets/QDialogButtonBox>
+@@ -162,7 +164,9 @@ QtExtractDialog::QtExtractDialog(QWidget *parent)
+   // (_pathName); OnOK re-appends the name to the prefix. The .rc gives the
+   // checkbox an EMPTY caption and it is absent from kLangIDs (no langID), so this
+   // label is a plain port literal describing the toggle's function.
+-  _splitDest = new QCheckBox(QStringLiteral("Sub-folder name:"), this);
++  _splitDest = new QCheckBox(this);
++  _splitDest->setAccessibleName(tr("Use archive subfolder"));
++  _splitDest->setToolTip(tr("Use archive subfolder"));
+   _pathName  = new QLineEdit(this);
+ 
+   QHBoxLayout *nameRow = new QHBoxLayout;
+@@ -188,42 +192,74 @@ QtExtractDialog::QtExtractDialog(QWidget *parent)
+   _ntSecurity = new QCheckBox(FmLang(IDX_EXTRACT_NT_SECUR, QStringLiteral("Restore file security")), this);
+   _elimDup = new QCheckBox(FmLang(IDX_EXTRACT_ELIM_DUP, QStringLiteral("Eliminate duplication of root folder")), this);
+ 
+-  // --- form layout (mirrors the rc's label/control rows) --------------------
+-  // Labels use the kLangIDs control-IDs IDT_EXTRACT_EXTRACT_TO (3401) /
+-  // IDT_EXTRACT_PATH_MODE (3410) / IDT_EXTRACT_OVERWRITE_MODE (3420).
+-  QFormLayout *form = new QFormLayout;
+-  form->addRow(FmLang(IDT_EXTRACT_EXTRACT_TO, QStringLiteral("Extract to:")), pathRow);
+-  // Split-destination name row sits under "Extract to:" (rc:35-36 is directly
+-  // below the path edit). No label cell — the enable checkbox is its own label.
+-  form->addRow(QString(), nameRow);
+-  // "Archive:" is port-specific: the original .rc has no such label (the archive
+-  // appears only in the window caption). No genuine langID -> plain literal.
+-  form->addRow(QStringLiteral("Archive:"), _arcPath);
+-  form->addRow(FmLang(IDT_EXTRACT_PATH_MODE, QStringLiteral("Path mode:")), _pathMode);
+-  form->addRow(FmLang(IDT_EXTRACT_OVERWRITE_MODE, QStringLiteral("Overwrite mode:")), _overwriteMode);
+-
+-  // IDG_PASSWORD (3807) — kLangIDs entry (the "Password" group box).
++  // Windows 26.06 ExtractDialog.rc: destination across the top, path and
++  // overwrite options on the left, password/security on the right.
++  QLabel *destinationLabel = new QLabel(FmLang(IDT_EXTRACT_EXTRACT_TO, QStringLiteral("Extract to:")), this);
++  destinationLabel->setBuddy(_path);
++  QLabel *pathLabel = new QLabel(FmLang(IDT_EXTRACT_PATH_MODE, QStringLiteral("Path mode:")), this);
++  pathLabel->setBuddy(_pathMode);
++  QLabel *overwriteLabel = new QLabel(FmLang(IDT_EXTRACT_OVERWRITE_MODE, QStringLiteral("Overwrite mode:")), this);
++  overwriteLabel->setBuddy(_overwriteMode);
++  _arcPath->hide(); // The archive already appears in the window title, as upstream.
++
+   QGroupBox *pwGroup = new QGroupBox(FmLang(IDG_PASSWORD, QStringLiteral("Password")), this);
+   QVBoxLayout *pwLayout = new QVBoxLayout(pwGroup);
+   pwLayout->addWidget(_password);
+   pwLayout->addWidget(_showPassword);
+ 
+-  QDialogButtonBox *buttons = new QDialogButtonBox(
+-      QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+-  // G.1h : OK/Cancel use langIDs 401/402 (kLangPairs, LangUtils.cpp:65-66); English
+-  // from the dialog-template literal. Override the standard-button text so a loaded
+-  // txt translates them (mirrors fm/QtOptionsDialog.cpp:241-244).
+-  if (QPushButton *ok = buttons->button(QDialogButtonBox::Ok))
+-    ok->setText(FmLang(401, QStringLiteral("OK")));
+-  if (QPushButton *cancel = buttons->button(QDialogButtonBox::Cancel))
+-    cancel->setText(FmLang(402, QStringLiteral("Cancel")));
++  QVBoxLayout *leftColumn = new QVBoxLayout;
++  leftColumn->addLayout(nameRow);
++  leftColumn->addWidget(pathLabel);
++  leftColumn->addWidget(_pathMode);
++  leftColumn->addWidget(_elimDup);
++  leftColumn->addSpacing(6);
++  leftColumn->addWidget(overwriteLabel);
++  leftColumn->addWidget(_overwriteMode);
++  leftColumn->addStretch();
++  QVBoxLayout *rightColumn = new QVBoxLayout;
++  rightColumn->addWidget(pwGroup);
++  rightColumn->addWidget(_ntSecurity);
++  rightColumn->addStretch();
++  QHBoxLayout *columns = new QHBoxLayout;
++  columns->setSpacing(20);
++  columns->addLayout(leftColumn, 1);
++  columns->addLayout(rightColumn, 1);
+ 
++  QDialogButtonBox *buttons = new QDialogButtonBox(
++      QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Help, this);
++  buttons->button(QDialogButtonBox::Ok)->setText(FmLang(401, QStringLiteral("OK")));
++  buttons->button(QDialogButtonBox::Cancel)->setText(FmLang(402, QStringLiteral("Cancel")));
++  buttons->button(QDialogButtonBox::Help)->setText(FmLang(409, QStringLiteral("Help")));
++  connect(buttons, &QDialogButtonBox::helpRequested, this, []() {
++    QDesktopServices::openUrl(QUrl(QStringLiteral("https://www.7-zip.org/faq.html")));
++  });
+   QVBoxLayout *root = new QVBoxLayout(this);
+-  root->addLayout(form);
+-  root->addWidget(_ntSecurity);
+-  root->addWidget(_elimDup);
+-  root->addWidget(pwGroup);
++  root->addWidget(destinationLabel);
++  root->addLayout(pathRow);
++  root->addSpacing(8);
++  root->addLayout(columns, 1);
+   root->addWidget(buttons);
++  resize(640, 340);
++
++  _path->setObjectName(QStringLiteral("extractPath"));
++  _splitDest->setObjectName(QStringLiteral("extractSplitDestination"));
++  _pathName->setObjectName(QStringLiteral("extractSubfolder"));
++  _pathMode->setObjectName(QStringLiteral("extractPathMode"));
++  _overwriteMode->setObjectName(QStringLiteral("extractOverwriteMode"));
++  _password->setObjectName(QStringLiteral("extractPassword"));
++  _showPassword->setObjectName(QStringLiteral("extractShowPassword"));
++  _elimDup->setObjectName(QStringLiteral("extractEliminateRoot"));
++  _ntSecurity->setObjectName(QStringLiteral("extractRestoreSecurity"));
++  buttons->setObjectName(QStringLiteral("extractButtons"));
++  setTabOrder(_path, browse);
++  setTabOrder(browse, _splitDest);
++  setTabOrder(_splitDest, _pathName);
++  setTabOrder(_pathName, _pathMode);
++  setTabOrder(_pathMode, _elimDup);
++  setTabOrder(_elimDup, _overwriteMode);
++  setTabOrder(_overwriteMode, _password);
++  setTabOrder(_password, _showPassword);
++  setTabOrder(_showPassword, _ntSecurity);
+ 
+   connect(browse, &QToolButton::clicked, this, &QtExtractDialog::onBrowse);
+   connect(_splitDest, &QCheckBox::toggled, this, &QtExtractDialog::onSplitDestToggled);
+diff --git a/CPP/7zip/UI/Qt/QtProgressDialog.cpp b/CPP/7zip/UI/Qt/QtProgressDialog.cpp
+index 1d5d2c2..d38856f 100644
+--- a/CPP/7zip/UI/Qt/QtProgressDialog.cpp
++++ b/CPP/7zip/UI/Qt/QtProgressDialog.cpp
+@@ -207,6 +207,7 @@ static QLabel *makeVal(const char *initial = "")
+ {
+   QLabel *l = new QLabel(QString::fromLatin1(initial));
+   l->setTextInteractionFlags(Qt::TextSelectableByMouse);
++  l->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+   return l;
+ }
+ 
+@@ -241,19 +242,15 @@ void QtProgressDialog::buildUi()
+   grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_TOTAL, QStringLiteral("Total size:"))),     r, 2); grid->addWidget(_totalVal,     r, 3); r++;
+   grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_REMAINING, QStringLiteral("Remaining time:"))), r, 0); grid->addWidget(_remainingVal, r, 1);
+   grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_SPEED, QStringLiteral("Speed:"))),          r, 2); grid->addWidget(_speedVal,     r, 3); r++;
+-  {
+-    QWidget *filesCell = new QWidget(this);
+-    QHBoxLayout *fh = new QHBoxLayout(filesCell);
+-    fh->setContentsMargins(0, 0, 0, 0);
+-    fh->addWidget(_filesVal);
+-    fh->addWidget(_filesTotal);
+-    fh->addStretch();
+-    grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_FILES, QStringLiteral("Files:"))),        r, 0); grid->addWidget(filesCell,     r, 1);
+-  }
+-  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_PROCESSED, QStringLiteral("Processed size:"))), r, 2); grid->addWidget(_processedVal, r, 3); r++;
+-  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_ERRORS, QStringLiteral("Errors:"))),         r, 0); grid->addWidget(_errorsVal,    r, 1);
+-  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_PACKED, QStringLiteral("Compressed size:"))),r, 2); grid->addWidget(_packedVal,    r, 3); r++;
+-  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_RATIO, QStringLiteral("Ratio:"))),          r, 2); grid->addWidget(_ratioVal,     r, 3); r++;
++  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_FILES, QStringLiteral("Files:"))), r, 0); grid->addWidget(_filesVal, r, 1);
++  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_PROCESSED, QStringLiteral("Processed:"))), r, 2); grid->addWidget(_processedVal, r, 3); r++;
++  grid->addWidget(_filesTotal, r, 1);
++  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_PACKED, QStringLiteral("Compressed size:"))), r, 2); grid->addWidget(_packedVal, r, 3); r++;
++  _errorsLabel = new QLabel(FmLang(IDT_PROGRESS_ERRORS, QStringLiteral("Errors:")), this);
++  grid->addWidget(_errorsLabel, r, 0); grid->addWidget(_errorsVal, r, 1);
++  grid->addWidget(new QLabel(FmLang(IDT_PROGRESS_RATIO, QStringLiteral("Compression ratio:"))), r, 2); grid->addWidget(_ratioVal, r, 3);
++  _errorsLabel->hide();
++  _errorsVal->hide();
+ 
+   _messageList = new QListWidget(this);
+   // G.8b : mirror the original message ListView — multi-row (extended) selection
+@@ -262,6 +259,13 @@ void QtProgressDialog::buildUi()
+   // ported from CProgressDialog::OnNotify(LVN_KEYDOWN) via an event filter.
+   _messageList->setSelectionMode(QAbstractItemView::ExtendedSelection);
+   _messageList->installEventFilter(this);
++  _messageList->setObjectName(QStringLiteral("progressMessages"));
++  _messageList->hide();
++  _emptyMessageArea = new QWidget(this);
++  _emptyMessageArea->setObjectName(QStringLiteral("progressEmptyMessageArea"));
++  _progressBar->setObjectName(QStringLiteral("progressBar"));
++  _statusLabel->setObjectName(QStringLiteral("progressStatus"));
++  _fileNameLabel->setObjectName(QStringLiteral("progressFileName"));
+ 
+   _cancelButton = new QPushButton(FmLang(402, QStringLiteral("Cancel")), this);
+   _pauseButton  = new QPushButton(FmLang(IDB_PAUSE, QStringLiteral("&Pause")), this);
+@@ -281,12 +285,14 @@ void QtProgressDialog::buildUi()
+   buttons->addWidget(_cancelButton);
+ 
+   QVBoxLayout *root = new QVBoxLayout(this);
++  root->addLayout(grid);
+   root->addWidget(_statusLabel);
+   root->addWidget(_fileNameLabel);
+   root->addWidget(_progressBar);
+-  root->addLayout(grid);
++  root->addWidget(_emptyMessageArea, 1);
+   root->addWidget(_messageList, 1);
+   root->addLayout(buttons);
++  resize(600, 360);
+ }
+ 
+ void QtProgressDialog::SetTitle(const UString &title)
+@@ -353,6 +359,8 @@ void QtProgressDialog::AddMessageDirect(const UString &message, bool needNumber)
+   // the number field, exactly like AddMessage's needNumber=false follow-ups).
+   const int kNumFieldWidth = 6;
+   QString prefix = num.rightJustified(kNumFieldWidth, QLatin1Char(' '));
++  _emptyMessageArea->hide();
++  _messageList->show();
+   _messageList->addItem(prefix + QStringLiteral("  ") + US2Q(message));
+   _messageStrings.Add(message);
+ }
+@@ -597,6 +605,8 @@ void QtProgressDialog::UpdateStatInfo(bool showAll)
+       wchar_t s[32];
+       ConvertUInt64ToString(numErrors, s);
+       _errorsVal->setText(WCS2Q(s));
++      _errorsLabel->show();
++      _errorsVal->show();
+       if (!_errorsWereDisplayed)
+         _errorsWereDisplayed = true;
+     }
+diff --git a/CPP/7zip/UI/Qt/QtProgressDialog.h b/CPP/7zip/UI/Qt/QtProgressDialog.h
+index adf1229..bc54614 100644
+--- a/CPP/7zip/UI/Qt/QtProgressDialog.h
++++ b/CPP/7zip/UI/Qt/QtProgressDialog.h
+@@ -115,6 +115,8 @@ class QtProgressDialog : public QDialog
+   QLabel  *_filesTotal;
+   QLabel  *_errorsVal;
+   QListWidget *_messageList;
++  QWidget *_emptyMessageArea;
++  QLabel *_errorsLabel;
+   QPushButton *_cancelButton;
+   QPushButton *_pauseButton;
+ 
 diff --git a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
-index 7b33946..565b1e3 100644
+index 7b33946..1a6a71a 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 @@ -52,7 +52,7 @@
@@ -28376,6 +28605,48 @@ index 7b33946..565b1e3 100644
  
  #include "FmIcons.h"
  #include "QtPanel.h"
+@@ -274,7 +274,7 @@ QtFileManagerWindow::QtFileManagerWindow(const UString &leftStart,
+   // CApp::Read). Loaded BEFORE buildMenuBar() so the "2 Panels" item's initial
+   // checkmark is correct; the actual show/hide is applied AFTER setFocusedPanel()
+   // below (so single-panel collapses the right, non-focused panel).
+-  _numPanels = QtFmSettings::ReadNumPanels(2);
++  _numPanels = QtFmSettings::ReadNumPanels(1); // FM.cpp: kNumDefaultPanels = 1
+ 
+   buildMenuBar();
+   buildToolBars();
+diff --git a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
+index 92783f4..470d95b 100644
+--- a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
++++ b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
+@@ -357,9 +357,9 @@ bool ReadPanelPath(int panelIndex, UString &path)
+ void SaveNumPanels(int numPanels)
+ {
+   // App.h NumPanels persisted (CApp::Save). Only 1 and 2 are meaningful
+-  // (kNumPanelsMax == 2); clamp anything else to the upstream default of 2.
++  // (kNumPanelsMax == 2); clamp anything else to FM.cpp kNumDefaultPanels (1).
+   if (numPanels != 1 && numPanels != 2)
+-    numPanels = 2;
++    numPanels = 1;
+   QSettings st = MakeSettings();
+   st.beginGroup(QString::fromLatin1(kPanelsGroup));
+   st.setValue(QString::fromLatin1(kNumPanelsKey), numPanels);
+diff --git a/CPP/7zip/UI/Qt/fm/QtFmSettings.h b/CPP/7zip/UI/Qt/fm/QtFmSettings.h
+index 6ac10c4..27c2d36 100644
+--- a/CPP/7zip/UI/Qt/fm/QtFmSettings.h
++++ b/CPP/7zip/UI/Qt/fm/QtFmSettings.h
+@@ -156,10 +156,10 @@ bool ReadPanelPath(int panelIndex, UString &path);
+ // G.4g : the one/two-panel layout preference — the QSettings analogue of
+ // AppState's NumPanels (App.h NumPanels, written by CApp::Save / read by
+ // CApp::Read). Stored under [Panels] "NumPanels". Valid values are 1 and 2;
+-// ReadNumPanels returns `def` (2, the upstream default) when nothing valid is
++// ReadNumPanels returns `def` (1, FM.cpp kNumDefaultPanels) when nothing valid is
+ // stored, and clamps any out-of-range stored value to that default.
+ void SaveNumPanels(int numPanels);
+-int  ReadNumPanels(int def = 2);
++int  ReadNumPanels(int def = 1);
+ 
+ // G.4d : CFolderHistory persistence — the QSettings analogue of
+ // SaveFolderHistory/ReadFolderHistory (ViewSettings.cpp:292-295), the app-level
 diff --git a/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp b/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp
 index 913fddf..3265820 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp
@@ -28389,8 +28660,29 @@ index 913fddf..3265820 100644
  #include "../../../../Windows/PropVariant.h"
  #include "../../../../Windows/PropVariantConv.h"
  
+diff --git a/CPP/7zip/UI/Qt/fm/QtPanel.cpp b/CPP/7zip/UI/Qt/fm/QtPanel.cpp
+index 11d5601..ab76f74 100644
+--- a/CPP/7zip/UI/Qt/fm/QtPanel.cpp
++++ b/CPP/7zip/UI/Qt/fm/QtPanel.cpp
+@@ -11,6 +11,7 @@
+ #include <QtWidgets/QStackedWidget>
+ #include <QtWidgets/QLineEdit>
+ #include <QtWidgets/QToolButton>
++#include <QtWidgets/QStyle>
+ #include <QtWidgets/QVBoxLayout>
+ #include <QtWidgets/QHBoxLayout>
+ #include <QtWidgets/QHeaderView>
+@@ -398,6 +399,8 @@ QtPanel::QtPanel(QWidget *parent)
+   addrRow->setContentsMargins(0, 0, 0, 0);
+   _upButton = new QToolButton(this);
+   _upButton->setText(QStringLiteral("Up"));
++  _upButton->setIcon(style()->standardIcon(QStyle::SP_ArrowUp));
++  _upButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
+   _upButton->setToolTip(QStringLiteral("Up One Level (Backspace)"));
+   connect(_upButton, &QToolButton::clicked, this, &QtPanel::onUp);
+   addrRow->addWidget(_upButton);
 diff --git a/CPP/7zip/UI/Qt/fm/main_fm.cpp b/CPP/7zip/UI/Qt/fm/main_fm.cpp
-index c413f34..306f8b1 100644
+index c413f34..672c5c5 100644
 --- a/CPP/7zip/UI/Qt/fm/main_fm.cpp
 +++ b/CPP/7zip/UI/Qt/fm/main_fm.cpp
 @@ -69,7 +69,7 @@
@@ -28423,6 +28715,24 @@ index c413f34..306f8b1 100644
          if (!offOk) g9d_ok = false;
  
          // Toggle back ON restores the per-format icon (live setter repaints).
+@@ -1726,7 +1727,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
+   if (getPhase)
+   {
+     // Run 2 : a fresh window must restore the persisted single-panel layout.
+-    const int persisted = QtFmSettings::ReadNumPanels(2);
++    const int persisted = QtFmSettings::ReadNumPanels(1);
+     QtFileManagerWindow win(leftDir, rightDir, /*headless*/ true);
+     const bool leftShown  = !win.leftPanel()->isHidden();
+     const bool rightShown = !win.rightPanel()->isHidden();
+@@ -1808,7 +1809,7 @@ static int RunScriptedOnePanel(const UString &leftDir, const UString &rightDir,
+       copiedToOther ? 1 : 0, OemUtf8(dstProbe));
+ 
+   // (d) NumPanels==1 must be persisted (CApp::Save).
+-  const int persisted = QtFmSettings::ReadNumPanels(2);
++  const int persisted = QtFmSettings::ReadNumPanels(1);
+   printf("ONE_PANEL: persistedNumPanels=%d\n", persisted);
+ 
+   // Clean up the probe files (leave the persisted NumPanels==1 for --one-panel-get).
 diff --git a/CPP/7zip/var_mac_arm64.mak b/CPP/7zip/var_mac_arm64.mak
 index 746e6db..50a2ac2 100644
 --- a/CPP/7zip/var_mac_arm64.mak
