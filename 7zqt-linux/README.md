@@ -72,3 +72,7 @@ SEVENZIP_BUILD="$PWD/work/build" SEVENZIP_GI_TESTS=1 \
 `packaging/build-appimage.sh` sperrt reguläre Veröffentlichungen bis zur vollständigen Abnahme. `--test-build` erstellt die ausdrücklich autorisierten experimentellen Testpakete. Die Quelldateien und Werkzeuge sind über `upstream.lock`, Patch und Tool-Prüfsummen fixiert. Qt-/APT-Pakete sind kein vollständig deterministischer Langzeit-Snapshot.
 
 Grundlage: [MSteam/7zip-qt](https://github.com/MSteam/7zip-qt) und [offizielles 7-Zip 26.06](https://github.com/ip7z/7zip/releases/tag/26.06). Der Kern, Parser und die Archiv-Callbacks bleiben erhalten. [Lizenzhinweise](LICENSE_NOTICES.md), [Sicherheitsreview](docs/SECURITY.md) und historische [Buildbelege](docs/BUILD_REPORT.md).
+
+## Späterer Fork-Import
+
+[Verzeichnisplan und Importanleitung](docs/FORK_MIGRATION.md) sowie [vollständige vorbereitete Commit-Nachricht](docs/FORK_INITIAL_COMMIT_MESSAGE.txt). Der aktuelle Stand bleibt in CodexFiles; die Anleitung erstellt kein neues Repository und veröffentlicht keinen Release.

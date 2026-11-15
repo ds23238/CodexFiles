@@ -1,8 +1,8 @@
 {
   "date": "2026-11-15",
   "overall": "BLOCKED",
-  "source_sha256": "6e343fba816aa9e45f31acc0ed125f71358a43babde584e682179519ccb4dcf5",
-  "note": "Experimental UI5 icon fix explicitly authorized. New icon/export/upgrade tests: WINDOW_ICONS.md. Full current desktop-session acceptance remains open; older evidence retains its documented scope.",
+  "source_sha256": "25f4f001f95ab6ffc778660a41647887da082db952a848f2d84286781776525c",
+  "note": "Experimental UI5 icon fix explicitly authorized. New icon/export/upgrade tests: WINDOW_ICONS.md. Full current desktop-session acceptance remains open; older evidence retains its documented scope. Fork handoff corrects only the stale patch checksum manifest; implementation and UI5 binary are unchanged.",
   "checks": {
     "B01": {
       "status": "PASS",
