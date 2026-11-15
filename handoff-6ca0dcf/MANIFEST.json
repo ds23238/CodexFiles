@@ -1,17 +1,4 @@
 {
-  "lyricsfile": {
-    "commit": "d09f787f554b2678ee5d5155bcb8227e51ae0ffb",
-    "bundle": "lyricsfile.bundle",
-    "bindings": "lyricsfile-bindings-linux-x64-and-wasm.tar.gz",
-    "native_platform": "Linux x86_64",
-    "wasm": "browser/platform-independent",
-    "languages": [
-      "Python (ctypes)",
-      "Node.js (N-API)",
-      "Dart (FFI)",
-      "JavaScript/TypeScript (WASM)"
-    ]
-  },
   "lyricsbridge": {
     "commit": "6a6e450a4b40c1e41ea86004562b847940536426",
     "bundle": "lyricsbridge.bundle",
