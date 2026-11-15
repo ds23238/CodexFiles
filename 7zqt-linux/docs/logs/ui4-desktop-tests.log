@@ -1,0 +1,13 @@
+test_changed_previous_image_blocks_migration_without_deletion (test_desktops.DesktopTests.test_changed_previous_image_blocks_migration_without_deletion) ... ok
+test_explicitly_kept_legacy_download_survives_subsequent_launch (test_desktops.DesktopTests.test_explicitly_kept_legacy_download_survives_subsequent_launch) ... ok
+test_foreign_nautilus_extension_blocks_before_menu_writes (test_desktops.DesktopTests.test_foreign_nautilus_extension_blocks_before_menu_writes) ... ok
+test_foreign_nemo_action_is_preserved_on_uninstall (test_desktops.DesktopTests.test_foreign_nemo_action_is_preserved_on_uninstall) ... ok
+test_fresh_install_writes_all_file_manager_adapters (test_desktops.DesktopTests.test_fresh_install_writes_all_file_manager_adapters) ... ok
+test_real_previous_installer_migrates_to_neutral_paths (test_desktops.DesktopTests.test_real_previous_installer_migrates_to_neutral_paths) ... ok
+test_running_previous_image_is_retained_until_explicit_removal (test_desktops.DesktopTests.test_running_previous_image_is_retained_until_explicit_removal) ... ok
+test_source_build_provider_command_keeps_argv_separate (test_desktops.DesktopTests.test_source_build_provider_command_keeps_argv_separate) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK

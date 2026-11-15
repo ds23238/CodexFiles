@@ -1,0 +1,11 @@
+7-Zip-Desktop-Integration bereit: /wine/nemo-test-final/data/kio/servicemenus
+Modus: 7-Zip-Untermenü
+Neu installiert/aktualisiert: 0
+
+(nemo:27551): Nemo-WARNING **: 07:23:18.617: Current gtk theme is not known to have nemo support (Adwaita) - checking...
+
+(nemo:27551): Nemo-WARNING **: 07:23:18.678: The theme appears to have no nemo support.  Adding some...
+ERROR SET META:15 Setting attribute metadata::nemo-icon-view-auto-layout not supported
+
+(nemo:27551): Nemo-WARNING **: 07:23:18.753: Action '90_new-launcher.nemo_action' is missing dependency: cinnamon-desktop-editor
+PASS real Nemo action creates ZIP, preserving apostrophe and percent in selected filename.

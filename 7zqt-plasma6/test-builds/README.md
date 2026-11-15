@@ -1,3 +1,5 @@
+Neuere Builds: [7-Zip Qt für Linux](../../7zqt-linux/test-builds/).
+
 # UI3: Installer und deutsche Oberfläche
 
 Aktuelle Testversion: [7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage](7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage)
@@ -10,7 +12,7 @@ Größe: 49,375,736 Bytes. SHA256:
 
 Aus einem Download- oder anderen Ordner gestartet, bietet diese Version **Installieren und Download entfernen**, **Download behalten** oder **Abbrechen** an. Nach erfolgreicher Installation läuft die verwaltete AppImage. Bei der ersten Auswahl bleibt nach SHA256-Prüfung nur die installierte Datei übrig.
 
-Die Sprachwahl ist für 7zFM und die Archivdialoge vereinheitlicht. Deutsche Qt-Texte, Tooltips, Optionen, Dateidialoge, Spaltenüberschriften und Eigenschaftsnamen wurden ergänzt. [Details und Prüfbelege](../docs/UI3_INSTALLER_AND_LANGUAGE.md).
+Die Sprachwahl ist für 7zFM und die Archivdialoge vereinheitlicht. Deutsche Qt-Texte, Tooltips, Optionen, Dateidialoge, Spaltenüberschriften und Eigenschaftsnamen wurden ergänzt. [Details und Prüfbelege](../../7zqt-linux/docs/UI3_INSTALLER_AND_LANGUAGE.md).
 
 ```bash
 chmod +x 7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage
@@ -31,7 +33,7 @@ Neue Datei: [7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage](7zqt-plas
 Größe: 47,991,288 Bytes  
 SHA256: `3da26b22f5d6f8692f051d70d26233e43981947229ac8057492a8b3df05ffa94`
 
-Enthält den [UI-Abgleich mit der Windows-Referenz](../docs/UI_REFERENCE_COMPARISON.md), einschließlich 7zFM. Experimentelle Testversion; keine Produktionsfreigabe. Die vorherige Testdatei unten bleibt als Vergleich erhalten.
+Enthält den [UI-Abgleich mit der Windows-Referenz](../../7zqt-linux/docs/UI_REFERENCE_COMPARISON.md), einschließlich 7zFM. Experimentelle Testversion; keine Produktionsfreigabe. Die vorherige Testdatei unten bleibt als Vergleich erhalten.
 
 ```bash
 chmod +x 7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage

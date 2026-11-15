@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Desktop-independent AppImage entrypoint and user-local file-manager integration.
+set -euo pipefail
+APPDIR="${APPDIR:-$(cd "$(dirname "$0")" && pwd -P)}"
+BIN="$APPDIR/usr/bin"
+INTEGRATION="$APPDIR/usr/share/7zqt"
+export SEVENZIP_HOST_PATH="${SEVENZIP_HOST_PATH-$PATH}"
+export SEVENZIP_HOST_XDG_DATA_DIRS="${SEVENZIP_HOST_XDG_DATA_DIRS-${XDG_DATA_DIRS:-/usr/local/share:/usr/share}}"
+export SEVENZIP_HOST_LD_LIBRARY_PATH="${SEVENZIP_HOST_LD_LIBRARY_PATH-${LD_LIBRARY_PATH:-}}"
+export PATH="$BIN:$PATH"
+export LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/x86_64-linux-gnu"
+unset PYTHONPATH
+if [[ -x "$BIN/python3" ]]; then export PYTHONHOME="$APPDIR/usr"; fi
+export QT_PLUGIN_PATH="$APPDIR/usr/plugins:$APPDIR/usr/lib/qt6/plugins"
+unset QT_QPA_PLATFORM_PLUGIN_PATH
+export XDG_DATA_DIRS="$APPDIR/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+# Prefer native Wayland on GNOME/Hyprland/Plasma; retain X11 fallback and overrides.
+if [[ -z "${QT_QPA_PLATFORM:-}" && -n "${WAYLAND_DISPLAY:-}" ]]; then
+    export QT_QPA_PLATFORM='wayland;xcb'
+    export SEVENZIP_AUTO_QPA=1
+fi
+# Avoid accidental Qt plugin mismatch from system/user environment.
+if [[ -z "${QT_QPA_PLATFORM_PLUGIN_PATH:-}" ]]; then
+    for dir in "$APPDIR/usr/plugins/platforms" "$APPDIR/usr/lib/qt6/plugins/platforms"; do
+        if [[ -d "$dir" ]]; then
+            export QT_QPA_PLATFORM_PLUGIN_PATH="$dir"
+            break
+        fi
+    done
+fi
+case "${1:-}" in
+  --7zqt-exec)
+    shift
+    tool="${1:?--7zqt-exec requires 7zqt, 7zqt_fm or 7zz}"
+    shift
+    case "$tool" in
+      7zqt|7zqt_fm|7zz) exec "$BIN/$tool" "$@" ;;
+      *) printf 'Unsupported bundled program: %s\n' "$tool" >&2; exit 2 ;;
+    esac
+    ;;
+  --7zqt-action)
+    shift
+    [[ -n "${APPIMAGE:-}" ]] || { echo 'AppImage path missing.' >&2; exit 2; }
+    exec /usr/bin/env python3 "$INTEGRATION/bridge.py" --binary "$BIN/7zqt" "$@"
+    ;;
+  --7zqt-uninstall)
+    exec /usr/bin/env python3 "$INTEGRATION/install.py" --uninstall
+    ;;
+  --7zqt-install-flat|--7zqt-install-submenu)
+    if [[ -z "${APPIMAGE:-}" ]]; then
+        echo 'This command needs to run from an AppImage.' >&2
+        exit 2
+    fi
+    flag=--flat-menu
+    if [[ "$1" == --7zqt-install-submenu ]]; then flag=--submenu; fi
+    exec /usr/bin/env python3 "$INTEGRATION/install.py" --install --appimage "$APPIMAGE" "$flag"
+    ;;
+  --7zqt-integration-status)
+    exec /usr/bin/env python3 "$INTEGRATION/install.py" --status
+    ;;
+esac
+# Downloads behave as an installer. The verified managed copy owns later starts.
+if [[ "$(id -u)" != 0 && -n "${APPIMAGE:-}" && -f "$INTEGRATION/launch.py" ]]; then
+    exec /usr/bin/env python3 "$INTEGRATION/launch.py" "$@"
+fi
+exec "$BIN/7zqt_fm" "$@"

@@ -1,0 +1,44 @@
+name: 7zqt Linux native verification
+on:
+  push:
+    paths: ['7zqt-linux/**', '.github/workflows/7zqt-linux.yml']
+  pull_request:
+    paths: ['7zqt-linux/**', '.github/workflows/7zqt-linux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: 7zqt-linux
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Native build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake ninja-build pkg-config qt6-base-dev qt6-wayland qt6-translations-l10n libgl1-mesa-dev python3 python3-gi gir1.2-nautilus-4.0 xvfb xauth xdotool desktop-file-utils weston fonts-dejavu-core fonts-noto-cjk
+      - name: Reconstruct and build pinned source
+        run: bash scripts/build.sh
+      - name: Native engine and X11 dialog regressions
+        run: |
+          set -o pipefail
+          mkdir -p work/evidence
+          bash scripts/test.sh 2>&1 | tee work/evidence/native.log
+      - name: Dialog scale and language matrix
+        run: bash tests/dialog-matrix.sh work/build work/source work/evidence
+      - name: Complete dialog inventory and real Nautilus API
+        run: |
+          bash tests/dialog-audit.sh work/build work/source work/audit
+          SEVENZIP_BUILD="$PWD/work/build" SEVENZIP_GI_TESTS=1 QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s tests -p test_nautilus_api.py -v
+      - name: Native Wayland dialog test (Weston, not Plasma acceptance)
+        run: bash tests/dialog-wayland.sh work/build work/evidence
+      - name: Preserve real logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: 7zqt-native-evidence
+          path: 7zqt-linux/work/evidence
+# Intentionally no package/release job: native CI does not prove full target-desktop sessions or AppImage acceptance.

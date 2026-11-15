@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-15",
+  "overall": "BLOCKED",
+  "source_sha256": "88ef93e1fc525c24f1f6459d92474bff6eed422eb31c4ff48c42a93cf8c2546f",
+  "note": "Experimental UI4 test build explicitly authorized. Full current desktop-session acceptance remains open; see DESKTOP_SUPPORT.md and DIALOG_AUDIT.md.",
+  "checks": {
+    "B01": {
+      "status": "PASS",
+      "evidence": [
+        "docs/logs/build-clean.log"
+      ]
+    },
+    "B02": {
+      "status": "PASS",
+      "evidence": [
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "B03": {
+      "status": "PASS",
+      "evidence": [
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "B04": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/dolphin-special-paths.log"
+      ]
+    },
+    "B05": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "B06": {
+      "status": "PASS",
+      "evidence": [
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "B07": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "U01": {
+      "status": "PASS",
+      "evidence": [
+        "docs/logs/dialog-matrix.log"
+      ]
+    },
+    "U02": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/dialog-matrix.log"
+      ]
+    },
+    "U03": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/gui-workflow.log"
+      ]
+    },
+    "D01": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/dolphin-x11.log"
+      ]
+    },
+    "D02": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/logs/dolphin-x11.log"
+      ]
+    },
+    "D03": {
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/logs/dolphin-x11.log"
+      ]
+    },
+    "PLASMA_SESSION": {
+      "status": "BLOCKED",
+      "evidence": [
+        "docs/logs/plasma-blocker.log"
+      ]
+    },
+    "S01": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "docs/SECURITY.md",
+        "docs/logs/backend-port.log"
+      ]
+    },
+    "S02": {
+      "status": "NOT TESTED",
+      "evidence": [
+        "LICENSE_NOTICES.md"
+      ]
+    },
+    "GNOME_SESSION": {
+      "status": "NOT TESTED",
+      "evidence": [],
+      "note": "Current upstream API targeted; full latest-version desktop session acceptance remains open. See DESKTOP_SUPPORT.md."
+    },
+    "HYPRLAND_SESSION": {
+      "status": "NOT TESTED",
+      "evidence": [],
+      "note": "Current upstream API targeted; full latest-version desktop session acceptance remains open. See DESKTOP_SUPPORT.md."
+    },
+    "CINNAMON_SESSION": {
+      "status": "NOT TESTED",
+      "evidence": [],
+      "note": "Current upstream API targeted; full latest-version desktop session acceptance remains open. See DESKTOP_SUPPORT.md."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# 7-Zip Qt für Linux
+
+Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Unterstützte Integrationswege: **Dolphin, Nautilus und Nemo**; die Anwendung selbst läuft unter X11 und Wayland. Zielumgebungen sind Plasma, GNOME, Hyprland und Cinnamon.
+
+**[Aktuelle Test-AppImage](test-builds/README.md)** · **[Dialogprüfung mit Bildern](docs/DIALOG_AUDIT.md)** · **[Desktop-Unterstützung und Testgrenzen](docs/DESKTOP_SUPPORT.md)**
+
+## Änderungen in UI4
+
+- Projektverzeichnis `7zqt-linux/`, verwaltete AppImage unter `${XDG_DATA_HOME:-~/.local/share}/7zqt/7zqt.AppImage`, Anwendungsstarter `org.7zqt.linux.desktop`.
+- Migration der bisherigen Plasma-Installation nach Kennzeichnungs-/SHA256-Prüfung; fremde Menüdateien bleiben erhalten. Die alten Test-Downloads bleiben unter [`../7zqt-plasma6/test-builds/`](../7zqt-plasma6/test-builds/) erreichbar.
+- Kontextmenüs für Dolphin, Nautilus und Nemo. Für Nautilus wird das Systempaket `nautilus-python` benötigt (oft `python3-nautilus` genannt); ein Hinweis erscheint beim Installieren unter GNOME. Ein laufender Nautilus muss danach neu gestartet werden. Der Installer beendet keine Dateimanager-Sitzung.
+- Gemeinsame Sprachauswahl für Archivprogramm und 7zFM, ergänzte deutsche Qt-Texte und Qt-eigene Dialogübersetzung. Originale Sprachdateien bleiben enthalten; systematisch geprüft werden hier **Deutsch und Englisch**.
+- 36 Ansichten einschließlich 7zFM, fünf Optionsseiten, Komprimieren/Entpacken, Passwort, Überschreiben, Speicherabfrage, Link, Aufteilen, Benchmark, Prüfsummen, Dateiauswahl und Rückfragen werden als echte Dialoge erfasst und gegen verbliebene englische Bedientexte geprüft.
+- Native Wayland-Präferenz mit X11-Fallback, gemeinsame Desktop-Kennung und bereinigte Umgebung beim Start externer Anwendungen.
+
+## Start und Installation
+
+```bash
+chmod +x 7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage
+./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage
+# Ohne FUSE:
+./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run
+```
+
+Außerhalb des verwalteten Ordners bietet die AppImage **Installieren und Download entfernen**, **Download behalten** oder **Abbrechen** an. Entfernt wird der Download erst nach Prüfung der installierten Kopie. Danach startet die verwaltete AppImage direkt.
+
+```bash
+./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run --7zqt-integration-status
+./7zqt-linux-26.06-ui4-desktop-test-x86_64.AppImage --appimage-extract-and-run --7zqt-uninstall
+```
+
+## Quellaufbau
+
+```bash
+git clone https://github.com/ds23238/CodexFiles.git
+cd CodexFiles/7zqt-linux
+sudo apt-get update
+sudo apt-get install -y git build-essential cmake ninja-build pkg-config \
+  qt6-base-dev qt6-base-dev-tools qt6-wayland qt6-svg-plugins qt6-translations-l10n \
+  libgl1-mesa-dev python3 xvfb xauth xdotool desktop-file-utils \
+  fonts-dejavu-core fonts-noto-cjk
+bash scripts/build.sh
+bash scripts/test.sh
+bash tests/dialog-audit.sh work/build work/source work/audit
+bash tests/dialog-matrix.sh work/build work/source work/evidence
+```
+
+Aus einem lokalen Build ohne AppImage:
+
+```bash
+python3 integration/install.py --install --binary "$PWD/work/build/CPP/7zip/UI/Qt/7zqt"
+python3 integration/install.py --uninstall
+```
+
+`7zqt_fm` muss neben `7zqt` liegen. Dieser Modus benötigt Host-Python; die AppImage bündelt Python für ihre eigenen Archivaktionen. Nautilus lädt seine Erweiterung mit dem passenden Python/GObject des Systems.
+
+Für die echten Nautilus-API-Tests zusätzlich `python3-gi`, `gir1.2-nautilus-4.0` und bei einer vollständigen Nautilus-Sitzung `python3-nautilus` installieren. Die Testmaschine kann neuere API-Versionen verwenden; die Erweiterung unterstützt Nautilus 4.1 und 4.0.
+
+```bash
+SEVENZIP_BUILD="$PWD/work/build" SEVENZIP_GI_TESTS=1 \
+  python3 -m unittest discover -s tests -v
+```
+
+## Abnahme und Herkunft
+
+**Keine Produktionsfreigabe:** Vollständige Sitzungsprüfungen der neuesten Plasma-, GNOME-, Hyprland- und Cinnamon-Versionen stehen weiterhin aus. Native X11-/Wayland-Tests, API-Prüfungen und eine simulierte Desktop-Umgebungsvariable ersetzen diese Abnahme nicht. Siehe [Testmatrix](docs/DESKTOP_SUPPORT.md) und `docs/acceptance.json`.
+
+`packaging/build-appimage.sh` sperrt reguläre Veröffentlichungen bis zur vollständigen Abnahme. `--test-build` erstellt die ausdrücklich autorisierten experimentellen Testpakete. Die Quelldateien und Werkzeuge sind über `upstream.lock`, Patch und Tool-Prüfsummen fixiert. Qt-/APT-Pakete sind kein vollständig deterministischer Langzeit-Snapshot.
+
+Grundlage: [MSteam/7zip-qt](https://github.com/MSteam/7zip-qt) und [offizielles 7-Zip 26.06](https://github.com/ip7z/7zip/releases/tag/26.06). Der Kern, Parser und die Archiv-Callbacks bleiben erhalten. [Lizenzhinweise](LICENSE_NOTICES.md), [Sicherheitsreview](docs/SECURITY.md) und historische [Buildbelege](docs/BUILD_REPORT.md).
