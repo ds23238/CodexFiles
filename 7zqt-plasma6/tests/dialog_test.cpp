@@ -39,8 +39,13 @@ int main(int argc, char **argv)
   if (qEnvironmentVariableIsSet("CAPTURE_DESKTOP")) {
     return app.primaryScreen()->grabWindow(0).save(qEnvironmentVariable("CAPTURE_DESKTOP")) ? 0 : 1;
   }
+  QtLang_InstallQtTranslator();
   app.setApplicationName("7zqt-dialog-regression");
   app.setOrganizationName("7zqt-tests");
+  if (qEnvironmentVariableIsSet("TEST_AUTO_LANGUAGE"))
+    QtLang_LoadConfigured();
+  if (qEnvironmentVariableIsSet("TEST_EXPECT_GERMAN"))
+    REQUIRE((QtUiText(QStringLiteral("Use archive subfolder")) != QStringLiteral("Use archive subfolder")) == (qEnvironmentVariable("TEST_EXPECT_GERMAN") == "1"));
   if (qEnvironmentVariable("TEST_LANGUAGE") == "de")
     REQUIRE(QtLang_LoadFile(FString(qEnvironmentVariable("TEST_LANG_FILE").toUtf8().constData())));
   if (qEnvironmentVariableIsSet("TEST_DARK")) {
@@ -57,6 +62,10 @@ int main(int argc, char **argv)
     p.setColor(QPalette::Disabled, QPalette::Text, QColor(145,145,145));
     p.setColor(QPalette::Disabled, QPalette::ButtonText, QColor(145,145,145));
     app.setPalette(p);
+  }
+  if (qEnvironmentVariable("TEST_LANGUAGE") == "de") {
+    REQUIRE(QtUiText(QStringLiteral("Use archive subfolder")) == QString::fromUtf8("Archiv-Unterordner verwenden"));
+    REQUIRE(QCoreApplication::translate("QPlatformTheme", "Cancel") == QString::fromUtf8("Abbrechen"));
   }
   CREATE_CODECS_OBJECT
   REQUIRE(codecs->Load() == S_OK);

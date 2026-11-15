@@ -53,12 +53,8 @@ case "${1:-}" in
     exit 0
     ;;
 esac
-# This is deliberately automatic, user-local and does not request sudo. The
-# downloaded AppImage is COPIED into the user's data folder, so menu actions
-# remain valid if the downloaded copy is moved or deleted later.
-if [[ "$(id -u)" != 0 && -n "${APPIMAGE:-}" && -f "$INTEGRATION/install.py" ]]; then
-    if ! /usr/bin/env python3 "$INTEGRATION/install.py" --install --appimage "$APPIMAGE" >&2; then
-        echo '7-Zip: Dolphin integration failed; the application can still start.' >&2
-    fi
+# Downloads behave as an installer. The verified managed copy owns later starts.
+if [[ "$(id -u)" != 0 && -n "${APPIMAGE:-}" && -f "$INTEGRATION/launch.py" ]]; then
+    exec /usr/bin/env python3 "$INTEGRATION/launch.py" "$@"
 fi
 exec "$BIN/7zqt_fm" "$@"

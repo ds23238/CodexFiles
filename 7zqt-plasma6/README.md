@@ -1,3 +1,5 @@
+Aktuelle experimentelle Testversion: [UI3 – Installer und deutsche Oberfläche](test-builds/README.md). [Änderungen und Prüfbelege](docs/UI3_INSTALLER_AND_LANGUAGE.md).
+
 # 7-Zip Qt für KDE Plasma 6
 
 **Status: experimentelles Test-AppImage vorhanden, keine Produktionsfreigabe.**
@@ -38,7 +40,7 @@ cd CodexFiles/7zqt-plasma6
 # Debian 13 / Ubuntu, passende Pakete für andere Distributionen verwenden:
 sudo apt-get update
 sudo apt-get install -y git build-essential cmake ninja-build pkg-config \
-  qt6-base-dev qt6-base-dev-tools qt6-wayland libgl1-mesa-dev python3 \
+  qt6-base-dev qt6-base-dev-tools qt6-wayland qt6-svg-plugins qt6-translations-l10n libgl1-mesa-dev python3 \
   xvfb xauth xdotool desktop-file-utils fonts-dejavu-core fonts-noto-cjk
 bash scripts/build.sh
 bash scripts/test.sh

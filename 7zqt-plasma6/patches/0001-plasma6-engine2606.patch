@@ -28094,7 +28094,7 @@ index 201ffc3..6717bc6 100644
 +  include("${PLASMA6_TESTS}/dialogs.cmake")
 +endif()
 diff --git a/CPP/7zip/UI/Qt/QtCompressDialog.cpp b/CPP/7zip/UI/Qt/QtCompressDialog.cpp
-index 6360714..53c4ddc 100644
+index 6360714..3f48093 100644
 --- a/CPP/7zip/UI/Qt/QtCompressDialog.cpp
 +++ b/CPP/7zip/UI/Qt/QtCompressDialog.cpp
 @@ -20,6 +20,11 @@
@@ -28333,6 +28333,52 @@ index 6360714..53c4ddc 100644
      for (unsigned k = 0; k < ArcIndices.Size(); k++)
      {
        const unsigned fi = ArcIndices[k];
+@@ -3134,7 +3231,7 @@ void QtCompressDialog::onAccept()
+       // k_IncorrectPathMessage = L"Incorrect archive path" via ShowErrorMessage (NOT
+       // ShowErrorMessageHwndRes), so this stays a literal.
+       QMessageBox::critical(this, QString::fromLatin1("7-Zip"),
+-          QStringLiteral("Incorrect archive path."));
++          QtUiText(QStringLiteral("Incorrect archive path.")));
+       return;
+     }
+     Info.ArcPath = s;
+diff --git a/CPP/7zip/UI/Qt/QtCompressOptionsDialog.cpp b/CPP/7zip/UI/Qt/QtCompressOptionsDialog.cpp
+index 8f26548..1e7a033 100644
+--- a/CPP/7zip/UI/Qt/QtCompressOptionsDialog.cpp
++++ b/CPP/7zip/UI/Qt/QtCompressOptionsDialog.cpp
+@@ -73,7 +73,7 @@ QtCompressOptionsDialog::QtCompressOptionsDialog(QWidget *parent)
+     // The "Set" override checkbox mirrors the RC's MY_CONTROL_CHECKBOX_COLON
+     // (IDX_COMPRESS_PREC_SET=201) which carries no text label and is NOT listed
+     // in kLangIDs_Options -> no original langID -> port-only "Set" literal.
+-    _precSet = new QCheckBox(QStringLiteral("Set"), timeGroup);
++    _precSet = new QCheckBox(QtUiText(QStringLiteral("Set")), timeGroup);
+     QHBoxLayout *precRow = new QHBoxLayout();
+     precRow->addWidget(_prec, 1);
+     precRow->addWidget(_precSet, 0);
+@@ -93,10 +93,10 @@ QtCompressOptionsDialog::QtCompressOptionsDialog(QWidget *parent)
+   _cTime.Val = new QCheckBox(FmLang(IDX_COMPRESS_CTIME, QStringLiteral("Created")), timeGroup);
+   _aTime.Val = new QCheckBox(FmLang(IDX_COMPRESS_ATIME, QStringLiteral("Accessed")), timeGroup);
+   _zTime.Val = new QCheckBox(FmLang(IDX_COMPRESS_ZTIME, QStringLiteral("Store archive's modification time")), timeGroup);
+-  _mTime.Set = new QCheckBox(QStringLiteral("Set"), timeGroup);
+-  _cTime.Set = new QCheckBox(QStringLiteral("Set"), timeGroup);
+-  _aTime.Set = new QCheckBox(QStringLiteral("Set"), timeGroup);
+-  _zTime.Set = new QCheckBox(QStringLiteral("Set"), timeGroup);
++  _mTime.Set = new QCheckBox(QtUiText(QStringLiteral("Set")), timeGroup);
++  _cTime.Set = new QCheckBox(QtUiText(QStringLiteral("Set")), timeGroup);
++  _aTime.Set = new QCheckBox(QtUiText(QStringLiteral("Set")), timeGroup);
++  _zTime.Set = new QCheckBox(QtUiText(QStringLiteral("Set")), timeGroup);
+   {
+     CBoolBoxW *boxes[4] = { &_mTime, &_cTime, &_aTime, &_zTime };
+     for (CBoolBoxW *bb : boxes)
+@@ -135,7 +135,7 @@ QtCompressOptionsDialog::QtCompressOptionsDialog(QWidget *parent)
+   // NtSecurity treatment. We never set their CBoolPair.Def in applyToInfo, so the
+   // engine receives nothing for them (Update.cpp:463-465 rejects them anyway).
+   // The tooltip text is port-specific (no original IDS_*); kept as a literal.
+-  const QString ntTip = QStringLiteral("Not supported on this platform (NTFS-specific).");
++  const QString ntTip = QtUiText(QStringLiteral("Not supported on this platform (NTFS-specific)."));
+   _altStreams->setEnabled(false); _altStreams->setToolTip(ntTip);
+   _ntSecurity->setEnabled(false); _ntSecurity->setToolTip(ntTip);
+ 
 diff --git a/CPP/7zip/UI/Qt/QtExtractCallback.cpp b/CPP/7zip/UI/Qt/QtExtractCallback.cpp
 index c800bfc..7f42872 100644
 --- a/CPP/7zip/UI/Qt/QtExtractCallback.cpp
@@ -28490,8 +28536,278 @@ index e96f1a8..89c7b1c 100644
  
    connect(browse, &QToolButton::clicked, this, &QtExtractDialog::onBrowse);
    connect(_splitDest, &QCheckBox::toggled, this, &QtExtractDialog::onSplitDestToggled);
+diff --git a/CPP/7zip/UI/Qt/QtExtractPrompts.cpp b/CPP/7zip/UI/Qt/QtExtractPrompts.cpp
+index cc18ff3..d07b281 100644
+--- a/CPP/7zip/UI/Qt/QtExtractPrompts.cpp
++++ b/CPP/7zip/UI/Qt/QtExtractPrompts.cpp
+@@ -151,7 +151,7 @@ void QtOverwritePrompt::Ask(
+ 
+   QGridLayout *grid = new QGridLayout();
+   int row = 0;
+-  grid->addWidget(new QLabel(QStringLiteral("Existing file:"), &dlg), row++, 0);
++  grid->addWidget(new QLabel(QtUiText(QStringLiteral("Existing file:")), &dlg), row++, 0);
+   grid->addWidget(new QLabel(existName, &dlg), row, 0);
+   grid->addWidget(new QLabel(existSizeStr, &dlg), row, 1);
+   grid->addWidget(new QLabel(existTimeStr, &dlg), row++, 2);
+diff --git a/CPP/7zip/UI/Qt/QtHashMethodsDialog.cpp b/CPP/7zip/UI/Qt/QtHashMethodsDialog.cpp
+index 19315f1..b805c10 100644
+--- a/CPP/7zip/UI/Qt/QtHashMethodsDialog.cpp
++++ b/CPP/7zip/UI/Qt/QtHashMethodsDialog.cpp
+@@ -40,11 +40,11 @@ QtHashMethodsDialog::QtHashMethodsDialog(QWidget *parent)
+   // Port-specific dialog (Windows hashes via the Explorer context menu's
+   // g_HashCommands, with no algorithm-selection dialog) — the caption and label
+   // have no original IDS_, so they stay plain literals (no langID to invent).
+-  setWindowTitle(QStringLiteral("Select checksum algorithms"));
++  setWindowTitle(QtUiText(QStringLiteral("Select checksum algorithms")));
+   setModal(true);
+ 
+   QVBoxLayout *layout = new QVBoxLayout(this);
+-  layout->addWidget(new QLabel(QStringLiteral("Checksum algorithm(s):"), this));
++  layout->addWidget(new QLabel(QtUiText(QStringLiteral("Checksum algorithm(s):")), this));
+ 
+   QGroupBox *box = new QGroupBox(this);
+   QVBoxLayout *boxLayout = new QVBoxLayout(box);
+diff --git a/CPP/7zip/UI/Qt/QtHashResultsDialog.cpp b/CPP/7zip/UI/Qt/QtHashResultsDialog.cpp
+index fbd60d1..ed40848 100644
+--- a/CPP/7zip/UI/Qt/QtHashResultsDialog.cpp
++++ b/CPP/7zip/UI/Qt/QtHashResultsDialog.cpp
+@@ -41,7 +41,7 @@ QtHashResultsDialog::QtHashResultsDialog(const CPropNameValPairs &pairs, QWidget
+   // column headers blank (pszText = NULL) — no IDS_ exists for "Property"/"Value",
+   // so these stay plain literals (no langID to invent).
+   _table->setHorizontalHeaderLabels(QStringList()
+-      << QStringLiteral("Property") << QStringLiteral("Value"));
++      << QtUiText(QStringLiteral("Property")) << QtUiText(QStringLiteral("Value")));
+   _table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+   _table->setSelectionBehavior(QAbstractItemView::SelectRows);
+   _table->verticalHeader()->setVisible(false);
+diff --git a/CPP/7zip/UI/Qt/QtLang.h b/CPP/7zip/UI/Qt/QtLang.h
+index 04ce2bd..8cc0d79 100644
+--- a/CPP/7zip/UI/Qt/QtLang.h
++++ b/CPP/7zip/UI/Qt/QtLang.h
+@@ -16,7 +16,7 @@
+ //
+ // where g_QtLang is the active translation (loaded by QtLang_LoadFile, empty =>
+ // English). This is byte-equivalent to upstream LangString(id) with the .rc
+-// STRINGTABLE entry as fallback — no invented strings.
++// STRINGTABLE entry as fallback; Qt-only additions use the supplement below.
+ //
+ // `id` MUST be the ORIGINAL numeric IDS_*/IDM_* id (see the tables in
+ // FileManager/resource.h) so a community Lang/*.txt matches unchanged.
+@@ -32,6 +32,13 @@
+ #include "../../../Common/MyString.h"
+ 
+ #include <QtCore/QString>
++#include <QtCore/QTranslator>
++#include <QtCore/QCoreApplication>
++#include <QtCore/QSettings>
++#include <QtCore/QLocale>
++#include <QtCore/QFileInfo>
++#include <QtCore/QLibraryInfo>
++#include "../../../Common/StringConvert.h"
+ 
+ // Load a Lang/*.txt (CLang::Open with the "7-Zip" id-0 guard). false => the file
+ // was absent / had a bad signature / wrong id-0 => g_QtLang stays empty (English).
+@@ -45,6 +52,189 @@ bool QtLang_IsLoaded();
+ // FmLang(id, english) and the engine's LangString(id) resolve identically.
+ UString QtLang_Get(unsigned id);
+ 
++
++// Texts specific to this Qt/Linux port have no Windows resource ID.
++// Key off the loaded corpus, so explicit English always overrides the OS locale.
++inline QString QtUiText(const QString &source)
++{
++  if (QtLang_Get(1) != L"German")
++    return source;
++  struct Entry { const char *source; const char *german; };
++  static const Entry entries[] = {
++    {"System language", "Systemsprache"},
++    {"English", "Englisch"},
++    {"Set", "Festlegen"},
++    {"Existing file:", "Vorhandene Datei:"},
++    {"Property", "Eigenschaft"},
++    {"Value", "Wert"},
++    {"Select checksum algorithms", "Prüfsummenverfahren auswählen"},
++    {"Checksum algorithm(s):", "Prüfsummenverfahren:"},
++    {"Not supported on this platform (NTFS-specific).", "Auf dieser Plattform nicht unterstützt (NTFS-spezifisch)."},
++    {"Add: select one or more files/folders first.", "Wählen Sie zuerst die hinzuzufügenden Dateien oder Ordner aus."},
++    {"Extract: select an archive file first.", "Wählen Sie zuerst ein Archiv zum Entpacken aus."},
++    {"Test: select an archive file first.", "Wählen Sie zuerst ein Archiv zum Testen aus."},
++    {"Checksum: select one or more files first.", "Wählen Sie zuerst Dateien für die Prüfsummenberechnung aus."},
++    {"Checksum: unsupported method.", "Nicht unterstütztes Prüfsummenverfahren."},
++    {"Checksum failed.", "Die Prüfsummenberechnung ist fehlgeschlagen."},
++    {"Select one or more items first.", "Wählen Sie zuerst einen oder mehrere Einträge aus."},
++    {"Copy/Move between two archives is not supported.", "Kopieren oder Verschieben zwischen zwei Archiven wird nicht unterstützt."},
++    {"Add to archive failed.", "Das Hinzufügen zum Archiv ist fehlgeschlagen."},
++    {"Move To", "Verschieben nach"},
++    {"Copy To", "Kopieren nach"},
++    {"Destination folder:", "Zielordner:"},
++    {"This folder does not support copy/move.", "Dieser Ordner unterstützt kein Kopieren oder Verschieben."},
++    {"Select one or more items to delete.", "Wählen Sie die zu löschenden Einträge aus."},
++    {"Some items could not be moved to the Trash.", "Einige Einträge konnten nicht in den Papierkorb verschoben werden."},
++    {"Rename", "Umbenennen"},
++    {"New name:", "Neuer Name:"},
++    {"Rename failed.", "Das Umbenennen ist fehlgeschlagen."},
++    {"Select an item first.", "Wählen Sie zuerst einen Eintrag aus."},
++    {"This folder does not support comments.", "Dieser Ordner unterstützt keine Kommentare."},
++    {"This operation is not supported.", "Dieser Vorgang wird nicht unterstützt."},
++    {"Set Comment failed.", "Der Kommentar konnte nicht gespeichert werden."},
++    {"Nothing to open.", "Kein Eintrag zum Öffnen ausgewählt."},
++    {"Edit: select a single file inside the archive.", "Wählen Sie genau eine Datei im Archiv zum Bearbeiten aus."},
++    {"Edit: could not extract the item for editing.", "Die Datei konnte nicht zum Bearbeiten entpackt werden."},
++    {"File '%1' was modified.\nDo you want to update it in the archive?", "Die Datei „%1“ wurde geändert.\nSoll sie im Archiv aktualisiert werden?"},
++    {"Operation is not supported for archive items", "Dieser Vorgang wird für Archiveinträge nicht unterstützt."},
++    {"Select one file", "Wählen Sie genau eine Datei aus."},
++    {"Cannot find file", "Die Datei wurde nicht gefunden."},
++    {"The volume size must be smaller than the size of the file", "Die Teilgröße muss kleiner als die Dateigröße sein."},
++    {"The operation will create more than %1 volumes. Continue?", "Es werden mehr als %1 Teile erstellt. Fortfahren?"},
++    {"Cannot create folder", "Der Ordner konnte nicht erstellt werden."},
++    {"Cannot detect the first split file", "Der erste Teil der aufgeteilten Datei wurde nicht erkannt."},
++    {"Cannot find more than one part of the split file", "Es wurde nur ein Teil der aufgeteilten Datei gefunden."},
++    {"No data", "Keine Daten"},
++    {"File already exists", "Die Datei existiert bereits."},
++    {"Cannot create link: %1", "Die Verknüpfung konnte nicht erstellt werden: %1"},
++    {"Cannot start the diff tool", "Das Vergleichsprogramm konnte nicht gestartet werden."},
++    {"Set bookmark %1", "Lesezeichen %1 setzen"},
++    {"When enabled, Delete moves items to the Trash (recoverable).\nHold Shift while deleting to delete permanently.", "Gelöschte Einträge werden in den Papierkorb verschoben und können wiederhergestellt werden.\nMit gedrückter Umschalttaste werden sie endgültig gelöscht."},
++    {"Use archive subfolder", "Archiv-Unterordner verwenden"},
++    {"Creating a Windows SFX executable is not supported by this Linux port.", "Das Erstellen einer Windows-SFX-Datei wird unter Linux nicht unterstützt."},
++    {"The Windows shared-file option is unavailable on Linux.", "Die Windows-Option für gemeinsam genutzte Dateien ist unter Linux nicht verfügbar."},
++    {"Background control is not available.", "Die Hintergrundsteuerung ist nicht verfügbar."},
++    {"Incorrect archive path.", "Ungültiger Archivpfad."},
++    {"Processed:", "Verarbeitet:"},
++    {"Compression ratio:", "Kompressionsrate:"},
++    {"Show grid lines", "Gitterlinien anzeigen"},
++    {"Full row select", "Ganze Zeile markieren"},
++    {"Alternating row colors", "Abwechselnde Zeilenfarben"},
++    {"Single-click to open an item", "Einträge mit einfachem Klick öffnen"},
++    {"Show \"..\" item", "Eintrag „..“ anzeigen"},
++    {"Show real file icons", "Dateisymbole anzeigen"},
++    {"Maximum amount of RAM memory usage allowed to unpack archives:", "Maximal zulässiger Arbeitsspeicher zum Entpacken von Archiven:"},
++    {"Working / temp folder", "Arbeits- / temporärer Ordner"},
++    {"Current (archive's folder)", "Aktueller Ordner (Archivordner)"},
++    {"Used for the temporary file when modifying an archive in place.", "Ordner für temporäre Dateien beim Ändern eines Archivs."},
++    {"Move deleted files to the Trash", "Gelöschte Dateien in den Papierkorb verschieben"},
++    {"English (default)", "Englisch (Standard)"},
++    {"Error in Lang file", "Fehler in der Sprachdatei"},
++    {"Up", "Nach oben"},
++    {"Up One Level (Backspace)", "Eine Ebene nach oben (Rücktaste)"},
++    {"Folders dropdown", "Ordnerauswahl"},
++    {"Delete Temporary Files...", "Temporäre Dateien löschen …"},
++    {"Add to archive", "Zum Archiv hinzufügen"},
++    {"Test archive", "Archiv testen"},
++    {"Properties", "Eigenschaften"},
++    {"Archive", "Archiv"},
++    {"Standard", "Standard"},
++    {"Extract", "Entpacken"},
++    {"Delete", "Löschen"},
++    {"Editor", "Editor"},
++    {"Cancel", "Abbrechen"},
++    {"Close", "Schließen"},
++    {"Help", "Hilfe"},
++    {"Yes", "Ja"},
++    {"No", "Nein"},
++    {"Save", "Speichern"},
++    {"Open", "Öffnen"},
++    {"Apply", "Anwenden"},
++    {"Reset", "Zurücksetzen"},
++    {"Adding", "Hinzufügen"},
++    {"Extracting", "Entpacken"},
++    {"Testing", "Testen"},
++    {"Scanning", "Einlesen"},
++    {"Install 7-Zip", "7-Zip installieren"},
++    {"Install and remove download", "Installieren und Download entfernen"},
++    {"Keep download", "Download behalten"},
++    {"Install 7-Zip in %1 and start it there?\n\nThe application menu and Dolphin entries will use that location. After the installed copy has been verified, the downloaded file can be removed.", "7-Zip unter %1 installieren und dort starten?\n\nDas Anwendungsmenü und die Dolphin-Einträge verwenden diesen Speicherort. Nach Prüfung der installierten Kopie kann die heruntergeladene Datei entfernt werden."},
++    {"7-Zip installation failed", "7-Zip-Installation fehlgeschlagen"},
++  };
++  for (const auto &entry : entries)
++    if (source == QString::fromUtf8(entry.source))
++      return QString::fromUtf8(entry.german);
++  return source;
++}
++
++class QtPortTranslator final : public QTranslator
++{
++  QTranslator _german;
++public:
++  QtPortTranslator()
++  {
++    if (!_german.load(QStringLiteral("qtbase_de"), QCoreApplication::applicationDirPath() + QStringLiteral("/../share/qt/translations")))
++      _german.load(QStringLiteral("qtbase_de"), QLibraryInfo::path(QLibraryInfo::TranslationsPath));
++  }
++  bool isEmpty() const override { return false; }
++  QString translate(const char *context, const char *source, const char *disambiguation, int n) const override
++  {
++    if (QtLang_Get(1) == L"German")
++    {
++      const QString native = _german.translate(context, source, disambiguation, n);
++      if (!native.isEmpty()) return native;
++    }
++    const QString original = QString::fromUtf8(source);
++    const QString translated = QtUiText(original);
++    return translated == original ? QString() : translated;
++  }
++};
++
++inline void QtLang_InstallQtTranslator()
++{
++  static QtPortTranslator translator;
++  static bool installed = false;
++  if (!installed && QCoreApplication::instance())
++    installed = QCoreApplication::installTranslator(&translator);
++}
++
++// Both GUI executables use the same explicit-choice / OS-language precedence.
++inline bool QtLang_LoadConfigured()
++{
++  QtLang_InstallQtTranslator();
++  QSettings settings(QSettings::IniFormat, QSettings::UserScope,
++      QStringLiteral("7-Zip"), QStringLiteral("7-Zip"));
++  const QString choice = settings.value(QStringLiteral("Options/Lang")).toString().trimmed();
++  QString dir = qEnvironmentVariable("7ZIP_LANG_DIR");
++  if (dir.isEmpty()) dir = QCoreApplication::applicationDirPath() + QStringLiteral("/Lang");
++  QStringList candidates;
++  if (choice == QStringLiteral("-"))
++  {
++    QtLang_LoadFile(FString()); // clear any previous language, also on live switching
++    return false;
++  }
++  if (!choice.isEmpty()) candidates << choice;
++  else
++  {
++    for (QString tag : QLocale::system().uiLanguages())
++    {
++      tag = tag.toLower().replace(QLatin1Char('_'), QLatin1Char('-'));
++      const QStringList parts = tag.split(QLatin1Char('-'));
++      candidates << tag;
++      if (parts.size() > 2) candidates << parts.first() + QLatin1Char('-') + parts.last();
++      candidates << parts.first();
++    }
++  }
++  for (QString candidate : candidates)
++  {
++    if (!candidate.contains(QLatin1Char('/'))) candidate = dir + QLatin1Char('/') + candidate;
++    if (QFileInfo(candidate).suffix().isEmpty()) candidate += QStringLiteral(".txt");
++    if (QtLang_LoadFile(us2fs(UString(candidate.toStdWString().c_str())))) return true;
++  }
++  QtLang_LoadFile(FString());
++  return false;
++}
++
+ // Translation-or-English-fallback. id = the ORIGINAL IDS_*/IDM_* numeric id;
+ // english = the inline literal that equals the .rc STRINGTABLE / dialog-template
+ // text. Returns the loaded translation when the txt carries this id, else english.
+@@ -52,7 +242,7 @@ inline QString FmLang(unsigned id, const QString &english)
+ {
+   const UString s = QtLang_Get(id);   // empty when no/!matching txt
+   if (s.IsEmpty())
+-    return english;
++    return QtUiText(english);
+   return QString::fromWCharArray(s.Ptr(), (int)s.Len());
+ }
+ 
 diff --git a/CPP/7zip/UI/Qt/QtProgressDialog.cpp b/CPP/7zip/UI/Qt/QtProgressDialog.cpp
-index 1d5d2c2..d38856f 100644
+index 1d5d2c2..df94ec0 100644
 --- a/CPP/7zip/UI/Qt/QtProgressDialog.cpp
 +++ b/CPP/7zip/UI/Qt/QtProgressDialog.cpp
 @@ -207,6 +207,7 @@ static QLabel *makeVal(const char *initial = "")
@@ -28545,6 +28861,15 @@ index 1d5d2c2..d38856f 100644
  
    _cancelButton = new QPushButton(FmLang(402, QStringLiteral("Cancel")), this);
    _pauseButton  = new QPushButton(FmLang(IDB_PAUSE, QStringLiteral("&Pause")), this);
+@@ -269,7 +273,7 @@ void QtProgressDialog::buildUi()
+   // TODO(C.1+): port IDB_PROGRESS_BACKGROUND (priority class) — not portable as-is.
+   QPushButton *backgroundButton = new QPushButton(FmLang(IDB_PROGRESS_BACKGROUND, QStringLiteral("&Background")), this);
+   backgroundButton->setEnabled(false);
+-  backgroundButton->setToolTip(QStringLiteral("Deferred: priority/background control (TODO)"));
++  backgroundButton->setToolTip(QtUiText(QStringLiteral("Background control is not available.")));
+ 
+   connect(_cancelButton, &QPushButton::clicked, this, &QtProgressDialog::onCancel);
+   connect(_pauseButton,  &QPushButton::clicked, this, &QtProgressDialog::onPause);
 @@ -281,12 +285,14 @@ void QtProgressDialog::buildUi()
    buttons->addWidget(_cancelButton);
  
@@ -28579,6 +28904,15 @@ index 1d5d2c2..d38856f 100644
        if (!_errorsWereDisplayed)
          _errorsWereDisplayed = true;
      }
+@@ -731,7 +741,7 @@ void QtProgressDialog::UpdateStatInfo(bool showAll)
+   {
+     UString s = _status;
+     ReduceString(s, kCurrentFileNameSizeLimit);
+-    _statusLabel->setText(US2Q(s));
++    _statusLabel->setText(QtUiText(US2Q(s)));
+   }
+ 
+   if (curFilePath_Changed)
 diff --git a/CPP/7zip/UI/Qt/QtProgressDialog.h b/CPP/7zip/UI/Qt/QtProgressDialog.h
 index adf1229..bc54614 100644
 --- a/CPP/7zip/UI/Qt/QtProgressDialog.h
@@ -28593,7 +28927,7 @@ index adf1229..bc54614 100644
    QPushButton *_pauseButton;
  
 diff --git a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
-index 7b33946..1a6a71a 100644
+index 7b33946..b5da2fe 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtFileManagerWindow.cpp
 @@ -52,7 +52,7 @@
@@ -28614,8 +28948,466 @@ index 7b33946..1a6a71a 100644
  
    buildMenuBar();
    buildToolBars();
+@@ -1122,7 +1122,7 @@ void QtFileManagerWindow::buildMenuBar()
+   // G.10c : Tools -> Delete Temporary Files (IDM_TEMP_DIR). The original manages the
+   // 7-Zip temp working dir; the port purges its own per-window drag/extract temp dirs.
+   // IDM_TEMP_DIR has no caption string in resource.h (no IDS_ pairing) — stays English.
+-  QAction *aDelTemp = tools->addAction(QStringLiteral("Delete Temporary Files..."));
++  QAction *aDelTemp = tools->addAction(QtUiText(QStringLiteral("Delete Temporary Files...")));
+   connect(aDelTemp, &QAction::triggered, this, &QtFileManagerWindow::onDeleteTemp);
+ 
+   // ---- &Help -------------------------------------------------------------
+@@ -1158,19 +1158,19 @@ void QtFileManagerWindow::buildToolBars()
+   // P.2 : button captions use the toolbar IDS_* (resource.rc:250-256). Tooltips
+   // ("Add to archive", "Test archive") have NO STRINGTABLE id — they are not in
+   // the upstream toolbar text set — so they stay English.
+-  _archiveToolBar = addToolBar(QStringLiteral("Archive"));
++  _archiveToolBar = addToolBar(QtUiText(QStringLiteral("Archive")));
+   _archiveToolBar->setObjectName(QStringLiteral("ArchiveToolBar"));
+   _actAdd = _archiveToolBar->addAction(FmLang(IDS_ADD, QStringLiteral("Add")));
+-  _actAdd->setToolTip(QStringLiteral("Add to archive"));
++  _actAdd->setToolTip(QtUiText(QStringLiteral("Add to archive")));
+   connect(_actAdd, &QAction::triggered, this, &QtFileManagerWindow::doAdd);
+   _actExtract = _archiveToolBar->addAction(FmLang(IDS_EXTRACT, QStringLiteral("Extract")));
+-  _actExtract->setToolTip(QStringLiteral("Extract"));
++  _actExtract->setToolTip(QtUiText(QStringLiteral("Extract")));
+   connect(_actExtract, &QAction::triggered, this, &QtFileManagerWindow::doExtract);
+   _actTest = _archiveToolBar->addAction(FmLang(IDS_TEST, QStringLiteral("Test")));
+-  _actTest->setToolTip(QStringLiteral("Test archive"));
++  _actTest->setToolTip(QtUiText(QStringLiteral("Test archive")));
+   connect(_actTest, &QAction::triggered, this, &QtFileManagerWindow::doTest);
+ 
+-  _standardToolBar = addToolBar(QStringLiteral("Standard"));
++  _standardToolBar = addToolBar(QtUiText(QStringLiteral("Standard")));
+   _standardToolBar->setObjectName(QStringLiteral("StandardToolBar"));
+   _actCopy = _standardToolBar->addAction(FmLang(IDS_BUTTON_COPY, QStringLiteral("Copy")));
+   connect(_actCopy, &QAction::triggered, this, &QtFileManagerWindow::onCopyTo); // B.4a
+@@ -1179,7 +1179,7 @@ void QtFileManagerWindow::buildToolBars()
+   _actDelete = _standardToolBar->addAction(FmLang(IDS_BUTTON_DELETE, QStringLiteral("Delete")));
+   connect(_actDelete, &QAction::triggered, this, &QtFileManagerWindow::onDelete); // B.4a
+   _actInfo = _standardToolBar->addAction(FmLang(IDS_BUTTON_INFO, QStringLiteral("Info")));
+-  _actInfo->setToolTip(QStringLiteral("Properties"));
++  _actInfo->setToolTip(QtUiText(QStringLiteral("Properties")));
+   connect(_actInfo, &QAction::triggered, this, &QtFileManagerWindow::onProperties); // B.7a
+ 
+   rebuildToolBars();
+@@ -1218,6 +1218,14 @@ void QtFileManagerWindow::rebuildToolBars()
+ 
+ void QtFileManagerWindow::retranslateToolBars()
+ {
++  if (_archiveToolBar) _archiveToolBar->setWindowTitle(QtUiText(QStringLiteral("Archive")));
++  if (_actAdd) _actAdd->setToolTip(QtUiText(QStringLiteral("Add to archive")));
++  if (_actExtract) _actExtract->setToolTip(QtUiText(QStringLiteral("Extract")));
++  if (_actTest) _actTest->setToolTip(QtUiText(QStringLiteral("Test archive")));
++  if (_actInfo) _actInfo->setToolTip(QtUiText(QStringLiteral("Properties")));
++  if (_left) _left->retranslateNavigation();
++  if (_right) _right->retranslateNavigation();
++
+   // ReloadToolbars analogue : re-set each existing toolbar action's TEXT from its
+   // IDS_* langID (the icons/connections are unchanged, so we don't rebuild — that
+   // would duplicate the QToolBars). English fallbacks match buildToolBars().
+@@ -1762,7 +1770,7 @@ void QtFileManagerWindow::doAdd()
+   if (!collectSelectedFsPaths(files))
+   {
+     QMessageBox::information(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Add: select one or more files/folders first."));
++        QtUiText(QStringLiteral("Add: select one or more files/folders first.")));
+     return;
+   }
+ 
+@@ -2056,7 +2064,7 @@ void QtFileManagerWindow::doExtract()
+   if (!collectSelectedFsPaths(archives))
+   {
+     QMessageBox::information(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Extract: select an archive file first."));
++        QtUiText(QStringLiteral("Extract: select an archive file first.")));
+     return;
+   }
+ 
+@@ -2087,7 +2095,7 @@ void QtFileManagerWindow::doTest()
+   if (!collectSelectedFsPaths(archives))
+   {
+     QMessageBox::information(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Test: select an archive file first."));
++        QtUiText(QStringLiteral("Test: select an archive file first.")));
+     return;
+   }
+   for (unsigned i = 0; i < archives.Size(); i++)
+@@ -2120,7 +2128,7 @@ void QtFileManagerWindow::doHash(const char *methodName)
+   if (!collectSelectedFsPaths(files))
+   {
+     QMessageBox::information(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Checksum: select one or more files first."));
++        QtUiText(QStringLiteral("Checksum: select one or more files first.")));
+     return;
+   }
+   UStringVector cmd;
+@@ -2162,7 +2170,7 @@ void QtFileManagerWindow::doHashInArchive(const char *methodName)
+   {
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Checksum: select one or more files first."));
++          QtUiText(QStringLiteral("Checksum: select one or more files first.")));
+     return;
+   }
+ 
+@@ -2199,7 +2207,7 @@ void QtFileManagerWindow::doHashInArchive(const char *methodName)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Checksum: unsupported method."));
++          QtUiText(QStringLiteral("Checksum: unsupported method.")));
+     else
+       fprintf(stderr, "arc-hash: SetMethods failed (0x%08X)\n", (unsigned)setRes);
+     return;
+@@ -2211,7 +2219,7 @@ void QtFileManagerWindow::doHashInArchive(const char *methodName)
+     // E_ABORT == cancelled / wrong password -> silent, like the extract path.
+     if (res != E_ABORT && !_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Checksum failed."));
++          QtUiText(QStringLiteral("Checksum failed.")));
+     return;
+   }
+ 
+@@ -2388,7 +2396,7 @@ void QtFileManagerWindow::doCopyMove(bool moveMode, const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select one or more items first."));
++          QtUiText(QStringLiteral("Select one or more items first.")));
+     return;
+   }
+ 
+@@ -2402,7 +2410,7 @@ void QtFileManagerWindow::doCopyMove(bool moveMode, const UString &destOverride)
+     {
+       if (!_headless)
+         QMessageBox::information(this, QStringLiteral("7-Zip"),
+-            QStringLiteral("Copy/Move between two archives is not supported."));
++            QtUiText(QStringLiteral("Copy/Move between two archives is not supported.")));
+       return;
+     }
+     const UStringVector srcPaths = _focused->selectedFullPaths();
+@@ -2412,7 +2420,7 @@ void QtFileManagerWindow::doCopyMove(bool moveMode, const UString &destOverride)
+     {
+       if (!_headless)
+         QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-            QStringLiteral("Add to archive failed."));
++            QtUiText(QStringLiteral("Add to archive failed.")));
+       return;
+     }
+     if (moveMode)
+@@ -2437,9 +2445,9 @@ void QtFileManagerWindow::doCopyMove(bool moveMode, const UString &destOverride)
+   if (!_headless && destOverride.IsEmpty())
+   {
+     bool ok = false;
+-    const QString title = moveMode ? QStringLiteral("Move To") : QStringLiteral("Copy To");
++    const QString title = moveMode ? QtUiText(QStringLiteral("Move To")) : QtUiText(QStringLiteral("Copy To"));
+     const QString text = QInputDialog::getText(this, title,
+-        QStringLiteral("Destination folder:"), QLineEdit::Normal,
++        QtUiText(QStringLiteral("Destination folder:")), QLineEdit::Normal,
+         QString::fromWCharArray(dest.Ptr(), (int)dest.Len()), &ok);
+     if (!ok)
+       return;
+@@ -2457,7 +2465,7 @@ void QtFileManagerWindow::doCopyMove(bool moveMode, const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("This folder does not support copy/move."));
++          QtUiText(QStringLiteral("This folder does not support copy/move.")));
+     return;
+   }
+ 
+@@ -2759,7 +2767,7 @@ void QtFileManagerWindow::doDelete(bool permanentOverride)
+   {
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select one or more items to delete."));
++          QtUiText(QStringLiteral("Select one or more items to delete.")));
+     return;
+   }
+ 
+@@ -2859,7 +2867,7 @@ void QtFileManagerWindow::doDelete(bool permanentOverride)
+     }
+     if (!allOk && !_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Some items could not be moved to the Trash."));
++          QtUiText(QStringLiteral("Some items could not be moved to the Trash.")));
+     _focused->refresh();
+     return;
+   }
+@@ -2998,8 +3006,8 @@ void QtFileManagerWindow::doRename(const UString &newNameOverride)
+     if (_headless)
+       return;
+     bool ok = false;
+-    const QString text = QInputDialog::getText(this, QStringLiteral("Rename"),
+-        QStringLiteral("New name:"), QLineEdit::Normal,
++    const QString text = QInputDialog::getText(this, QtUiText(QStringLiteral("Rename")),
++        QtUiText(QStringLiteral("New name:")), QLineEdit::Normal,
+         QString::fromWCharArray(oldName.Ptr(), (int)oldName.Len()), &ok);
+     if (!ok)
+       return;
+@@ -3018,7 +3026,7 @@ void QtFileManagerWindow::doRename(const UString &newNameOverride)
+   const HRESULT res = ops->Rename(realIndex, newName, nullptr);
+   if (res != S_OK && !_headless)
+     QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Rename failed."));
++        QtUiText(QStringLiteral("Rename failed.")));
+   _focused->refresh();
+ }
+ void QtFileManagerWindow::onRename() { doRename(); }
+@@ -3151,7 +3159,7 @@ void QtFileManagerWindow::doProperties()
+   {
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select an item first."));
++          QtUiText(QStringLiteral("Select an item first.")));
+     return;
+   }
+   QtPropertiesDialog dlg(this);
+@@ -3285,7 +3293,7 @@ void QtFileManagerWindow::doComment(const UString &textOverride, bool commentGet
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("This folder does not support comments."));
++          QtUiText(QStringLiteral("This folder does not support comments.")));
+     return;
+   }
+ 
+@@ -3296,8 +3304,8 @@ void QtFileManagerWindow::doComment(const UString &textOverride, bool commentGet
+     // E_NOINTERFACE -> unsupported operation (PanelOperations.cpp:526-528).
+     QMessageBox::warning(this, QStringLiteral("7-Zip"),
+         (res == E_NOINTERFACE)
+-            ? QStringLiteral("This operation is not supported.")
+-            : QStringLiteral("Set Comment failed."));
++            ? QtUiText(QStringLiteral("This operation is not supported."))
++            : QtUiText(QStringLiteral("Set Comment failed.")));
+   }
+   // RefreshListCtrl analogue: re-bind the (reopened-in-place) archive.
+   _focused->refresh();
+@@ -3319,7 +3327,7 @@ void QtFileManagerWindow::doOpen(int kind)
+   {
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select an item first."));
++          QtUiText(QStringLiteral("Select an item first.")));
+     return;
+   }
+ 
+@@ -3365,7 +3373,7 @@ void QtFileManagerWindow::doOpen(int kind)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Nothing to open."));
++          QtUiText(QStringLiteral("Nothing to open.")));
+     return;
+   }
+ 
+@@ -3480,7 +3488,7 @@ void QtFileManagerWindow::doEditInArchive()
+     // non-Edit branch already does. Re-enter doOpen as a View to avoid recursion.
+     if (!_headless)
+       QMessageBox::information(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Edit: select a single file inside the archive."));
++          QtUiText(QStringLiteral("Edit: select a single file inside the archive.")));
+     return;
+   }
+   const int row = rows.first();
+@@ -3500,7 +3508,7 @@ void QtFileManagerWindow::doEditInArchive()
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Edit: could not extract the item for editing."));
++          QtUiText(QStringLiteral("Edit: could not extract the item for editing.")));
+     return;
+   }
+   const FString tempPath = us2fs(paths[0]);
+@@ -3566,7 +3574,7 @@ void QtFileManagerWindow::onEditedFileChanged(const QString &tempPath)
+       QString::fromWCharArray(w.EntryName.Ptr(), (int)w.EntryName.Len());
+   const QString msg =
+       FmLang(IDS_WANT_UPDATE_MODIFIED_FILE,
+-             QStringLiteral("File '%1' was modified.\nDo you want to update it in the archive?"))
++             QtUiText(QStringLiteral("File '%1' was modified.\nDo you want to update it in the archive?")))
+       .arg(relQ);
+   if (QMessageBox::question(this, QStringLiteral("7-Zip"), msg,
+           QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes)
+@@ -3693,7 +3701,7 @@ void QtFileManagerWindow::flushPendingEditsForPanel(QtPanel *panel)
+     {
+       const QString msg =
+           FmLang(IDS_WANT_UPDATE_MODIFIED_FILE,
+-                 QStringLiteral("File '%1' was modified.\nDo you want to update it in the archive?"))
++                 QtUiText(QStringLiteral("File '%1' was modified.\nDo you want to update it in the archive?")))
+           .arg(relQ);
+       doWrite = (QMessageBox::question(this, QStringLiteral("7-Zip"), msg,
+                     QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes);
+@@ -3793,7 +3801,7 @@ void QtFileManagerWindow::doSplit(const UString &volOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Operation is not supported for archive items"));
++          QtUiText(QStringLiteral("Operation is not supported for archive items")));
+     return;
+   }
+ 
+@@ -3803,7 +3811,7 @@ void QtFileManagerWindow::doSplit(const UString &volOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select one file"));
++          QtUiText(QStringLiteral("Select one file")));
+     return;
+   }
+   const int row = rows.first();
+@@ -3854,14 +3862,14 @@ void QtFileManagerWindow::doSplit(const UString &volOverride)
+   if (!fileInfo.Find(fullPath))
+   {
+     if (!_headless)
+-      QMessageBox::warning(this, QStringLiteral("7-Zip"), QStringLiteral("Cannot find file"));
++      QMessageBox::warning(this, QStringLiteral("7-Zip"), QtUiText(QStringLiteral("Cannot find file")));
+     return;
+   }
+   if (fileInfo.Size <= volumeSizes.FrontItem())
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("The volume size must be smaller than the size of the file"));
++          QtUiText(QStringLiteral("The volume size must be smaller than the size of the file")));
+     return;
+   }
+   const UInt64 numVolumes = GetNumberOfVolumes(fileInfo.Size, volumeSizes);
+@@ -3869,7 +3877,7 @@ void QtFileManagerWindow::doSplit(const UString &volOverride)
+   {
+     const QMessageBox::StandardButton r = QMessageBox::question(this,
+         QStringLiteral("7-Zip"),
+-        QStringLiteral("The operation will create more than %1 volumes. Continue?")
++        QtUiText(QStringLiteral("The operation will create more than %1 volumes. Continue?"))
+             .arg((qulonglong)numVolumes),
+         QMessageBox::Yes | QMessageBox::No | QMessageBox::Cancel);
+     if (r != QMessageBox::Yes)
+@@ -3880,7 +3888,7 @@ void QtFileManagerWindow::doSplit(const UString &volOverride)
+   if (!NFile::NDir::CreateComplexDir(us2fs(path)))
+   {
+     if (!_headless)
+-      QMessageBox::warning(this, QStringLiteral("7-Zip"), QStringLiteral("Cannot create folder"));
++      QMessageBox::warning(this, QStringLiteral("7-Zip"), QtUiText(QStringLiteral("Cannot create folder")));
+     return;
+   }
+ 
+@@ -3907,7 +3915,7 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Operation is not supported for archive items"));
++          QtUiText(QStringLiteral("Operation is not supported for archive items")));
+     return;
+   }
+ 
+@@ -3916,7 +3924,7 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Select one file"));
++          QtUiText(QStringLiteral("Select one file")));
+     return;
+   }
+   const int row = rows.first();
+@@ -3929,7 +3937,7 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Cannot detect the first split file"));
++          QtUiText(QStringLiteral("Cannot detect the first split file")));
+     return;
+   }
+ 
+@@ -3952,13 +3960,13 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Cannot find more than one part of the split file"));
++          QtUiText(QStringLiteral("Cannot find more than one part of the split file")));
+     return;
+   }
+   if (totalSize == 0)
+   {
+     if (!_headless)
+-      QMessageBox::warning(this, QStringLiteral("7-Zip"), QStringLiteral("No data"));
++      QMessageBox::warning(this, QStringLiteral("7-Zip"), QtUiText(QStringLiteral("No data")));
+     return;
+   }
+ 
+@@ -3977,7 +3985,7 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+   if (!NFile::NDir::CreateComplexDir(us2fs(path)))
+   {
+     if (!_headless)
+-      QMessageBox::warning(this, QStringLiteral("7-Zip"), QStringLiteral("Cannot create folder"));
++      QMessageBox::warning(this, QStringLiteral("7-Zip"), QtUiText(QStringLiteral("Cannot create folder")));
+     return;
+   }
+ 
+@@ -4000,7 +4008,7 @@ void QtFileManagerWindow::doCombine(const UString &destOverride)
+     {
+       if (!_headless)
+         QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-            QStringLiteral("File already exists"));
++            QtUiText(QStringLiteral("File already exists")));
+       else
+         fprintf(stderr, "combine: output already exists: %s\n",
+             (const char *)GetAnsiString(destFilePath));
+@@ -4033,7 +4041,7 @@ void QtFileManagerWindow::doLink(const UString &fromOverride,
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Operation is not supported for archive items"));
++          QtUiText(QStringLiteral("Operation is not supported for archive items")));
+     return;
+   }
+ 
+@@ -4056,7 +4064,7 @@ void QtFileManagerWindow::doLink(const UString &fromOverride,
+     const UString itemName = _focused->firstSelectedName();
+     if (itemName.IsEmpty())
+     {
+-      QMessageBox::warning(this, QStringLiteral("7-Zip"), QStringLiteral("Select one file"));
++      QMessageBox::warning(this, QStringLiteral("7-Zip"), QtUiText(QStringLiteral("Select one file")));
+       return;
+     }
+     const UString fsPrefix = _focused->currentFsDirPath();
+@@ -4100,7 +4108,7 @@ void QtFileManagerWindow::doLink(const UString &fromOverride,
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Cannot create link: %1").arg(QString::fromLocal8Bit(strerror(errno))));
++          QtUiText(QStringLiteral("Cannot create link: %1")).arg(QString::fromLocal8Bit(strerror(errno))));
+     else
+       fprintf(stderr, "link: failed: %s\n", strerror(errno));
+     return;
+@@ -4142,7 +4150,7 @@ void QtFileManagerWindow::doDiff()
+   {
+     if (!_headless)
+       QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-          QStringLiteral("Operation is not supported for archive items"));
++          QtUiText(QStringLiteral("Operation is not supported for archive items")));
+     return;
+   }
+ 
+@@ -4203,7 +4211,7 @@ void QtFileManagerWindow::doDiff()
+   const QString program = QString::fromWCharArray(cmd.Ptr(), (int)cmd.Len());
+   if (!QProcess::startDetached(program, args))
+     QMessageBox::warning(this, QStringLiteral("7-Zip"),
+-        QStringLiteral("Cannot start the diff tool"));
++        QtUiText(QStringLiteral("Cannot start the diff tool")));
+ }
+ 
+ void QtFileManagerWindow::onDiff() { doDiff(); }
+@@ -4335,7 +4343,7 @@ void QtFileManagerWindow::rebuildFavoritesMenu()
+   QMenu *addSub = _favMenu->addMenu(QStringLiteral("&Add folder to Favorites as"));
+   for (int i = 0; i < QtFavorites::kNumSlots; i++)
+   {
+-    QAction *a = addSub->addAction(QStringLiteral("Set bookmark %1").arg(i));
++    QAction *a = addSub->addAction(QtUiText(QStringLiteral("Set bookmark %1")).arg(i));
+     a->setShortcut(QKeySequence(Qt::ALT | Qt::SHIFT | (Qt::Key_0 + i)));
+     connect(a, &QAction::triggered, this, [this, i]() {
+       if (_focused)
 diff --git a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
-index 92783f4..470d95b 100644
+index 92783f4..542f526 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtFmSettings.cpp
 @@ -357,9 +357,9 @@ bool ReadPanelPath(int panelIndex, UString &path)
@@ -28630,6 +29422,119 @@ index 92783f4..470d95b 100644
    QSettings st = MakeSettings();
    st.beginGroup(QString::fromLatin1(kPanelsGroup));
    st.setValue(QString::fromLatin1(kNumPanelsKey), numPanels);
+@@ -489,111 +489,9 @@ UString ResolveLangPath(const UString &langName)
+ // QLocale::system() (its uiLanguages() preference list + name()), normalized to
+ // the original's lowercase '-' form. Country-specific candidates precede the bare
+ // language, matching the original's subLang-first probe.
+-static void CollectDefaultLangCandidates(QStringList &out)
+-{
+-  const QLocale sys = QLocale::system();
+-
+-  // uiLanguages() is the OS preference list, most-specific first, e.g.
+-  //   "de-DE" -> ["de-DE", "de"]            (variant then bare)
+-  //   "zh-CN" -> ["zh-Hans-CN","zh-CN","zh"]
+-  //   "pt-BR" -> ["pt-BR", "pt"]
+-  // We translate each tag to a Lang/*.txt basename. A tag's separator may be '-'
+-  // or '_'; the original joins prime+sub with '-' and lowercases — so we lowercase
+-  // and rewrite '_' to '-'. For a 3-part tag like "zh-Hans-CN" we also offer the
+-  // lang+last-subtag form ("zh-cn"), which is the kLangs sub shape the corpus uses.
+-  const QStringList ui = sys.uiLanguages();
+-  for (const QString &tagIn : ui)
+-  {
+-    QString tag = tagIn;
+-    tag.replace(QLatin1Char('_'), QLatin1Char('-'));
+-    tag = tag.toLower();
+-    if (tag.isEmpty())
+-      continue;
+-    const QStringList parts = tag.split(QLatin1Char('-'), Qt::SkipEmptyParts);
+-    if (parts.isEmpty())
+-      continue;
+-    const QString &lang = parts.first();
+-    // Country-specific variant first (mirrors subLang-first), then bare language.
+-    if (parts.size() >= 2)
+-    {
+-      // lang + last subtag (the country), e.g. zh-Hans-CN -> "zh-cn", de-DE -> "de-de".
+-      const QString variant = lang + QLatin1Char('-') + parts.last();
+-      if (!out.contains(variant))
+-        out.append(variant);
+-      // Also the full normalized tag as-is (e.g. "zh-hans-cn"), in case a corpus
+-      // ever ships that exact basename. Cheap; the exists() probe gates it.
+-      if (!out.contains(tag) && tag != variant)
+-        out.append(tag);
+-    }
+-    if (!out.contains(lang))
+-      out.append(lang);
+-  }
+-
+-  // QLocale::name() is the canonical "<lang>_<COUNTRY>" (e.g. "de_DE","zh_CN").
+-  // Add its '-'-joined lowercase variant + bare language as a final backstop, in
+-  // case uiLanguages() came back as just "C"/"en" but name() is more specific.
+-  QString nm = sys.name();           // e.g. "pt_BR"
+-  nm.replace(QLatin1Char('_'), QLatin1Char('-'));
+-  nm = nm.toLower();
+-  if (!nm.isEmpty())
+-  {
+-    const QStringList parts = nm.split(QLatin1Char('-'), Qt::SkipEmptyParts);
+-    if (!parts.isEmpty())
+-    {
+-      if (parts.size() >= 2 && !out.contains(nm))
+-        out.append(nm);             // "pt-br"
+-      const QString &lang = parts.first();
+-      if (!out.contains(lang))
+-        out.append(lang);           // "pt"
+-    }
+-  }
+-}
+-
+-// G.1j : try each OS-locale candidate's <dir>/<base>.txt in order; load the first
+-// that exists AND opens (CLang sig / id-0 guard). Mirrors OpenDefaultLang(): walk
+-// the derived names, attempt LangOpen, stop on success. Returns true if loaded.
+-static bool LoadDefaultLangFromLocale()
+-{
+-  QStringList cands;
+-  CollectDefaultLangCandidates(cands);
+-
+-  const UString dirPrefix = GetLangDirPrefix();
+-  const QString qDir = UString_to_QStr(dirPrefix);
+-
+-  for (const QString &base : cands)
+-  {
+-    if (base.isEmpty())
+-      continue;
+-    const QString full = qDir + base + QStringLiteral(".txt");
+-    // Probe existence first (the original only LangOpen()s a path it built; a
+-    // missing file just falls through to the next candidate).
+-    if (!QFileInfo(full).isFile())
+-      continue;
+-    if (QtLang_LoadFile(us2fs(QStr_to_UString(full))))
+-      return true;                  // first openable match wins (sub-then-primary)
+-  }
+-  return false;                     // none matched => English
+-}
+-
+ bool StartupLoadLang()
+ {
+-  CInfo s;
+-  s.Load();
+-
+-  // An explicitly-stored choice is AUTHORITATIVE (mirrors ReloadLang: a non-empty
+-  // g_LangID short-circuits OpenDefaultLang). The "-" sentinel = forced English.
+-  if (!s.LangName.IsEmpty())
+-  {
+-    if (s.LangName == L"-")
+-      return false;                       // forced English; no auto-detect
+-    const UString path = ResolveLangPath(s.LangName);
+-    if (path.IsEmpty())
+-      return false;                       // English
+-    return QtLang_LoadFile(us2fs(path));  // bad sig / id-0 / missing => English
+-  }
+-
+-  // No stored Lang (the upstream empty-g_LangID case) => OS-locale auto-detect.
+-  return LoadDefaultLangFromLocale();
++  return QtLang_LoadConfigured();
+ }
+ 
+ } // namespace QtFmSettings
 diff --git a/CPP/7zip/UI/Qt/fm/QtFmSettings.h b/CPP/7zip/UI/Qt/fm/QtFmSettings.h
 index 6ac10c4..27c2d36 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFmSettings.h
@@ -28648,10 +29553,18 @@ index 6ac10c4..27c2d36 100644
  // G.4d : CFolderHistory persistence — the QSettings analogue of
  // SaveFolderHistory/ReadFolderHistory (ViewSettings.cpp:292-295), the app-level
 diff --git a/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp b/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp
-index 913fddf..3265820 100644
+index 913fddf..61c4397 100644
 --- a/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtFolderModel.cpp
-@@ -18,7 +18,7 @@
+@@ -5,6 +5,7 @@
+ // ----------------------------------------------------------------------------
+ 
+ #include "QtFolderModel.h"
++#include "../QtLang.h"
+ 
+ #include "FormatIcons.h"   // B.6 : ext -> stock per-format archive icon (fallback)
+ 
+@@ -18,7 +19,7 @@
  #include <QtGui/QPalette>
  
  #include "../../../../Common/StringConvert.h"
@@ -28660,11 +29573,159 @@ index 913fddf..3265820 100644
  #include "../../../../Windows/PropVariant.h"
  #include "../../../../Windows/PropVariantConv.h"
  
+@@ -522,7 +523,7 @@ QVariant QtFolderModel::headerData(int section, Qt::Orientation orientation, int
+   if (section < 0 || section >= _columns.size())
+     return QVariant();
+   if (role == Qt::DisplayRole)
+-    return _columns[section].Name;            // GetPropertyInfo's BSTR name
++    return FmLang(1000 + _columns[section].ID, _columns[section].Name);
+   if (role == Qt::TextAlignmentRole)
+     return _columns[section].RightAlign
+         ? int(Qt::AlignRight | Qt::AlignVCenter)
+@@ -1113,7 +1114,7 @@ QString QtFolderModel::columnName(int column) const
+ {
+   if (column < 0 || column >= _columns.size())
+     return QString();
+-  return _columns[column].Name;
++  return FmLang(1000 + _columns[column].ID, _columns[column].Name);
+ }
+ 
+ // G.4b : the current folder a filesystem folder? Mirrors CPanel::IsFSFolder() ||
+diff --git a/CPP/7zip/UI/Qt/fm/QtOptionsDialog.cpp b/CPP/7zip/UI/Qt/fm/QtOptionsDialog.cpp
+index 40d8425..08e125a 100644
+--- a/CPP/7zip/UI/Qt/fm/QtOptionsDialog.cpp
++++ b/CPP/7zip/UI/Qt/fm/QtOptionsDialog.cpp
+@@ -88,20 +88,20 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     QVBoxLayout *v = new QVBoxLayout(page);
+     // G.1k : SettingsPage checkbox langIDs (SettingsPage.cpp:29-42 kLangIDs[]).
+     _showGrid    = new QCheckBox(FmLang(IDX_SETTINGS_SHOW_GRID,
+-                       QStringLiteral("Show grid lines")), page);
++                       QtUiText(QStringLiteral("Show grid lines"))), page);
+     _fullRow     = new QCheckBox(FmLang(IDX_SETTINGS_FULL_ROW,
+-                       QStringLiteral("Full row select")), page);
++                       QtUiText(QStringLiteral("Full row select"))), page);
+     _altColors   = new QCheckBox(FmLang(IDX_SETTINGS_ALTERNATIVE_SELECTION,
+-                       QStringLiteral("Alternating row colors")), page);
++                       QtUiText(QStringLiteral("Alternating row colors"))), page);
+     _singleClick = new QCheckBox(FmLang(IDX_SETTINGS_SINGLE_CLICK,
+-                       QStringLiteral("Single-click to open an item")), page);
++                       QtUiText(QStringLiteral("Single-click to open an item"))), page);
+     _showDots    = new QCheckBox(FmLang(IDX_SETTINGS_SHOW_DOTS,
+-                       QStringLiteral("Show \"..\" item")), page);
++                       QtUiText(QStringLiteral("Show \"..\" item"))), page);
+     // G.9d : "Show real file icons" (SettingsPage2.rc IDX_SETTINGS_SHOW_REAL_FILE_ICONS,
+     // English "Show real file &icons"). When OFF, QtFolderModel returns a generic icon
+     // instead of the per-format one. Default ON (current behavior).
+     _showRealIcons = new QCheckBox(FmLang(IDX_SETTINGS_SHOW_REAL_FILE_ICONS,
+-                       QStringLiteral("Show real file icons")), page);
++                       QtUiText(QStringLiteral("Show real file icons"))), page);
+     v->addWidget(_showGrid);
+     v->addWidget(_fullRow);
+     v->addWidget(_altColors);
+@@ -117,7 +117,7 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     // CSettingsPage::OnInit (SettingsPage.cpp:200-243).
+     v->addWidget(new QLabel(
+         FmLang(IDT_MEM_USAGE_EXTRACT,
+-            QStringLiteral("Maximum amount of RAM memory usage allowed to unpack archives:")),
++            QtUiText(QStringLiteral("Maximum amount of RAM memory usage allowed to unpack archives:"))),
+         page));
+     {
+       QHBoxLayout *memRow = new QHBoxLayout();
+@@ -179,7 +179,7 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     // "&Current") — put the in-place-rewrite temp file in the ARCHIVE's own folder.
+     _workCurrent   = new QRadioButton(
+         FmLang(IDR_FOLDERS_WORK_CURRENT,
+-            QStringLiteral("Current (archive's folder)")), box);
++            QtUiText(QStringLiteral("Current (archive's folder)"))), box);
+     _workSpecified = new QRadioButton(
+         FmLang(IDR_FOLDERS_WORK_SPECIFIED, QStringLiteral("Specified folder:")), box);
+     bv->addWidget(_workSystem);
+@@ -203,7 +203,7 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     // G.1k : PORT-SPECIFIC explanatory label (no such control in the original
+     // FoldersPage), so no genuine langID — left as QStringLiteral.
+     v->addWidget(new QLabel(
+-        QStringLiteral("Used for the temporary file when modifying an archive in place."),
++        QtUiText(QStringLiteral("Used for the temporary file when modifying an archive in place.")),
+         page));
+     v->addStretch(1);
+     // G.9c : all three NWorkDir modes are now exposed — System (the OS temp dir),
+@@ -244,16 +244,15 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     QVBoxLayout *v = new QVBoxLayout(page);
+     // G.1k : the Delete tab is PORT-SPECIFIC (the original Options property sheet
+     // has no Delete page — it is the Linux Trash toggle), so these strings have no
+-    // genuine original langID and stay plain literals (left as QStringLiteral).
++    // genuine original langID; use the Qt-port translation supplement.
+     _deleteToTrash = new QCheckBox(
+-        QStringLiteral("Move deleted files to the Trash"), page);
++        QtUiText(QStringLiteral("Move deleted files to the Trash")), page);
+     v->addWidget(_deleteToTrash);
+     v->addWidget(new QLabel(
+-        QStringLiteral("When enabled, Delete moves items to the Trash (recoverable).\n"
+-           "Hold Shift while deleting to delete permanently."),
++        QtUiText(QStringLiteral("When enabled, Delete moves items to the Trash (recoverable).\nHold Shift while deleting to delete permanently.")),
+         page));
+     v->addStretch(1);
+-    tabs->addTab(page, QStringLiteral("Delete"));
++    tabs->addTab(page, QtUiText(QStringLiteral("Delete")));
+   }
+ 
+   // === Language tab (P.2 : faithful LangPage mirror) ========================
+@@ -262,7 +261,8 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     QFormLayout *form = new QFormLayout(page);
+     _langCombo = new QComboBox(page);
+     // First entry = English default (persists "" into [Options] Lang).
+-    _langCombo->addItem(QStringLiteral("English (default)"), QString());
++    _langCombo->addItem(QtUiText(QStringLiteral("System language")), QString());
++    _langCombo->addItem(QtUiText(QStringLiteral("English")), QStringLiteral("-"));
+     // Enumerate <langdir>/*.txt (LangPage.cpp OnInit mirror). For each file we
+     // open it with CLang (the engine's own loader, same "7-Zip" id-0 guard as
+     // LangPage's LangOpen / LangUtils.cpp:30) and build the display name from the
+@@ -324,7 +324,7 @@ QtOptionsDialog::QtOptionsDialog(QWidget *parent)
+     // so it stays a QStringLiteral here too — left as literal).
+     if (!badLangFiles.isEmpty())
+       QMessageBox::critical(this,
+-          QStringLiteral("Error in Lang file"),
++          QtUiText(QStringLiteral("Error in Lang file")),
+           badLangFiles.join(QLatin1Char(' ')));
+     // G.1k : "Language:" label langID (LangPage.cpp:62 / LangPage.rc:12 IDT_LANG_LANG).
+     form->addRow(FmLang(IDT_LANG_LANG, QStringLiteral("Language:")), _langCombo);
+@@ -403,7 +403,7 @@ void QtOptionsDialog::fillFromState()
+   {
+     const QString cur = UString_to_QStr(Settings.LangName);
+     int idx = 0;
+-    if (!cur.isEmpty() && cur != QStringLiteral("-"))
++    if (!cur.isEmpty())
+     {
+       const int found = _langCombo->findData(cur);
+       if (found >= 0)
+@@ -433,7 +433,7 @@ void QtOptionsDialog::onBrowseWorkDir()
+   // LangString(IDS_FOLDERS_SET_WORK_PATH_TITLE)); inline English kept verbatim.
+   const QString dir = QFileDialog::getExistingDirectory(this,
+       FmLang(IDS_FOLDERS_SET_WORK_PATH_TITLE,
+-          QStringLiteral("Working / temp folder")), _workPath->text());
++          QtUiText(QStringLiteral("Working / temp folder"))), _workPath->text());
+   if (!dir.isEmpty())
+   {
+     _workPath->setText(dir);
+@@ -446,7 +446,7 @@ void QtOptionsDialog::onBrowseEditor()
+   // G.1k : the original editor browse-for-file (EditPage.cpp Edit_BrowseForFile)
+   // uses the default OS file-dialog title — no langID — so this title has no
+   // genuine original id and stays a plain literal (left as QStringLiteral).
+-  const QString f = QFileDialog::getOpenFileName(this, QStringLiteral("Editor"),
++  const QString f = QFileDialog::getOpenFileName(this, QtUiText(QStringLiteral("Editor")),
+       _editorPath->text());
+   if (!f.isEmpty())
+     _editorPath->setText(f);
 diff --git a/CPP/7zip/UI/Qt/fm/QtPanel.cpp b/CPP/7zip/UI/Qt/fm/QtPanel.cpp
-index 11d5601..ab76f74 100644
+index 11d5601..1fa8373 100644
 --- a/CPP/7zip/UI/Qt/fm/QtPanel.cpp
 +++ b/CPP/7zip/UI/Qt/fm/QtPanel.cpp
-@@ -11,6 +11,7 @@
+@@ -1,3 +1,4 @@
++#include "../QtLang.h"
+ // QtPanel.cpp
+ // ----------------------------------------------------------------------------
+ // See QtPanel.h.
+@@ -11,6 +12,7 @@
  #include <QtWidgets/QStackedWidget>
  #include <QtWidgets/QLineEdit>
  #include <QtWidgets/QToolButton>
@@ -28672,17 +29733,76 @@ index 11d5601..ab76f74 100644
  #include <QtWidgets/QVBoxLayout>
  #include <QtWidgets/QHBoxLayout>
  #include <QtWidgets/QHeaderView>
-@@ -398,6 +399,8 @@ QtPanel::QtPanel(QWidget *parent)
+@@ -397,8 +399,10 @@ QtPanel::QtPanel(QWidget *parent)
+   QHBoxLayout *addrRow = new QHBoxLayout();
    addrRow->setContentsMargins(0, 0, 0, 0);
    _upButton = new QToolButton(this);
-   _upButton->setText(QStringLiteral("Up"));
+-  _upButton->setText(QStringLiteral("Up"));
+-  _upButton->setToolTip(QStringLiteral("Up One Level (Backspace)"));
++  _upButton->setText(QtUiText(QStringLiteral("Up")));
 +  _upButton->setIcon(style()->standardIcon(QStyle::SP_ArrowUp));
 +  _upButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
-   _upButton->setToolTip(QStringLiteral("Up One Level (Backspace)"));
++  _upButton->setToolTip(QtUiText(QStringLiteral("Up One Level (Backspace)")));
    connect(_upButton, &QToolButton::clicked, this, &QtPanel::onUp);
    addrRow->addWidget(_upButton);
+ 
+@@ -412,7 +416,7 @@ QtPanel::QtPanel(QWidget *parent)
+   // folders (indented breadcrumb) plus the app-level recent-folders history.
+   _addressDropButton = new QToolButton(this);
+   _addressDropButton->setArrowType(Qt::DownArrow);
+-  _addressDropButton->setToolTip(QStringLiteral("Folders dropdown"));
++  _addressDropButton->setToolTip(QtUiText(QStringLiteral("Folders dropdown")));
+   connect(_addressDropButton, &QToolButton::clicked, this, &QtPanel::onAddressDropdown);
+   addrRow->addWidget(_addressDropButton);
+   lay->addLayout(addrRow);
+@@ -2589,3 +2593,11 @@ void QtPanel::onAddressDropdown()
+   const UString target = Q_toU(chosen->data().toString());
+   navigateToFsPath(target);   // BindToPathAndRefresh analogue
+ }
++
++void QtPanel::retranslateNavigation()
++{
++  _model->headerDataChanged(Qt::Horizontal, 0, _model->columnCount() - 1);
++  _upButton->setText(QtUiText(QStringLiteral("Up")));
++  _upButton->setToolTip(QtUiText(QStringLiteral("Up One Level (Backspace)")));
++  _addressDropButton->setToolTip(QtUiText(QStringLiteral("Folders dropdown")));
++}
+diff --git a/CPP/7zip/UI/Qt/fm/QtPanel.h b/CPP/7zip/UI/Qt/fm/QtPanel.h
+index 55ddeb1..aa68ee0 100644
+--- a/CPP/7zip/UI/Qt/fm/QtPanel.h
++++ b/CPP/7zip/UI/Qt/fm/QtPanel.h
+@@ -82,6 +82,7 @@ class QtPanel Z7_final : public QWidget
+ {
+   Q_OBJECT
+ public:
++  void retranslateNavigation();
+   explicit QtPanel(QWidget *parent = nullptr);
+ 
+   // Bind this panel's model to an already-bound root IFolderFolder.
+diff --git a/CPP/7zip/UI/Qt/fm/QtPropertiesDialog.cpp b/CPP/7zip/UI/Qt/fm/QtPropertiesDialog.cpp
+index ed1cc5a..4cb3656 100644
+--- a/CPP/7zip/UI/Qt/fm/QtPropertiesDialog.cpp
++++ b/CPP/7zip/UI/Qt/fm/QtPropertiesDialog.cpp
+@@ -83,7 +83,7 @@ static const char * const kPropIdToName[] =
+ static QString QtFm_PropName(PROPID propID, const CMyComBSTR &name)
+ {
+   if (propID < (PROPID)(sizeof(kPropIdToName) / sizeof(kPropIdToName[0])))
+-    return QString::fromLatin1(kPropIdToName[propID]);
++    return FmLang(1000 + propID, QString::fromLatin1(kPropIdToName[propID]));
+   if (name && name[0] != 0)
+     return QString::fromWCharArray((const wchar_t *)name);
+   return QString::number((uint)propID);
+@@ -150,7 +150,7 @@ QtPropertiesDialog::QtPropertiesDialog(QWidget *parent)
+   _table = new QTableWidget(this);
+   _table->setColumnCount(2);                     // message.NumColumns = 2
+   _table->setHorizontalHeaderLabels(
+-      QStringList() << QStringLiteral("Property") << QStringLiteral("Value"));
++      QStringList() << QtUiText(QStringLiteral("Property")) << QtUiText(QStringLiteral("Value")));
+   _table->verticalHeader()->setVisible(false);
+   _table->setEditTriggers(QAbstractItemView::NoEditTriggers); // read-only
+   _table->setSelectionBehavior(QAbstractItemView::SelectRows);
 diff --git a/CPP/7zip/UI/Qt/fm/main_fm.cpp b/CPP/7zip/UI/Qt/fm/main_fm.cpp
-index c413f34..672c5c5 100644
+index c413f34..bdc5c0d 100644
 --- a/CPP/7zip/UI/Qt/fm/main_fm.cpp
 +++ b/CPP/7zip/UI/Qt/fm/main_fm.cpp
 @@ -69,7 +69,7 @@
@@ -28733,6 +29853,108 @@ index c413f34..672c5c5 100644
    printf("ONE_PANEL: persistedNumPanels=%d\n", persisted);
  
    // Clean up the probe files (leave the persisted NumPanels==1 for --one-panel-get).
+@@ -3150,6 +3151,17 @@ static int RunLangRetranslateProbe(const UString &leftDir, const UString &rightD
+   printf("LANG_RETRANSLATE: File->Open after =\"%s\"\n", after.toUtf8().constData());
+   printf("LANG_RETRANSLATE: toolbar Add before=\"%s\"\n", tbBefore.toUtf8().constData());
+   printf("LANG_RETRANSLATE: toolbar Add after =\"%s\"\n", tbAfter.toUtf8().constData());
++  if (loaded && QtLang_Get(1) == L"German")
++  {
++    QtFolderModel *model = win.leftPanel()->model();
++    const int sizeColumn = model->columnForPropID(kpidSize);
++    const int timeColumn = model->columnForPropID(kpidMTime);
++    const QString size = model->headerData(sizeColumn, Qt::Horizontal, Qt::DisplayRole).toString();
++    const QString time = model->headerData(timeColumn, Qt::Horizontal, Qt::DisplayRole).toString();
++    const bool columnsOk = size == QString::fromUtf8("Größe") && time == QString::fromUtf8("Geändert am");
++    printf("LANG_RETRANSLATE: size=%s modified=%s [%s]\n", size.toUtf8().constData(), time.toUtf8().constData(), columnsOk ? "PASS" : "FAIL");
++    if (!columnsOk) return 1;
++  }
+   const bool menuChanged = loaded && !after.isEmpty() && after != before;
+   const bool tbChanged   = loaded && !tbAfter.isEmpty() && tbAfter != tbBefore;
+   printf("LANG_RETRANSLATE: menuChanged=%d toolbarChanged=%d [%s]\n",
+diff --git a/CPP/7zip/UI/Qt/main_7zqt.cpp b/CPP/7zip/UI/Qt/main_7zqt.cpp
+index 149c9be..034968c 100644
+--- a/CPP/7zip/UI/Qt/main_7zqt.cpp
++++ b/CPP/7zip/UI/Qt/main_7zqt.cpp
+@@ -34,6 +34,8 @@
+ #include <QtCore/QSettings>          // P.2 : [Options] Lang
+ #include <QtCore/QString>
+ 
++#include <QMessageBox>
++#include <QPushButton>
+ #include "QtLang.h"                  // P.2 : QtLang_LoadFile (translate the dialogs)
+ #include "../GUI/ExtractRes.h"       // G.1l : IDS_MEM_ERROR / IDS_UNSUPPORTED_ARCHIVE_TYPE / IDS_UPDATE_NOT_SUPPORTED
+ 
+@@ -450,33 +452,7 @@ static int Run7zqt(const UStringVector &commandStrings, bool headless)
+ // without dragging the FM-only QtFmSettings TU into this binary.
+ static void LoadLangFor7zqt()
+ {
+-  QSettings st(QSettings::IniFormat, QSettings::UserScope,
+-      QStringLiteral("7-Zip"), QStringLiteral("7-Zip"));
+-  st.beginGroup(QStringLiteral("Options"));
+-  const QString name = st.value(QStringLiteral("Lang")).toString().trimmed();
+-  st.endGroup();
+-  if (name.isEmpty() || name == QStringLiteral("-"))
+-    return;
+-
+-  QString path;
+-  if (name.startsWith(QLatin1Char('/')) || name.contains(QLatin1Char('/')))
+-    path = name;
+-  else
+-  {
+-    QString dir;
+-    if (const char *env = getenv("7ZIP_LANG_DIR"))
+-      dir = QString::fromUtf8(env);
+-    else
+-      dir = QCoreApplication::applicationDirPath() + QStringLiteral("/Lang");
+-    path = dir + QLatin1Char('/') + name;
+-  }
+-  if (QFileInfo(path).suffix().isEmpty())
+-    path += QStringLiteral(".txt");
+-
+-  UString p;
+-  for (const QChar &c : path)
+-    p += (wchar_t)c.unicode();
+-  QtLang_LoadFile(us2fs(p));   // false => English (left cleared)
++  QtLang_LoadConfigured();
+ }
+ 
+ int main(int argc, char *argv[])
+@@ -485,6 +461,35 @@ int main(int argc, char *argv[])
+ 
+   LoadLangFor7zqt();   // P.2 : translate dialogs per [Options] Lang (English default)
+ 
++  if (argc >= 3 && (strcmp(argv[1], "--7zqt-install-error") == 0 || strcmp(argv[1], "--7zqt-install-warning") == 0))
++  {
++    const bool warning = strcmp(argv[1], "--7zqt-install-warning") == 0;
++    const bool german = QtLang_Get(1) == L"German";
++    const QString text = warning
++        ? (german ? QString::fromUtf8("7-Zip wurde installiert. Der Download konnte nicht entfernt werden und bleibt erhalten.")
++                  : QStringLiteral("7-Zip was installed. The download could not be removed and was kept."))
++        : (german ? QString::fromUtf8("Die Installation konnte nicht abgeschlossen werden. Der Download bleibt erhalten.")
++                  : QStringLiteral("Installation could not be completed. The download was kept."));
++    QMessageBox box(warning ? QMessageBox::Warning : QMessageBox::Critical,
++        warning ? QStringLiteral("7-Zip") : QtUiText(QStringLiteral("7-Zip installation failed")),
++        text, QMessageBox::Ok);
++    box.setDetailedText(QString::fromUtf8(argv[2]));
++    box.exec();
++    return 0;
++  }
++  if (argc >= 3 && strcmp(argv[1], "--7zqt-install-prompt") == 0)
++  {
++    QMessageBox box(QMessageBox::Question, QtUiText(QStringLiteral("Install 7-Zip")),
++      QtUiText(QStringLiteral("Install 7-Zip in %1 and start it there?\n\nThe application menu and Dolphin entries will use that location. After the installed copy has been verified, the downloaded file can be removed.")).arg(QString::fromUtf8(argv[2])), QMessageBox::NoButton);
++    auto *remove = box.addButton(QtUiText(QStringLiteral("Install and remove download")), QMessageBox::AcceptRole);
++    auto *keep = box.addButton(QtUiText(QStringLiteral("Keep download")), QMessageBox::ActionRole);
++    auto *cancel = box.addButton(FmLang(402, QStringLiteral("Cancel")), QMessageBox::RejectRole);
++    box.setDefaultButton(remove);
++    box.setEscapeButton(cancel);
++    box.exec();
++    return box.clickedButton() == remove ? 0 : box.clickedButton() == keep ? 10 : 20;
++  }
++
+   const bool headless = DetectHeadless();
+ 
+   // Build the command-line vector from argv[1..], mirroring Main2()'s
 diff --git a/CPP/7zip/var_mac_arm64.mak b/CPP/7zip/var_mac_arm64.mak
 index 746e6db..50a2ac2 100644
 --- a/CPP/7zip/var_mac_arm64.mak

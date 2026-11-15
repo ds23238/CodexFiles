@@ -1,3 +1,30 @@
+# UI3: Installer und deutsche Oberfläche
+
+Aktuelle Testversion: [7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage](7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage)
+
+Größe: 49,375,736 Bytes. SHA256:
+
+```text
+7412d798ea3f0b97ceb30dbac3c55c023254b7ad703fa46edb5d47172b80acee
+```
+
+Aus einem Download- oder anderen Ordner gestartet, bietet diese Version **Installieren und Download entfernen**, **Download behalten** oder **Abbrechen** an. Nach erfolgreicher Installation läuft die verwaltete AppImage. Bei der ersten Auswahl bleibt nach SHA256-Prüfung nur die installierte Datei übrig.
+
+Die Sprachwahl ist für 7zFM und die Archivdialoge vereinheitlicht. Deutsche Qt-Texte, Tooltips, Optionen, Dateidialoge, Spaltenüberschriften und Eigenschaftsnamen wurden ergänzt. [Details und Prüfbelege](../docs/UI3_INSTALLER_AND_LANGUAGE.md).
+
+```bash
+chmod +x 7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage
+./7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage
+# Ohne FUSE:
+./7zqt-plasma6-26.06-ui3-installer-test-x86_64.AppImage --appimage-extract-and-run
+```
+
+**OK:** 59 Regressionstests, 16 Dialogvarianten, 13 Archivtests über diese Datei; echte Installer-Auswahl samt Entfernen/Behalten/Abbrechen und Start aus dem verwalteten Speicherort; X11, Weston/Wayland, Verschieben und Deinstallation.
+
+**BLOCKED:** Produktionsfreigabe und vollständige Plasma-/Dolphin-Abnahme bleiben offen. Experimentelle Testversion. Die vorherigen Dateien unten bleiben als Vergleich erhalten.
+
+---
+
 # Aktualisierte UI2-Testversion
 
 Neue Datei: [7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage](7zqt-plasma6-26.06-ui2-experimental-test-x86_64.AppImage)  

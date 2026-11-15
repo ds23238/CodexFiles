@@ -25,6 +25,11 @@ BIN="$BUILD/CPP/7zip/UI/Qt"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/7zqt-plasma6" "$APPDIR/usr/share/applications" "$APPDIR/usr/lib"
 cp "$BIN/7zqt" "$BIN/7zqt_fm" "$BUILD/7zz" "$APPDIR/usr/bin/"
 cp -a "$SOURCE/Lang" "$APPDIR/usr/bin/Lang"
+# Qt's own controls/file dialogs need their catalog as well as 7-Zip's Lang file.
+QT_TRANSLATIONS="$("${QMAKE:-qmake6}" -query QT_INSTALL_TRANSLATIONS)"
+[[ -f "$QT_TRANSLATIONS/qtbase_de.qm" ]]
+mkdir -p "$APPDIR/usr/share/qt/translations"
+cp "$QT_TRANSLATIONS/qtbase_de.qm" "$APPDIR/usr/share/qt/translations/"
 cp "$ROOT"/integration/*.{py,svg} "$APPDIR/usr/share/7zqt-plasma6/"
 cp "$ROOT/packaging/7zqt-plasma6.desktop" "$APPDIR/usr/share/applications/"
 cp "$ROOT/packaging/AppRun" "$APPDIR/AppRun"

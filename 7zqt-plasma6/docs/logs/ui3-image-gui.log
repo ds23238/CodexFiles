@@ -1,0 +1,9 @@
+PASS actual AppImage File Manager window exposed on X11.
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+could not load cursor 'dnd-move'
+could not load cursor 'dnd-copy'
+could not load cursor 'dnd-none'
+screenshot saved: /workspace/work/wine/ui3-image-gui/appimage-wayland.png (1000x640)
+PASS actual AppImage File Manager window rendered with bundled Wayland plugin.
