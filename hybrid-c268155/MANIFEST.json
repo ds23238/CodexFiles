@@ -1,0 +1,64 @@
+{
+  "application": "TSA-Sync",
+  "version": "0.2.0",
+  "source": {
+    "repository": "https://github.com/ds23238/Tuo-School-App",
+    "branch": "hybrid",
+    "commit": "c268155dc4dca98a9da9ad78dd9c4933cb2262a9"
+  },
+  "build": {
+    "date_utc": "2026-11-16",
+    "method": "Local Docker build; no GitHub Actions started",
+    "platform": "Linux x86_64",
+    "base_image": "ubuntu:22.04",
+    "base_image_digest": "sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde",
+    "tools": {
+      "node": "v24.22.1",
+      "tauriCli": "2.12.4",
+      "svelte": "5.57.2",
+      "vite": "8.3.5"
+    },
+    "packages": {
+      "libc6": "2.35-0ubuntu3.18",
+      "libgtk-3-0": "3.24.33-1ubuntu2.2",
+      "libjavascriptcoregtk-4.1-0": "2.50.4-0ubuntu0.22.04.1",
+      "libssl3": "3.0.2-0ubuntu1.30",
+      "libwebkit2gtk-4.1-0": "2.50.4-0ubuntu0.22.04.1"
+    },
+    "runtime_source": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+    "runtime_sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
+  },
+  "artifact": {
+    "filename": "TSA-Sync_0.2.0_hybrid-c268155_amd64.AppImage",
+    "bytes": 84437496,
+    "sha256": "ff942ce25ea66e28b1f168d815b53f1a448f82cce91208c82645939aa217e384"
+  },
+  "validation": {
+    "source_checks": {
+      "rust_tests_passed": 93,
+      "historical_external_tests_ignored": 2,
+      "playwright_tests_passed": 5,
+      "svelte_typescript": "passed",
+      "frontend_build": "passed",
+      "clippy": "passed",
+      "native_linux_secret_service_fixture_test": "passed"
+    },
+    "packaged_appimage": {
+      "launch": "passed with APPIMAGE_EXTRACT_AND_RUN=1 on isolated Xvfb desktop",
+      "bundled_libraries": "Host test sysroot LD_LIBRARY_PATH and WebKit path overrides removed before launch",
+      "pointer_navigation": "Settings page opened with native mouse click",
+      "defaults_visible": "courses web, Moodle messages native, WebUntis messages web",
+      "screenshots": [
+        "smoke-start.png",
+        "smoke-settings.png"
+      ],
+      "webdriver_limitation": "Host WebKitWebDriver automation protocol differs from packaged WebKit; packaged UI checked visually and by native pointer instead"
+    },
+    "open_checks": [
+      "Authenticated real WebUntis message-center test",
+      "Autologin with stable outbound IP",
+      "Interactive Windows validation",
+      "Normal FUSE mounting on an end-user Linux desktop"
+    ]
+  }
+}
