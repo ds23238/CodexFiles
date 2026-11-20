@@ -6,6 +6,8 @@ Experimenteller Qt-Port mit originalem 7-Zip-Kern **26.06**. Die Anwendung ist v
 
 **[Linux-Ausbauplan](docs/LINUX_PLAN.md):** Code-/Buildbereinigung, breite Dateimanager-Integration einschließlich COSMIC und LXQt, ARM64 und Paketformate. Praktischer Testraum des Assistenten: Plasma/Dolphin; weitere Zielsystemprüfungen übernimmt der Nutzer. Geplante Unterstützung ist noch keine bestätigte Kompatibilität.
 
+**[Referenzbilder und Screenshots](referenzbilder/README.md)**: originales 7-Zip unter Wine und Qt-Aufnahmen, gesammelt mit ZIP-Download.
+
 ## Linux-Ausbau: Build und Integration
 
 - x86_64 und ARM64: Qt-Programme, entpackbare Archive und Debian-Pakete gebaut.

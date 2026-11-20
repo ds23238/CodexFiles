@@ -26,6 +26,8 @@ Quellabgabe ersetzt diesen Paket-Lizenzreview nicht. Für LGPL-Bibliotheken müs
 Austausch/Relinking und die erforderlichen Quelltexte/Anleitungen möglich sein.
 Die unRAR-Komponenten dürfen nicht zur Entwicklung eines RAR-Kompressors dienen.
 
-Die bereitgestellten Windows-Referenzbilder sind internes Vergleichsmaterial;
-sie werden nicht erneut veröffentlicht. Screenshots unter `docs/SCREENSHOTS/`
-werden ausschließlich aus tatsächlich ausgeführten Tests erzeugt.
+Screenshots unter `docs/SCREENSHOTS/` stammen aus tatsächlich ausgeführten
+Tests. Auf ausdrücklichen Wunsch des Auftraggebers werden diese vorhandenen
+Aufnahmen zusätzlich unverändert unter `referenzbilder/` bereitgestellt.
+Die dortigen sechs Original-Referenzbilder zeigen 7-Zip 26.06 unter Wine,
+keine native Windows-Sitzung; Herkunft und Aufnahmebedingungen sind dokumentiert.
