@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=QBTA Uhr
+GenericName=Clock
+GenericName[de]=Uhr
+Comment=Alarm, world clock, timer and stopwatch – private and offline
+Comment[de]=Wecker, Weltuhr, Timer und Stoppuhr – privat und offline
+Exec=qbta_uhr
+Icon=de.qbta.Uhr
+Terminal=false
+Categories=Utility;Clock;
+Keywords=alarm;timer;stopwatch;clock;world;Wecker;Stoppuhr;Weltuhr;
+StartupWMClass=de.qbta.Uhr
+SingleMainWindow=true

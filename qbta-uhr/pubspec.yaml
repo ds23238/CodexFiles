@@ -1,0 +1,64 @@
+name: qbta_uhr
+description: "Datenschutzfreundliche Uhr-App: Wecker, Uhr, Timer, Stoppuhr."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  audioplayers: ^6.8.1
+  drift: ^2.35.1
+  file_picker: ^11.0.3
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  flutter_timezone: ^5.1.1
+  intl: ^0.20.3
+  launch_at_startup: ^0.5.1
+  local_notifier: ^0.1.6
+  path_provider: ^2.1.6
+  timezone: ^0.11.1
+  tray_manager: ^0.5.2
+  window_manager: ^0.5.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.16.1
+  drift_dev: ^2.35.1
+  msix: ^3.18.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  fonts:
+    - family: GoogleSansFlex
+      fonts:
+        - asset: assets/fonts/GoogleSansFlex.ttf
+  assets:
+    - assets/sounds/
+    - assets/cities/
+    - assets/icons/
+    - assets/legal/
+
+# Windows-Paket (dart run msix:create). Keine Capabilities außer dem für
+# Win32-Apps nötigen runFullTrust – es wird insbesondere kein
+# internetClient angefordert. Hinweis: runFullTrust-Apps werden von Windows
+# nicht im Netzwerk eingeschränkt; der Verzicht auf Netzwerkzugriff ist dort
+# durch den Code garantiert (siehe PRIVACY.md).
+msix_config:
+  display_name: QBTA Uhr
+  publisher_display_name: QBTA
+  identity_name: de.qbta.Uhr
+  msix_version: 0.1.0.0
+  logo_path: packaging/linux/de.qbta.Uhr.png
+  languages: de-de, en-us
+  startup_task:
+    task_id: QbtaUhrStartup
+    enabled: true
+    parameters: --background
+  install_certificate: false
