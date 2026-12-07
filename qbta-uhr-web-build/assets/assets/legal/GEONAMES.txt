@@ -1,0 +1,12 @@
+Städtedaten / City data: GeoNames (https://www.geonames.org/)
+
+The GeoNames data (cities15000, alternateNamesV2, countryInfo) is licensed
+under a Creative Commons Attribution 4.0 License
+(https://creativecommons.org/licenses/by/4.0/).
+
+The data has been modified: only city names (German, English, original),
+country codes, time zones and population figures are included, generated
+with tool/build_cities.py.
+
+The data is provided "as is" without warranty or any representation of
+accuracy, timeliness or completeness.

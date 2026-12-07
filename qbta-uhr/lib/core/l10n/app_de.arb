@@ -1,0 +1,293 @@
+{
+  "@@locale": "de",
+  "appName": "QBTA Uhr",
+  "tabAlarm": "Wecker",
+  "tabClock": "Uhr",
+  "tabTimer": "Timer",
+  "tabStopwatch": "Stoppuhr",
+  "stopwatch": "Stoppuhr",
+  "addAlarm": "Wecker hinzufügen",
+  "addCity": "Stadt hinzufügen",
+  "addLabel": "Label hinzufügen",
+  "addTimer": "Timer hinzufügen",
+  "timerAutoLabel": "{duration}-Timer",
+  "@timerAutoLabel": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "alarmDeleted": "Wecker gelöscht",
+  "alarmSetFor": "Wecker klingelt in {duration}",
+  "@alarmSetFor": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "nextAlarmIn": "Nächster Wecker in {duration}",
+  "@nextAlarmIn": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "noActiveAlarms": "Keine aktiven Wecker",
+  "noAlarms": "Keine Wecker",
+  "durationDaysHours": "{days} T. {hours} Std.",
+  "@durationDaysHours": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} Std. {minutes} Min.",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} Min.",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesN": "{count, plural, =1{1 Minute} other{{count} Minuten}}",
+  "@minutesN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secondsN": "{count} Sekunden",
+  "@secondsN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursOffset": "{value} Std.",
+  "@hoursOffset": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sameTime": "Gleiche Zeit",
+  "today": "Heute",
+  "tomorrow": "Morgen",
+  "yesterday": "Gestern",
+  "everyDay": "Täglich",
+  "workdays": "Werktags",
+  "weekends": "Am Wochenende",
+  "notScheduled": "Nicht geplant",
+  "snoozedUntil": "Geschlummert bis {time}",
+  "@snoozedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nextSkipped": "Nächster übersprungen",
+  "skipNext": "Nächsten überspringen",
+  "undoSkip": "Überspringen aufheben",
+  "changeTime": "Uhrzeit ändern",
+  "collapse": "Einklappen",
+  "expand": "Aufklappen",
+  "pickDate": "Datum wählen",
+  "clearDate": "Datum entfernen",
+  "label": "Label",
+  "sound": "Ton",
+  "soundCustom": "Eigene Datei …",
+  "soundSilent": "Lautlos",
+  "soundMorgenrot": "Morgenrot",
+  "soundLichtung": "Lichtung",
+  "soundGlockenspiel": "Glockenspiel",
+  "soundPuls": "Puls",
+  "soundKuechenuhr": "Küchenuhr",
+  "soundTiefsee": "Tiefsee",
+  "vibrate": "Vibration",
+  "gradualVolume": "Ansteigende Lautstärke",
+  "snoozeLength": "Schlummerdauer",
+  "delete": "Löschen",
+  "undo": "Rückgängig",
+  "cityRemoved": "Stadt entfernt",
+  "removeCity": "Entfernen",
+  "cancel": "Abbrechen",
+  "ok": "OK",
+  "done": "Fertig",
+  "open": "Öffnen",
+  "off": "Aus",
+  "never": "Nie",
+  "clear": "Leeren",
+  "snooze": "Schlummern",
+  "dismiss": "Beenden",
+  "stop": "Stopp",
+  "start": "Starten",
+  "pause": "Pausieren",
+  "resume": "Fortsetzen",
+  "reset": "Zurücksetzen",
+  "lap": "Runde",
+  "lapN": "Runde {n}",
+  "@lapN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fastest": "Schnellste",
+  "slowest": "Langsamste",
+  "copyToClipboard": "In Zwischenablage kopieren",
+  "copied": "Kopiert",
+  "plusOneMinute": "+1:00",
+  "unitH": "h",
+  "unitM": "m",
+  "unitS": "s",
+  "saveAsPreset": "Als Vorlage speichern",
+  "presetName": "Name der Vorlage",
+  "timerExpired": "Timer abgelaufen",
+  "upcomingAlarm": "Bevorstehender Wecker",
+  "dismissNow": "Jetzt beenden",
+  "missedAlarm": "Verpasster Wecker",
+  "searchCity": "Stadt oder Land suchen",
+  "noCitiesFound": "Keine Stadt gefunden",
+  "homeTime": "Heimat",
+  "nightMode": "Nachtmodus",
+  "settings": "Einstellungen",
+  "moreOptions": "Weitere Optionen",
+  "privacy": "Datenschutz",
+  "licenses": "Lizenzen",
+  "version": "Version",
+  "trayOpen": "QBTA Uhr öffnen",
+  "trayQuit": "Beenden",
+  "windowMinimize": "Minimieren",
+  "windowMaximize": "Maximieren",
+  "windowClose": "Schließen",
+  "channelAlarm": "Klingelnde Wecker",
+  "channelUpcoming": "Bevorstehende Wecker",
+  "channelMissed": "Verpasste Wecker",
+  "channelTimerRunning": "Laufende Timer",
+  "channelTimerDone": "Abgelaufene Timer",
+  "channelStopwatch": "Stoppuhr",
+  "sectionAppearance": "Darstellung",
+  "sectionDesktop": "Desktop",
+  "sectionData": "Daten",
+  "sectionAbout": "Info",
+  "theme": "Design",
+  "themeSystem": "Wie System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "colorScheme": "Farbschema",
+  "colorSchemeHint": "„QBTA“ sieht auf allen Geräten gleich aus. „Systemfarben“ übernimmt die Farben deines Hintergrundbilds (Android 12+).",
+  "schemeDefault": "QBTA (Standard)",
+  "schemeDynamic": "Systemfarben",
+  "schemeBlue": "Blau",
+  "schemeTeal": "Petrol",
+  "schemeGreen": "Grün",
+  "schemeAmber": "Bernstein",
+  "schemeOrange": "Orange",
+  "schemeRed": "Rot",
+  "schemePink": "Pink",
+  "schemePurple": "Lila",
+  "clockStyle": "Uhrstil",
+  "digital": "Digital",
+  "analog": "Analog",
+  "showSeconds": "Sekunden anzeigen",
+  "hourFormat": "24-Stunden-Format",
+  "automatic": "Automatisch",
+  "hour24": "24 Stunden",
+  "hour12": "12 Stunden",
+  "startScreen": "Startbildschirm",
+  "homeTimeZone": "Heimatzeitzone",
+  "systemDefault": "Wie System",
+  "autoHomeClock": "Heimatzeit automatisch anzeigen",
+  "autoHomeClockBody": "Auf Reisen zusätzlich die Uhrzeit zu Hause anzeigen",
+  "silenceAfter": "Automatisch verstummen nach",
+  "alarmVolume": "Lautstärke",
+  "volumeButtons": "Lautstärketasten",
+  "volumeButtonsVolume": "Lautstärke ändern",
+  "firstWeekday": "Woche beginnt am",
+  "languageDefault": "Gemäß Sprache",
+  "upcomingNotice": "Hinweis auf bevorstehende Wecker",
+  "upcomingNoticeBody": "2 Stunden vorher, mit „Jetzt beenden“",
+  "permissionsTitle": "Berechtigungen für Wecker",
+  "permissionsCheck": "Prüfen, ob Wecker zuverlässig klingeln können",
+  "permissionsIntro": "Damit Wecker zuverlässig klingeln, braucht die App diese Berechtigungen. Es werden keine Daten erhoben oder versendet.",
+  "permNotifications": "Benachrichtigungen",
+  "permNotificationsBody": "Für Wecker, Timer und Stoppuhr",
+  "permExactAlarms": "Wecker und Erinnerungen",
+  "permExactAlarmsBody": "Damit Wecker auf die Sekunde genau klingeln",
+  "permFullScreen": "Vollbild-Benachrichtigungen",
+  "permFullScreenBody": "Weckbildschirm auch bei gesperrtem Gerät",
+  "permBattery": "Akkuoptimierung",
+  "permBatteryBody": "Akkuoptimierung für diese App deaktivieren",
+  "permBatteryVendorBody": "Geräte von {vendor} beenden Apps oft im Hintergrund. Bitte Akkuoptimierung deaktivieren und Autostart erlauben.",
+  "@permBatteryVendorBody": {
+    "placeholders": {
+      "vendor": {
+        "type": "String"
+      }
+    }
+  },
+  "timerSound": "Timerton",
+  "launchAtStartup": "Mit System starten",
+  "launchAtStartupBody": "Wecker klingeln nur, solange die App läuft (auch im Tray)",
+  "closeToTray": "Beim Schließen in den Tray",
+  "closeToTrayBody": "Die App läuft im Hintergrund weiter",
+  "missedCatchUp": "Verpasste Wecker nachholen bis",
+  "desktopLimitTitle": "Hinweis zum Standby",
+  "desktopLimitBody": "Im Standby kann ein PC nicht klingeln. Verpasste Wecker werden nach dem Aufwachen nachgeholt oder gemeldet.",
+  "exportData": "Daten exportieren",
+  "exportDataBody": "Wecker, Weltuhr, Vorlagen und Einstellungen als JSON-Datei",
+  "exportDone": "Export gespeichert",
+  "importData": "Daten importieren",
+  "importModeQuestion": "Vorhandene Daten ersetzen oder ergänzen?",
+  "importMerge": "Ergänzen",
+  "importReplace": "Ersetzen",
+  "importDone": "Import abgeschlossen",
+  "importFailed": "Import fehlgeschlagen: {reason}",
+  "@importFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "wipeData": "Alle Daten löschen",
+  "wipeDataBody": "Wecker, Timer, Weltuhr und Einstellungen",
+  "wipeConfirm": "Alle Daten dieser App werden unwiderruflich gelöscht.",
+  "wipeDone": "Alle Daten gelöscht",
+  "privacyIntro": "Diese App erhebt keine Daten. Sie funktioniert vollständig ohne Internet.",
+  "privacyNoNetworkTitle": "Kein Netzwerk",
+  "privacyNoNetworkBody": "Die App baut keine Netzwerkverbindungen auf. Unter Android fehlt ihr sogar die Berechtigung dafür, im Flatpak (Linux) wird kein Netzwerkzugriff gewährt. Unter Windows stellt das der öffentlich prüfbare Code sicher. Zeitzonen und Städte sind in der App enthalten.",
+  "privacyNoTrackingTitle": "Keine Analyse, keine Werbung",
+  "privacyNoTrackingBody": "Keine Statistiken, keine Absturzberichte, keine Werbe-IDs, keine Konten, keine Google-Dienste.",
+  "privacyStorageTitle": "Was gespeichert wird",
+  "privacyStorageBody": "Nur deine Wecker, Timer, Weltuhr-Städte, Stoppuhr-Runden und Einstellungen – ausschließlich im privaten Speicher der App auf diesem Gerät. Unter Android ist die Cloud-Sicherung deaktiviert.",
+  "privacyPermissionsTitle": "Berechtigungen",
+  "privacyPermissionsBody": "Benachrichtigungen, exakte Wecker, Vollbild-Weckbildschirm, Vibration und Start nach dem Hochfahren – nur damit Wecker zuverlässig klingeln. Kein Standort, keine Kontakte, kein Speicherzugriff.",
+  "privacyControlTitle": "Deine Kontrolle",
+  "privacyControlBody": "Unter Einstellungen › Daten kannst du alles exportieren oder vollständig löschen.",
+  "privacySourceTitle": "Offener Quellcode",
+  "privacySourceBody": "Der Quellcode ist öffentlich und kann geprüft werden."
+}

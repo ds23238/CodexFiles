@@ -1,0 +1,38 @@
+# Flatpak-Manifest. Datenschutz: KEIN Netzwerkzugriff (kein --share=network),
+# kein Zugriff auf das Home-Verzeichnis; Dateiauswahl über Portale.
+#
+# Bauen (aus dem Repository-Wurzelverzeichnis, nach `flutter build linux --release`):
+#   flatpak-builder --user --install --force-clean build-flatpak packaging/flatpak/de.qbta.Uhr.yml
+app-id: de.qbta.Uhr
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: qbta_uhr
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --socket=pulseaudio
+  # Tray-Symbol (StatusNotifierItem / AppIndicator)
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # Benachrichtigungen (Fallback, falls das Portal fehlt)
+  - --talk-name=org.freedesktop.Notifications
+modules:
+  - name: qbta-uhr
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/qbta-uhr /app/bin
+      - cp -r bundle/* /app/lib/qbta-uhr/
+      - ln -s /app/lib/qbta-uhr/qbta_uhr /app/bin/qbta_uhr
+      - install -Dm644 linux/de.qbta.Uhr.desktop /app/share/applications/de.qbta.Uhr.desktop
+      - install -Dm644 linux/de.qbta.Uhr.metainfo.xml /app/share/metainfo/de.qbta.Uhr.metainfo.xml
+      - install -Dm644 linux/de.qbta.Uhr.svg /app/share/icons/hicolor/scalable/apps/de.qbta.Uhr.svg
+      - install -Dm644 linux/de.qbta.Uhr.png /app/share/icons/hicolor/256x256/apps/de.qbta.Uhr.png
+    sources:
+      - type: dir
+        path: ../../build/linux/x64/release/bundle
+        dest: bundle
+      - type: dir
+        path: ../linux
+        dest: linux

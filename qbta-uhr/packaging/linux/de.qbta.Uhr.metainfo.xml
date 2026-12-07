@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.qbta.Uhr</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>QBTA Uhr</name>
+  <summary>Alarms, world clock, timer and stopwatch – without tracking</summary>
+  <summary xml:lang="de">Wecker, Weltuhr, Timer und Stoppuhr – ohne Tracking</summary>
+  <description>
+    <p>A clock app in Material 3 design that looks the same on Linux, Windows and Android.</p>
+    <p xml:lang="de">Eine Uhr-App im Material-3-Design, die auf Linux, Windows und Android gleich aussieht.</p>
+    <ul>
+      <li>Alarms with repeat days, labels, snooze and gradual volume</li>
+      <li>World clock with offline city search</li>
+      <li>Multiple timers and a stopwatch with laps</li>
+      <li>No network access, no analytics, no accounts</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">de.qbta.Uhr.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <categories>
+    <category>Utility</category>
+    <category>Clock</category>
+  </categories>
+  <releases>
+    <release version="0.1.0" date="2026-10-05"/>
+  </releases>
+</component>
